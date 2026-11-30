@@ -71,9 +71,22 @@
     frame.contentWindow?.postMessage({type: 'blue-star:display-theme', theme: root.dataset.theme === 'light' ? 'light' : 'dim'}, expectedOrigin);
   }
   theme?.addEventListener('click', sendFormTheme);
-  frame.addEventListener('load', sendFormTheme);
-  frame.src = source.href;
-  let dirty=false,receivedState=false;
+  let dirty = false;
+  let receivedState = false;
+  const loadingTimer = window.setTimeout(() => {
+    if (loading && !loading.hidden) {
+      loading.textContent = 'Still loading. You can open the form in a new tab above.';
+    }
+  }, 8000);
+  function dismissLoading() {
+    window.clearTimeout(loadingTimer);
+    if (loading) loading.hidden = true;
+  }
+  frame.addEventListener('load', () => {
+    if (frame.contentDocument?.URL === 'about:blank') return;
+    dismissLoading();
+    sendFormTheme();
+  });
   window.addEventListener('message',event=>{
     if(event.origin!==expectedOrigin||event.source!==frame.contentWindow)return;
     const d=event.data;
@@ -84,16 +97,9 @@
     dirty=d.dirty&&!d.submitted;
     if (!receivedState) sendFormTheme();
     receivedState=true;
-    if (loading) {
-      loading.hidden = true;
-      loading.classList.remove('load-delay');
-    }
+    dismissLoading();
   });
-  window.setTimeout(() => {
-    if (receivedState || !loading) return;
-    loading.textContent = 'The form is taking longer to load. Open the form in a new tab or call Blue Star.';
-    loading.classList.add('load-delay');
-  }, 8000);
+  frame.src = source.href;
   window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
   document.addEventListener('click',event=>{
     const a=event.target instanceof Element ? event.target.closest('a') : null;

@@ -224,11 +224,6 @@ p{text-wrap:pretty}
 .page-intro:has(+ .intake-layout) > p:last-child { margin-top: 15px; }
 .surface-section .text-link { white-space: normal; }
 .form-fallback a { width: fit-content; min-height: 44px; display: inline-flex; align-items: center; }
-/* Keep the contact alternatives nearby until the embedded form reports its real height. */
-#intake-loading:not([hidden]) + #project-intake { height: min(300px, 42vh); }
-.intake-main:has(.load-delay:not([hidden])) { display: flex; flex-direction: column; }
-.intake-main:has(.load-delay:not([hidden])) .form-fallback { order: -1; border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
-.intake-main:has(.load-delay:not([hidden])) #intake-loading { background: var(--panel); }
 @media(max-width:700px) {
   .opening-photo { min-height: 0; }
   .opening .button { padding: 14px 17px; gap: 14px; }

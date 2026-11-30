@@ -619,3 +619,27 @@ main:has(> .page-intro) {
     transition: none;
   }
 }
+
+.intake-main .intake-access {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding: 4px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+}
+.intake-access a {
+  margin: 0;
+  color: var(--text);
+  font-size: .9375rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+#project-intake { height: 94rem; }
+@media(max-width: 700px) {
+  #project-intake { height: 110rem; }
+}
