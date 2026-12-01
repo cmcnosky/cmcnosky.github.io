@@ -683,3 +683,59 @@ html[data-theme=light] .front-lead { color: #374f53; }
 @media (min-width: 701px) and (max-width: 960px) {
   .nav-row .mobile-project { display: none !important; }
 }
+
+/* Phone layout: keep the image and caption in normal flow instead of
+   depending on an aspect-ratio grid item with only positioned children. */
+@media (max-width: 760px) {
+  .front-stage { display: block; }
+  .front-copy { width: calc(100% - 36px); max-width: 560px; padding-block: 25px 23px; }
+  .front-kicker { margin-bottom: 10px; font-size: .8125rem; gap: 9px; }
+  .front-kicker::before { width: 22px; flex: 0 0 22px; }
+  .front-hero h1 { font-size: clamp(2.65rem, 12vw, 5rem); line-height: .99; }
+  .front-lead { margin-top: 15px; font-size: 1rem; line-height: 1.55; }
+  .front-hero .actions { gap: 2px 16px; margin-top: 16px; }
+  .front-hero .button { padding-inline: 16px; min-height: 46px; }
+  .front-photo { display: block; width: 100%; max-width: none; max-height: none; aspect-ratio: auto; }
+  .front-photo img {
+    position: static;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    height: clamp(165px, 49vw, 295px);
+    object-fit: cover;
+    object-position: 50% 42%;
+  }
+  .front-photo figcaption {
+    position: static;
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    padding: 2px 18px;
+    background: #263f4b;
+  }
+  .front-photo figcaption > span { padding-block: 4px; }
+  .front-photo figcaption a { padding-block: 3px; }
+  .coverage-inner { gap: 3px 12px; }
+  .coverage-inner ul { row-gap: 4px; }
+  .coverage-inner strong { font-size: .9375rem; }
+  .coverage-inner a { white-space: normal; }
+  .page-intro.wrap h1 { max-width: none; overflow-wrap: break-word; }
+  .page-intro.wrap .back-link { margin-bottom: 9px; }
+  .page-intro.wrap .eyebrow { margin-bottom: 12px; }
+  .reading-table td, .footer-top a { overflow-wrap: anywhere; }
+  .nav-row nav.open { max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); overscroll-behavior: contain; }
+  .nav-row .theme-toggle, .nav-row .menu-toggle { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .coverage-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-block: 12px 6px;
+  }
+  .coverage-inner ul { display: flex; flex-wrap: wrap; gap: 3px 10px; margin: 0; }
+  .coverage-inner a { width: fit-content; }
+}
