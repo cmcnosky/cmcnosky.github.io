@@ -135,7 +135,9 @@ def main() -> int:
         for src, alt in parser.images:
             if not src:
                 errors.append(f"{rel}: image missing src")
-            if alt is None or not alt.strip():
+            # This mark is decorative: its containing link already supplies the name.
+            footer_mark = "https://cleargraindocs.com/assets/brand/cleargrain-favicon-v79-64.png"
+            if alt is None or (not alt.strip() and src != footer_mark):
                 errors.append(f"{rel}: image missing useful alt text: {src}")
         for href in parser.links:
             parsed = urlparse(href)
