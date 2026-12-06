@@ -20,32 +20,30 @@
 <link rel="stylesheet" href="style.css?v=6">
 <style>
 .live-nav{margin-top:clamp(1rem,3vw,2.4rem);border:1px solid #b4beac;border-radius:1.15rem;background:#f7f1e6;padding:clamp(1.15rem,4vw,2.5rem);color:#242f26}.live-nav h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:.14em 0}.live-nav p{max-width:65ch}.live-nav form{margin:1.15rem 0}.live-nav label{display:block;font-weight:750;margin-bottom:.35rem}.live-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem;max-width:42rem}.live-row input{min-width:0;min-height:48px;border:1px solid #697866;border-radius:.5rem;padding:.65rem .8rem;font:inherit;color:#242f26;background:#fff}.live-nav .button{min-height:44px}.route-picks{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}.route-picks button,.live-results a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #a4b2a0;border-radius:.5rem;background:#fff;color:#24452e;padding:.35rem .65rem;font:inherit;font-weight:650}.route-picks button{cursor:pointer}.route-picks button:hover,.live-results a:hover{background:#e5efe2}.live-results{padding-left:0;display:flex;flex-wrap:wrap;gap:.55rem;list-style:none}.live-nav :focus-visible{outline:2px solid #374f39;outline-offset:3px}.live-result-title{font-weight:750}.live-nav [hidden]{display:none!important}.all-public-fallback{display:flex;flex-wrap:wrap;gap:.85rem}.all-public-fallback a{min-height:44px;display:inline-flex;align-items:center}.live-nav noscript p{margin-bottom:.5rem}
+
+/* Compact shopping layout */
+.nav{min-height:62px;padding-block:.42rem;gap:.6rem}.nav .seller-mark{width:50px;height:50px}.nav .seller-brand-copy strong{font-size:1.22rem}.nav nav{gap:clamp(.55rem,2vw,1.25rem)}.nav nav a,.nav .nav-shop{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .45rem}.nav nav a:nth-child(2){display:inline-flex}
+.live-nav{margin-block:clamp(.75rem,2vw,1.4rem) .25rem;padding:clamp(.95rem,2.5vw,1.65rem);position:relative}.search-intro{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:.7rem}.search-intro h1{font-size:clamp(2rem,5.2vw,4.2rem);line-height:.97;letter-spacing:-.062em}.search-intro p{font-size:.95rem;margin:.45rem 0 0}.search-art{width:96px;height:74px;object-fit:cover;object-position:center;border-radius:.55rem;background:#edddbb}.live-nav form{margin:.8rem 0 .45rem}.live-row{max-width:42rem}.route-picks{margin:.45rem 0 .2rem}.all-public-fallback{gap:.35rem .85rem;font-size:.86rem}
+.section{padding-block:clamp(1.3rem,3.25vw,2.6rem)}.section-head{margin-bottom:.8rem;align-items:baseline;gap:.4rem 1rem}.section-head h2,.buy-guide h2{font-size:clamp(1.8rem,4.5vw,3rem);letter-spacing:-.045em}.section-head p{font-size:.9rem;max-width:50ch}.section-head>p{margin:.25rem 0 0}.grid{gap:.55rem;grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:0;padding:.72rem .8rem;border-radius:.45rem}.tile h3{font-size:clamp(1.2rem,2.45vw,1.6rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 .4rem}.tile-links{margin:0}.tile-links a{font-size:.86rem}
+.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;align-items:stretch}.finder-controls{padding:.85rem;border-radius:.45rem}.tool-card{display:flex;flex-direction:column}.tool-card h3{font-size:clamp(1.23rem,2.7vw,1.7rem);line-height:1.1;letter-spacing:-.04em}.tool-card p{margin:.4rem 0 .75rem;font-size:.89rem}.tool-card .button{margin:auto 0 0;align-self:flex-start;min-height:44px;padding:.4rem .8rem}.fit-fold{grid-column:1/-1}.fit-fold summary{cursor:pointer;font-weight:750;min-height:44px;padding:.54rem 0}.fit-fold:not([open]){padding-block:.12rem}
+.shop-list{display:flex;flex-wrap:wrap;gap:.5rem;border:0}.shop-list a{display:inline-flex;gap:.5rem;min-height:44px;padding:.48rem .72rem;border:1px solid var(--border);border-radius:.45rem}.platform{font:750 .95rem/1 var(--sans);letter-spacing:0}.route-action{font-size:1rem;text-decoration:none}.buy-guide{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem;align-items:start}.buy-guide .eyebrow{display:none}.buy-guide p:not(.eyebrow){margin-top:.45rem;font-size:.9rem}.answers summary{min-height:44px;padding:.6rem 0}.foot{padding-block:.8rem}
+@media(max-width:680px){.nav{padding-block:.3rem}.nav .seller-mark{width:44px;height:44px}.section-head{display:block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.buy-guide{grid-template-columns:1fr;gap:.6rem}.foot{gap:.2rem .8rem}}
+@media(max-width:460px){.shell{width:calc(100% - 24px)}.nav{flex-wrap:wrap;gap:.12rem}.nav .seller-brand{width:auto}.nav nav{width:100%;justify-content:space-between;gap:.12rem}.nav nav a,.nav .nav-shop{font-size:.86rem;min-height:44px;padding:.18rem .45rem}.search-intro{display:block}.search-art{display:none}.tile{padding:.6rem}.live-row input{font-size:16px}.live-row .button{padding-inline:.66rem}.route-picks button{font-size:.82rem;padding-inline:.5rem}}
+@media(min-width:351px) and (max-width:680px){.tool-card:nth-child(3){grid-column:1/-1}}@media(max-width:350px){.grid,.tools-grid{grid-template-columns:1fr}.tool-card .button{white-space:normal}.live-row input::placeholder{font-size:.85rem}}
 </style>
 <script src="fit.js?v=20261206-save" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="shell nav">
 <a class="seller-brand" href="#main" aria-label="Feral &amp; Free shopping guide home"><img class="seller-mark" src="feral-free-marketplace-logo.jpg" width="88" height="88" alt="" decoding="async"><span class="seller-brand-copy"><strong>Feral &amp; Free</strong><small>Shopping guide</small></span></a>
-<nav aria-label="Main navigation"><a href="#shop-now">Find an item</a><a href="#find">Fit tools</a><a href="#shops" class="nav-shop">Shop links</a></nav>
+<nav aria-label="Main navigation"><a href="#shop-now">Search</a><a href="#browse">Categories</a><a href="#find">Finders</a><a href="#shops" class="nav-shop">Shops</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
-<section class="hero shell" aria-labelledby="hero-title">
-<div class="hero-text">
-<p class="eyebrow">VINTAGE &amp; PRE-OWNED <span aria-hidden="true">•</span> SHOPPING GUIDE</p>
-<h1 id="hero-title">Good things are<br><em>worth finding again.</em></h1>
-<p class="lede">Find tops by measurement, check a frame’s opening, or look up a replacement by part number. When you find what you need, buy through the seller’s original listing.</p>
-<div class="hero-actions"><a class="button primary" href="#shop-now">Find an item</a><a class="button secondary" href="#find">Check size or fit</a></div>
-<p class="micro">Independent guide. Orders and questions stay with the original sellers and marketplaces.</p>
-</div>
-<div class="hero-art">
-<img src="treasures.svg" alt="" width="660" height="600">
-<span class="art-label">CLOTHING · HOUSEWARES · COLLECTIBLES</span>
-</div>
-</section>
 <section id="shop-now" class="shell live-nav" aria-labelledby="shop-now-title">
-<p class="eyebrow">FIND IT IN THE SHOPS</p>
-<h2 id="shop-now-title">What are you looking for?</h2>
-<p>Enter an item, material, or part number. Search Feral &amp; Free’s eBay, Poshmark, and Etsy listings from one box. Results open on the marketplace you choose. Prices and availability come from the marketplace, not a copied catalog.</p>
+<div class="search-intro">
+<div><h1 id="shop-now-title">Find something good.</h1><p>Search Feral &amp; Free’s eBay, Poshmark, and Etsy shops from one box.</p></div>
+<img class="search-art" src="treasures.svg" alt="" width="660" height="600" decoding="async">
+</div>
 <form id="live-shop-form" role="search" hidden>
 <label for="live-shop-query">Item or keyword</label>
 <div class="live-row"><input id="live-shop-query" maxlength="100" required autocomplete="off" placeholder="Try Pyrex, cashmere, or an Apple adapter"><button class="button primary" type="submit">Find it</button></div>
@@ -53,16 +51,28 @@
 </form>
 <p id="live-shop-status" class="live-result-title" role="status" aria-live="polite" hidden></p>
 <ul id="live-shop-results" class="live-results" aria-label="Suggested shopping links" hidden></ul>
-<div class="all-public-fallback"><a href="https://www.ebay.com/str/feralandfree">All listings on eBay</a><a href="https://poshmark.com/closet/feralandfree">Search the Poshmark closet</a><a href="#shops">All shop links</a><a href="#browse">Browse by category</a></div>
+<noscript><p>Use the links below to search directly on each marketplace.</p></noscript>
+<div class="all-public-fallback"><a href="https://www.ebay.com/str/feralandfree">Browse eBay</a><a href="https://poshmark.com/closet/feralandfree">Browse Poshmark</a><a href="#shops">All shops</a></div>
 </section>
+<section id="browse" class="shelves" aria-labelledby="browse-title"><div class="shell section">
+<div class="section-head"><h2 id="browse-title">Browse by category</h2><p>Opens the matching section of the eBay shop.</p></div>
+<div class="grid">
+<article class="tile mint"><h3>Clothing &amp; shoes</h3><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Womens-Clothing/_i.html?store_cat=81306775013">Women’s clothing</a></li><li><a href="https://www.ebay.com/str/feralandfree/Men/_i.html?store_cat=85494097013">Men’s clothing</a></li><li><a href="https://www.ebay.com/str/feralandfree/Children/_i.html?store_cat=85494099013">Kids’ clothing &amp; shoes</a></li></ul></article>
+<article class="tile pink"><h3>Vintage &amp; natural fibers</h3><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Vintage/_i.html?store_cat=81306779013">Vintage section</a></li><li><a href="https://www.ebay.com/str/feralandfree/100-Natural-Fibers/_i.html?store_cat=81306783013">Natural fibers</a></li></ul></article>
+<article class="tile cream"><h3>Home &amp; linens</h3><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Home-Decor/_i.html?store_cat=81306778013">Home decor</a></li><li><a href="https://www.ebay.com/str/feralandfree/Bedding-Linens/_i.html?store_cat=81306784013">Bedding &amp; linens</a></li><li><a href="https://www.ebay.com/str/feralandfree/Pottery/_i.html?store_cat=81306785013">Pottery</a></li></ul></article>
+<article class="tile lavender"><h3>Kitchen &amp; table</h3><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Kitchen-Items/_i.html?store_cat=81306777013">Kitchenware</a></li></ul></article>
+<article class="tile oat"><h3>Bags &amp; jewelry</h3><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Purse-Bags/_i.html?store_cat=83106421013">Purses &amp; bags</a></li><li><a href="https://www.ebay.com/str/feralandfree/Jewelry/_i.html?store_cat=85514587013">Jewelry</a></li></ul></article>
+<article class="tile sky"><h3>Collectibles &amp; gifts</h3><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Toys/_i.html?store_cat=83102006013">Toys</a></li><li><a href="https://www.ebay.com/str/feralandfree/Books/_i.html?store_cat=81306782013">Books</a></li><li><a href="https://www.ebay.com/str/feralandfree/Holidays/_i.html?store_cat=85494320013">Holiday finds</a></li><li><a href="https://www.ebay.com/str/feralandfree/Vintage-Advertising-Keychain/_i.html?store_cat=85878059013">Vintage keychains</a></li></ul></article>
+</div>
+</div></section>
 <section id="find" class="shell section tool-section" aria-labelledby="finder-title">
-<div class="section-head"><div><p class="eyebrow">SHOPPING TOOLS</p><h2 id="finder-title">Check the fit first.</h2></div><p>Shop by a measurement you know, not just a size label or the outside edge of a frame.</p></div>
+<div class="section-head"><h2 id="finder-title">Finders</h2><p>Use a measurement or part number to narrow your search.</p></div>
 <div class="tools-grid">
-<article class="finder-controls"><p class="eyebrow">FIND TOPS BY MEASUREMENT</p><h3>Find tops that fit like yours</h3><p>Compare flat measurements across selected tops. Listings with an unspecified length method are shown separately and ranked by width only.</p><a class="button primary" href="../feral-tops-matcher/">Find tops by fit</a></article>
-<article class="finder-controls"><p class="eyebrow">FRAME FINDER</p><h3>Will it fit my photo?</h3><p>Compare stated print sizes and measured windows on selected listings, then open the seller’s listing.</p><a class="button primary" href="https://cmcnosky.github.io/feral-frame-finder/">Open frame finder</a></article>
-<article class="finder-controls"><p class="eyebrow">PART FINDER</p><h3>Check an exact part number</h3><p>Look up a part number printed on the original. A matching code isn’t a fit guarantee; check the maker’s documentation before buying.</p><a class="button primary" href="../feral-part-finder/">Open the part finder</a></article>
-<article class="finder-controls" id="shirt-fit">
-<p class="eyebrow">CLOTHING FIT COMPARISON</p><h3>Will it fit like mine?</h3>
+<article class="finder-controls tool-card"><h3>Tops by measurement</h3><p>Find tops by flat width and length.</p><a class="button primary" href="../feral-tops-matcher/">Find tops</a></article>
+<article class="finder-controls tool-card"><h3>Frames by photo size</h3><p>Check the opening, not the outside dimensions.</p><a class="button primary" href="https://cmcnosky.github.io/feral-frame-finder/">Find frames</a></article>
+<article class="finder-controls tool-card"><h3>Parts by number</h3><p>Look up the number on your original part.</p><a class="button primary" href="../feral-part-finder/">Find parts</a></article>
+<details class="finder-controls fit-fold" id="shirt-fit">
+<summary>Compare a listing with something you own</summary>
 <p>Lay a similar garment that fits you flat. Compare its underarm-to-underarm width and shoulder-to-hem length with the same flat measurements in a listing. Use one unit for both.</p>
 <div id="fit-example" class="fit-example" data-checked="2026-12-06T02:53:00Z" hidden>
 <p><strong>From the shop:</strong> Magellan holiday hoodie, 21 in flat width and 29 in shoulder-to-hem length. Compare it with a hoodie you own. Listing checked December 5.</p>
@@ -83,29 +93,16 @@
   <p class="fit-result" id="fit-saved-status" role="status" aria-live="polite"></p>
 </div>
 </div><p class="fit-disclaimer">A comparison, not a fit guarantee. Stretch, cut, shoulders, and sleeves can change the fit. Don’t compare a circumference with a flat width.</p>
-</article>
-</div></section>
-<section id="browse" class="shelves" aria-labelledby="browse-title"><div class="shell section">
-<p class="eyebrow">BROWSE THE SHOP</p>
-<div class="section-head"><h2 id="browse-title">Browse by category.</h2><p>Start with an interest. Each link opens a category in Feral &amp; Free’s eBay shop, so you see what’s listed there now.</p></div>
-<div class="grid">
-<article class="tile mint"><span class="glyph" aria-hidden="true">✦</span><h3>Clothing &amp; shoes</h3><p>Vintage and everyday pieces for women, men, and kids.</p><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Womens-Clothing/_i.html?store_cat=81306775013">Women’s clothing</a></li><li><a href="https://www.ebay.com/str/feralandfree/Men/_i.html?store_cat=85494097013">Men’s clothing</a></li><li><a href="https://www.ebay.com/str/feralandfree/Children/_i.html?store_cat=85494099013">Kids’ clothing &amp; shoes</a></li></ul></article>
-<article class="tile pink"><span class="glyph" aria-hidden="true">≋</span><h3>Vintage &amp; natural fibers</h3><p>Browse the shop’s vintage section, or look for clothing by material.</p><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Vintage/_i.html?store_cat=81306779013">Vintage section</a></li><li><a href="https://www.ebay.com/str/feralandfree/100-Natural-Fibers/_i.html?store_cat=81306783013">Natural fibers</a></li></ul></article>
-<article class="tile cream"><span class="glyph" aria-hidden="true">◈</span><h3>Home &amp; linens</h3><p>Decorative finds and useful pieces for the house.</p><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Home-Decor/_i.html?store_cat=81306778013">Home decor</a></li><li><a href="https://www.ebay.com/str/feralandfree/Bedding-Linens/_i.html?store_cat=81306784013">Bedding &amp; linens</a></li><li><a href="https://www.ebay.com/str/feralandfree/Pottery/_i.html?store_cat=81306785013">Pottery</a></li></ul></article>
-<article class="tile lavender"><span class="glyph" aria-hidden="true">✿</span><h3>Kitchen &amp; table</h3><p>Kitchenware and table finds, from serving pieces to storage.</p><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Kitchen-Items/_i.html?store_cat=81306777013">Kitchenware</a></li></ul></article>
-<article class="tile oat"><span class="glyph" aria-hidden="true">◇</span><h3>Bags &amp; jewelry</h3><p>Handbags and small accessories to wear or collect.</p><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Purse-Bags/_i.html?store_cat=83106421013">Purses &amp; bags</a></li><li><a href="https://www.ebay.com/str/feralandfree/Jewelry/_i.html?store_cat=85514587013">Jewelry</a></li></ul></article>
-<article class="tile sky"><span class="glyph" aria-hidden="true">✳</span><h3>Collectibles &amp; gifts</h3><p>Older toys, books, holiday pieces, and small vintage finds.</p><ul class="tile-links"><li><a href="https://www.ebay.com/str/feralandfree/Toys/_i.html?store_cat=83102006013">Toys</a></li><li><a href="https://www.ebay.com/str/feralandfree/Books/_i.html?store_cat=81306782013">Books</a></li><li><a href="https://www.ebay.com/str/feralandfree/Holidays/_i.html?store_cat=85494320013">Holiday finds</a></li><li><a href="https://www.ebay.com/str/feralandfree/Vintage-Advertising-Keychain/_i.html?store_cat=85878059013">Vintage keychains</a></li></ul></article>
-</div>
+</details>
 </div></section>
 <section id="shops" class="section shop-section" aria-labelledby="shops-title"><div class="shell">
-<p class="eyebrow">FIND FERAL &amp; FREE ONLINE</p>
-<div class="section-head"><h2 id="shops-title">Shop where you like.</h2><p>Pick the marketplace that suits how you shop. Orders and messages stay on the marketplace you choose.</p></div>
+<div class="section-head"><h2 id="shops-title">Shop direct</h2><p>Prices, availability, and checkout stay with each marketplace.</p></div>
 <div class="shop-list">
-<a href="https://www.ebay.com/str/feralandfree"><span class="platform">eBay</span><span class="route-details">Browse the seller’s clothing, home goods, and collectibles by category.</span><span class="route-action">Open eBay</span></a>
-<a href="https://poshmark.com/closet/feralandfree"><span class="platform">Poshmark</span><span class="route-details">See the seller’s closet and use its filters to narrow the selection.</span><span class="route-action">Open Poshmark</span></a>
-<a href="https://www.mercari.com/u/feralandfreeco/"><span class="platform">Mercari</span><span class="route-details">See the seller’s Mercari profile for its current listings.</span><span class="route-action">Open Mercari</span></a>
-<a href="https://www.etsy.com/shop/FeralandFreeCompany"><span class="platform">Etsy</span><span class="route-details">Visit Feral and Free Company for vintage decor and collectibles.</span><span class="route-action">Open Etsy</span></a>
-<a href="https://www.depop.com/feralandfreeco/"><span class="platform">Depop</span><span class="route-details">Browse the seller’s Depop shop.</span><span class="route-action">Open Depop</span></a>
+<a href="https://www.ebay.com/str/feralandfree"><span class="platform">eBay</span><span class="route-action" aria-hidden="true">↗</span></a>
+<a href="https://poshmark.com/closet/feralandfree"><span class="platform">Poshmark</span><span class="route-action" aria-hidden="true">↗</span></a>
+<a href="https://www.mercari.com/u/feralandfreeco/"><span class="platform">Mercari</span><span class="route-action" aria-hidden="true">↗</span></a>
+<a href="https://www.etsy.com/shop/FeralandFreeCompany"><span class="platform">Etsy</span><span class="route-action" aria-hidden="true">↗</span></a>
+<a href="https://www.depop.com/feralandfreeco/"><span class="platform">Depop</span><span class="route-action" aria-hidden="true">↗</span></a>
 </div></div>
 </section>
 <section id="before-you-buy" class="shell section buy-guide" aria-labelledby="buy-title">
@@ -115,9 +112,9 @@
 <details><summary>What should I look at besides the price?</summary><p>Check the photos and condition notes for wear or flaws, then look at the total with shipping and any fees. Return terms can vary by marketplace or listing.</p></details>
 <details><summary>Can I save a find for later?</summary><p>On eBay, use <strong>Add to Watchlist</strong> on an item or <strong>Save Seller</strong> on the shop. On Poshmark or Mercari, use <strong>Follow</strong> on the seller’s profile to find the shop again. Saving or following doesn’t reserve an item.</p></details>
 </div></section>
-<section class="shell section closing"><div><p class="eyebrow">WORTH ANOTHER LOOK</p><h2>See what turns up.</h2><p>Availability, shipping, and returns are shown on each marketplace’s listing.</p></div><a class="button primary" href="https://www.ebay.com/str/feralandfree">Open the eBay shop</a></section>
+
 </main>
-<footer><div class="shell foot"><div class="wordmark">Feral <i>&amp;</i> Free</div><p>Independent website concept. Not an official Feral &amp; Free storefront. Purchases take place on the linked marketplaces.</p><a class="cleargrain-credit" href="https://cleargraindocs.com/" style="display:inline-flex;align-items:center;gap:.4rem;color:inherit;text-decoration:underline;text-underline-offset:.16em"><img src="https://cleargraindocs.com/assets/brand/cleargrain-favicon-v79-64.png" alt="" width="20" height="20" loading="lazy" decoding="async" style="display:block;width:20px;height:20px;flex:0 0 20px;border-radius:0"><span>Built by Cleargrain</span></a><a href="#main">Back to top</a></div></footer>
+<footer><div class="shell foot"><div class="wordmark">Feral <i>&amp;</i> Free</div><p>Independent shopping guide. Purchases go through the linked marketplaces.</p><a class="cleargrain-credit" href="https://cleargraindocs.com/" style="display:inline-flex;align-items:center;gap:.4rem;color:inherit;text-decoration:underline;text-underline-offset:.16em"><img src="https://cleargraindocs.com/assets/brand/cleargrain-favicon-v79-64.png" alt="" width="20" height="20" loading="lazy" decoding="async" style="display:block;width:20px;height:20px;flex:0 0 20px;border-radius:0"><span>Built by Cleargrain</span></a><a href="#main">Back to top</a></div></footer>
 <script id="live-shop-script">
 (() => {
   const categories = [["Frames & wall decor","frame frames photo picture mirror wall art artwork print photos brass matted","Home-Decor","81306778013"],["Women’s clothing","women womens blouse shirt jacket dress skirt pants jeans sweater blazer linen wool silk cardigan","Womens-Clothing","81306775013"],["Men’s clothing","men mens shirt jacket hoodie boots sweater coat pants jeans","Men","85494097013"],["Kids’ clothing & shoes","kid kids child children toddler baby boys girls shoes","Children","85494099013"],["Natural fibers","linen wool silk cotton cashmere fiber mohair alpaca rayon hemp","100-Natural-Fibers","81306783013"],["Bedding & linens","bedding linens blanket quilt sheets pillow towels textile","Bedding-Linens","81306784013"],["Pottery","pottery ceramic vase bowl stoneware porcelain planters mugs clay","Pottery","81306785013"],["Kitchenware","kitchen pyrex pitcher cookware cookware pans pan plate plates glassware serving flatware bowl dishes tea teapot mug","Kitchen-Items","81306777013"],["Bags & purses","bag bags purse purses handbag handbags tote clutch satchel shoulder backpack","Purse-Bags","83106421013"],["Jewelry","jewelry ring earrings necklace bracelet pendant brooch watch sterling gold pearls","Jewelry","85514587013"],["Toys","toys toy game games doll dolls plush figure lego puzzle","Toys","83102006013"],["Books","book books novel vintage reading manuals","Books","81306782013"],["Holiday finds","holiday holidays christmas ornament ornaments halloween stocking easter","Holidays","85494320013"],["Vintage keychains","keyring keychain keychains advertising souvenir","Vintage-Advertising-Keychain","85878059013"],["Electronics","electronic electronics camera audio cables charger dvd adapter powerbook computer apple stereo amp remote","Electronics","83106632013"],["Replacement parts","part parts oem replacement adapter remotes knob knobs lid lids components","PARTS","85819398013"],["Outdoor gear","camping fishing hiking outdoors outdoor outdoor gear","Outdoor-Gear","81306780013"],["Hats","hat hats cap caps beanie snapback baseball trucker","Hats","83106422013"],["Wallets","wallet wallets billfold cardholder leather","Mens-Leather-Wallets","85493385013"],["Pet goods","pets dog dogs puppy leash collar canine cat cats feline kitten","DOGS","85494319013"],["Cat goods & collectibles","cat cats feline kitten cat-themed","CATS","85494318013"],["Fragrance","perfume fragrance cologne parfum edt scent","Perfume-Fragrance-Cologne","85611631013"],["Personal care","personal care beauty grooming toiletry toiletries brush hair","Personal-Care","85129993013"]];
