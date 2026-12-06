@@ -9,14 +9,14 @@
 <meta property="og:title" content="Feral &amp; Free Shopping Guide">
 <meta property="og:description" content="Browse Feral &amp; Free’s vintage clothing, housewares, accessories, and collectibles on its existing marketplaces.">
 <meta property="og:url" content="https://cmcnosky.github.io/feral-and-free-preview/">
-<meta property="og:image" content="https://cmcnosky.github.io/feral-and-free-preview/feral-free-social-v4.jpg">
+<meta property="og:image" content="https://cmcnosky.github.io/feral-and-free-preview/feral-free-social-v5.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The original black-and-white Feral &amp; Free logo with a bison and sunburst.">
+<meta property="og:image:alt" content="Feral &amp; Free’s bison and lettering in a forest-green, rust, and gold vintage emblem.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Feral &amp; Free Shopping Guide">
-<meta name="twitter:image" content="https://cmcnosky.github.io/feral-and-free-preview/feral-free-social-v4.jpg">
+<meta name="twitter:image" content="https://cmcnosky.github.io/feral-and-free-preview/feral-free-social-v5.jpg">
 <link rel="stylesheet" href="style.css?v=6">
 <style>
 .live-nav{margin-top:clamp(1rem,3vw,2.4rem);border:1px solid #b4beac;border-radius:1.15rem;background:#f7f1e6;padding:clamp(1.15rem,4vw,2.5rem);color:#242f26}.live-nav h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:.14em 0}.live-nav p{max-width:65ch}.live-nav form{margin:1.15rem 0}.live-nav label{display:block;font-weight:750;margin-bottom:.35rem}.live-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem;max-width:42rem}.live-row input{min-width:0;min-height:48px;border:1px solid #697866;border-radius:.5rem;padding:.65rem .8rem;font:inherit;color:#242f26;background:#fff}.live-nav .button{min-height:44px}.route-picks{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}.route-picks button,.live-results a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #a4b2a0;border-radius:.5rem;background:#fff;color:#24452e;padding:.35rem .65rem;font:inherit;font-weight:650}.route-picks button{cursor:pointer}.route-picks button:hover,.live-results a:hover{background:#e5efe2}.live-results{padding-left:0;display:flex;flex-wrap:wrap;gap:.55rem;list-style:none}.live-nav :focus-visible{outline:2px solid #374f39;outline-offset:3px}.live-result-title{font-weight:750}.live-nav [hidden]{display:none!important}.all-public-fallback{display:flex;flex-wrap:wrap;gap:.85rem}.all-public-fallback a{min-height:44px;display:inline-flex;align-items:center}.live-nav noscript p{margin-bottom:.5rem}
@@ -162,10 +162,14 @@ body{background:var(--paper)}.top{background:#f8f3e8;border-bottom:1px solid #c6
     const words = new Set(q.split(' '));
     const score = keys => keys.split(' ').reduce((sum,w)=>sum+(words.has(w)?w.length>5?3:2:0),0);
     const links = [];
+    const dims = raw.match(/\b(\d{1,2}(?:\.\d{1,2})?)\s*[x×✕]\s*(\d{1,2}(?:\.\d{1,2})?)\b/i);
+    const candidate = dims ? Number(dims[1])+'x'+Number(dims[2]) : '';
+    const knownSize = new Set(['1.75x2.25','3x3','3.5x5.5','4x6','4.5x4.5','5x7','8x10']).has(candidate) ? candidate : '';
+    const onlySize = knownSize && raw.replace(dims[0], '').trim().match(/^(?:inches|in|")?$/i);
     for (const [name,keys,href] of tools) {
-      if (score(keys)>0 || (name.includes('part') && /\b\d{3,}-\d{3,}(?:-[a-z])?\b/i.test(raw))) {
-        const size=raw.match(/\b([1-9]\d?)\s*[x×✕]\s*([1-9]\d?)\b/i);
-        links.push([name, name.includes('frame')&&size?href+'?size='+size[1]+'x'+size[2]:href]);
+      const frame = name.includes('frame');
+      if (score(keys)>0 || (frame && onlySize) || (name.includes('part') && /\b\d{3,}-\d{3,}(?:-[a-z])?\b/i.test(raw))) {
+        links.push([name, frame&&knownSize?href+'?size='+knownSize:href]);
       }
     }
     const matches = categories.map(c=>[score(c[1]), c]).filter(([s])=>s>0).sort((a,b)=>b[0]-a[0]).slice(0,4);
