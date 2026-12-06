@@ -23,6 +23,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%278%27 fill=%27%23202422%27/%3E%3Ctext x=%278%27 y=%2743%27 fill=%27%23f1eee6%27 font-family=%27Georgia%27 font-size=%2730%27%3ECM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css?v=20261122-navigation">
   <link rel="stylesheet" href="/why-hire/guide-layout.css?v=b13c3cbf5e67">
+  <style>
+    .caseVisual {margin:1.1rem 0;max-width:38rem}
+    .caseVisual svg,.caseVisual img {display:block;width:100%;height:auto;border-radius:.65rem}
+    .caseVisual figcaption {font-size:.9rem;line-height:1.5;margin-top:.45rem}
+    .sampleVisual {display:block;width:100%;height:auto;border-radius:.5rem;margin:.85rem 0}
+  </style>
 </head>
 <body class="careerGuide">
   <a class="skipLink" href="#main">Skip to content</a>
@@ -77,6 +83,15 @@
             <span class="technicalMeta">Software infrastructure · Rust · Pull request #8374</span>
           </div>
           <h3>Tokio: let developers choose which operations to compile</h3>
+          <figure class="caseVisual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" fill="none" role="img" aria-labelledby="tokio-visual-title tokio-visual-desc">
+<title id="tokio-visual-title">Tokio · conditional selection</title><desc id="tokio-visual-desc">At compile time, configured branches are removed or kept. At runtime, select polls only the remaining branches.</desc>
+<rect width="640" height="260" rx="22" fill="#19242b"/>
+<path d="M30 33h62" stroke="#71ddaa" stroke-width="4" stroke-linecap="round"/>
+<g font-family="system-ui, sans-serif">
+<text x="30" y="79" fill="#fff" font-size="33" font-weight="700">Tokio · conditional selection</text>
+<rect x="30" y="108" width="250" height="120" rx="15" fill="#26353d"/><rect x="360" y="108" width="250" height="120" rx="15" fill="#223d37"/><text x="52" y="139" fill="#b0bfcd" font-size="20">COMPILE TIME</text><text x="52" y="174" fill="#fff" font-size="30">Filter branches</text><text x="52" y="205" fill="#bcd5c9" font-size="22">Keep only enabled</text><text x="382" y="139" fill="#b0d8c3" font-size="20">RUNTIME</text><text x="382" y="174" fill="#fff" font-size="30">Poll what’s left</text><text x="382" y="205" fill="#bcd5c9" font-size="22">Same selection flow</text>
+<path d="M301 168h37m-12-12 12 12-12 12" stroke="#71ddaa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg><figcaption>Branches excluded by configuration are removed before the runtime selection logic is generated.</figcaption></figure>
           <p class="featureOutcome"><strong>Problem:</strong> Developers needed one selection flow that could include or leave out operations for different platforms or optional features, without copying that flow for every configuration.</p>
           <p class="featureOutcome"><strong>Result:</strong> Tokio approved and merged the feature and regression tests. The merged change lets developers leave out unavailable operations at compile time without changing how the remaining operations are selected.</p>
           <p class="contributionRole"><strong>My role:</strong> I turned the request into required behavior, coordinated implementation and regression coverage, used compiler probes to answer the expansion concern, and followed maintainer questions through resolution.</p>
@@ -118,6 +133,15 @@
             <span class="technicalMeta">Monitoring and dashboards · Go · Pull request #131070</span>
           </div>
           <h3>Grafana: repaired shared dashboard links</h3>
+          <figure class="caseVisual"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" fill="none" role="img" aria-labelledby="grafana-visual-title grafana-visual-desc">
+<title id="grafana-visual-title">Grafana · shared dashboard links</title><desc id="grafana-visual-desc">A shortened dashboard link should use the authenticated numeric organization ID when applicable, not an internal namespace.</desc>
+<rect width="640" height="260" rx="22" fill="#19242b"/>
+<path d="M30 33h62" stroke="#ffae62" stroke-width="4" stroke-linecap="round"/>
+<g font-family="system-ui, sans-serif">
+<text x="30" y="79" fill="#fff" font-size="33" font-weight="700">Grafana · shared dashboard links</text>
+<rect x="30" y="108" width="250" height="120" rx="15" fill="#3f2b29"/><rect x="360" y="108" width="250" height="120" rx="15" fill="#3b3327"/><text x="52" y="139" fill="#f6b4ad" font-size="20">BEFORE</text><text x="52" y="174" fill="#fff" font-size="30">Namespace</text><text x="52" y="205" fill="#e5bbb3" font-size="22">Not an org ID</text><text x="382" y="139" fill="#ffd6a9" font-size="20">AFTER</text><text x="382" y="174" fill="#fff" font-size="30">Numeric org ID</text><text x="382" y="205" fill="#f2d5b4" font-size="22">When applicable</text>
+<path d="M301 168h37m-12-12 12 12-12 12" stroke="#ffae62" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg><figcaption>The response now uses the authenticated numeric organization ID on self-hosted deployments. Grafana Cloud omits the ID.</figcaption></figure>
           <p class="featureOutcome"><strong>Problem:</strong> A shared link could use the wrong organization identifier, leaving a recipient in the wrong organization or preventing the link from opening.</p>
           <p class="featureOutcome"><strong>Result:</strong> Grafana approved and merged the repair into <code>main</code>, closing the tracked issue. The fix uses the correct organization ID for each supported deployment type, and five Go handler test cases cover the affected configurations.</p>
           <p class="contributionRole"><strong>My role:</strong> I translated the reported mismatch into required behavior across self-hosted Grafana, Grafana Cloud, and configured subpaths. I directed implementation and regression coverage, reviewed the results, and followed the change through upstream review and merge.</p>
@@ -150,8 +174,8 @@
     <section class="section" id="website-projects" aria-labelledby="website-projects-heading">
       <div class="sectionHead"><p class="eyebrow">Cleargrain portfolio</p><h2 id="website-projects-heading">Website projects</h2></div>
       <div class="capabilityGrid">
-        <article><h3>Blue Star Spray Foam</h3><p>I designed an intake prototype that brings plans, photos, measurements, and project details into one request an estimator can review. The prototype has not been adopted by the business.</p><a class="textLink" href="/website-projects/#blue-star">See the Blue Star walkthrough</a></article>
-        <article><h3>Kiss It Good Buy</h3><p>I built an independent redesign that makes a changing resale catalog browsable without asking the shop to run a second checkout.</p><a class="textLink" href="/website-projects/#kiss-it-good-buy">See the catalog project</a></article>
+        <article><h3>Blue Star Spray Foam</h3><img class="sampleVisual" src="/blue-star-spray-foam-preview/assets/blue-star-link-preview-v9.jpg" alt="Blue Star layout with the headline beside a spray-foam work scene" width="1200" height="630" loading="lazy" decoding="async"><p>I designed an intake prototype that brings plans, photos, measurements, and project details into one request an estimator can review. The prototype has not been adopted by the business.</p><a class="textLink" href="/website-projects/#blue-star">See the Blue Star walkthrough</a></article>
+        <article><h3>Kiss It Good Buy</h3><img class="sampleVisual" src="/kiss-it-goodbuy-preview/assets/kiss-it-good-buy-gallery-ddd54e1f774da8c5.png" alt="Kiss It Good Buy showroom and portfolio title artwork" width="1200" height="630" loading="lazy" decoding="async"><p>I built an independent redesign that makes a changing resale catalog browsable without asking the shop to run a second checkout.</p><a class="textLink" href="/website-projects/#kiss-it-good-buy">See the catalog project</a></article>
       </div>
       <p><a class="button" href="/website-projects/">See all six website projects</a></p>
     </section>
