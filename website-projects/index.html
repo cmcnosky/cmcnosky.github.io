@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Projects | Cleargrain</title>
+<meta name="description" content="Six website projects by Chris McNosky. See the problem, the design decision, and what each project demonstrates.">
+<link rel="canonical" href="https://cmcnosky.github.io/website-projects/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website Projects | Chris McNosky">
+<meta property="og:description" content="Six website projects covering project intake, online catalogs, ordering, events, and merchandise.">
+<meta property="og:url" content="https://cmcnosky.github.io/website-projects/">
+<meta name="theme-color" content="#eff1e9">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff1e9;color:#202c23;font:1rem/1.55 system-ui,sans-serif}a{color:#235336;text-underline-offset:.22em}a:focus-visible,summary:focus-visible{outline:3px solid #996b36;outline-offset:4px}.shell{width:min(70rem,calc(100% - 2rem));margin-inline:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;border-bottom:1px solid #bdc6b8}.top a{font-weight:700}.brand{text-decoration:none;font-size:1.22rem;letter-spacing:-.045em}.intro{padding:clamp(2.5rem,6vw,5rem) 0 2rem}.eyebrow,.topic{font-size:.8rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#375d43}.intro h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:1;letter-spacing:-.065em;margin:.2em 0}.intro p:last-child{max-width:42rem;font-size:clamp(1rem,2vw,1.22rem)}.project figure{margin:1rem 0}.project img{display:block;width:100%;height:auto;max-height:16rem;object-fit:contain;border-radius:.5rem;background:#e8eee5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.project{background:#fcfcf8;border:1px solid #c4cdc0;border-radius:1rem;padding:clamp(1.15rem,3vw,2rem);scroll-margin-top:1rem}.project:target{outline:2px solid #446c52;outline-offset:2px}.projectHead{display:flex;justify-content:space-between;align-items:center;gap:.7rem}.number{font-size:.84rem;font-variant-numeric:tabular-nums;font-weight:750;color:#516257}.tag{background:#e2ebdf;color:#295037;border-radius:10rem;padding:.2rem .65rem;font-size:.76rem;font-weight:700;text-align:center}.project h2{font-size:clamp(1.45rem,4vw,2.15rem);letter-spacing:-.045em;margin:.55rem 0 0;line-height:1.12}.topic{margin:.45rem 0 1rem}.flow{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:1rem 0;list-style:none}.flow li{font-size:.82rem;border:1px solid #cad4c8;background:#f2f6f0;border-radius:.45rem;padding:.3rem .54rem}summary{cursor:pointer;font-weight:700;color:#235336;padding:.35rem 0}.limit{border-top:1px solid #d7ddd4;padding-top:.8rem;margin:1rem 0 0;font-size:.87rem;color:#415449}.foot{padding:1.6rem 0 2.4rem;font-size:.88rem}.skip{position:absolute;left:-1000px}.skip:focus{left:1rem;top:1rem;background:white;padding:.6rem}@media(max-width:42rem){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to projects</a>
+<header class="shell top"><a class="brand" href="https://cleargraindocs.com">Cleargrain</a><a href="/why-hire/">About Chris</a></header>
+<main class="shell" id="main"><section class="intro"><p class="eyebrow">Chris McNosky · Portfolio</p><h1>Website projects</h1><p>Six examples of how I organize information and design useful workflows. Independent concepts are labeled. The walkthroughs do not take orders or send inquiries.</p></section>
+    <div class="grid">
+      <article class="project" id="blue-star" aria-labelledby="blue-star-heading">
+        <div class="projectHead"><span class="tag">Independent prototype</span></div>
+        <h2 id="blue-star-heading">Blue Star Spray Foam</h2>
+        <p class="topic">Quote intake</p>
+        <figure><img src="/blue-star-spray-foam-preview/assets/blue-star-link-preview-v9.jpg" alt="Blue Star layout with the headline beside a spray-foam work scene" width="1200" height="630" loading="lazy" decoding="async"></figure>
+        <p>A contractor needs more than a name and phone number to understand a spray-foam job.</p>
+        <p>Designed a guided request that groups job details, measurements, plans, and photos in one place. The contractor still decides scope, pricing, and scheduling.</p>
+        <ol class="flow" aria-label="Example workflow"><li>Project details</li><li>Plans and photos</li><li>Measurements</li><li>Estimator review</li></ol>
+        <details><summary>Walk through a sample request</summary><p><strong>Fictional example:</strong> A homeowner is considering spray foam for an attic. The request captures the project type and affected surfaces, lets them attach a plan or photos, and gives the estimator the materials in one place. Missing measurements remain a follow-up question. The tool does not quote a price or book a job.</p></details>
+        <p class="limit">This walkthrough uses fictional details and does not send a quote request. The business has not adopted this prototype.</p>
+      </article>
+      <article class="project" id="kiss-it-good-buy" aria-labelledby="kiss-it-good-buy-heading">
+        <div class="projectHead"><span class="tag">Independent redesign</span></div>
+        <h2 id="kiss-it-good-buy-heading">Kiss It Good Buy</h2>
+        <p class="topic">Catalog &amp; consignment</p>
+        <figure><img src="/kiss-it-goodbuy-preview/assets/kiss-it-good-buy-gallery-ddd54e1f774da8c5.png" alt="Kiss It Good Buy showroom and portfolio title artwork" width="1200" height="630" loading="lazy" decoding="async"></figure>
+        <p>A resale shop has a changing assortment and needs a way to show what’s available without maintaining a second checkout.</p>
+        <p>Built a browsable catalog from the shop’s public inventory and designed a consignment email draft that prompts sellers for useful details and photos.</p>
+        <ol class="flow" aria-label="Example workflow"><li>Browse inventory</li><li>Open the shop’s listing</li></ol>
+        
+        <p class="limit">The prototype does not take orders or send messages. It is not the shop’s official site.</p>
+      </article>
+      <article class="project" id="grapevine-rocks-live" aria-labelledby="grapevine-rocks-live-heading">
+        <div class="projectHead"><span class="tag">Site &amp; shop prototype</span></div>
+        <h2 id="grapevine-rocks-live-heading">Grapevine Rocks Live</h2>
+        <p class="topic">Live music &amp; merchandise</p>
+        <figure><img src="/grapevine-rocks-live/assets/grl-stage-amber-share-v5.jpg" alt="Live Music in Grapevine artwork with a guitarist under orange and pink lights" width="1200" height="630" loading="lazy" decoding="async"></figure>
+        <p>Visitors want to find a show quickly; shoppers need to see what they’re choosing before they add it to a cart.</p>
+        <p>Designed venue and music listings, plus a merchandise shop with size and color options, matching product images, and a cart.</p>
+        <ol class="flow" aria-label="Example workflow"><li>Choose a size</li><li>Pick a color</li><li>Review cart</li></ol>
+        
+        <p class="limit">The shop is a demonstration. Checkout and fulfillment are not enabled.</p>
+      </article>
+      <article class="project" id="tolberts" aria-labelledby="tolberts-heading">
+        <div class="projectHead"><span class="tag">Independent redesign</span></div>
+        <h2 id="tolberts-heading">Tolbert’s</h2>
+        <p class="topic">Venue navigation</p>
+        <figure><img src="/tolberts-preview/assets/social-preview-20261201-aligned-storefront.jpg" alt="Tolbert’s project artwork showing the storefront, chili, and live music" width="2400" height="1614" loading="lazy" decoding="async"></figure>
+        <p>Visitors looking for tonight’s music shouldn’t have to dig through the food menu.</p>
+        <p>Moved live music ahead of menus and gave the schedule, directions, and food distinct places on the page.</p>
+        <ol class="flow" aria-label="Example workflow"><li>Live music</li><li>Plan a visit</li><li>Menus</li></ol>
+        
+        <p class="limit">This is a design concept, not the restaurant’s official site or a current event calendar.</p>
+      </article>
+      <article class="project" id="weinbergers" aria-labelledby="weinbergers-heading">
+        <div class="projectHead"><span class="tag">Independent redesign</span></div>
+        <h2 id="weinbergers-heading">Weinberger’s Deli</h2>
+        <p class="topic">Menu &amp; ordering</p>
+        <figure><img src="/weinbergers-deli/assets/weinbergers-storefront-reuben-v60.jpg" alt="The deli storefront and a Reuben side by side" width="1200" height="630" loading="lazy" decoding="async"></figure>
+        <p>On a phone, people should be able to see the food and find how to order without hunting.</p>
+        <p>Reworked the menu layout and surfaced ordering links. The redesign leaves transactions with the deli’s existing ordering services.</p>
+        <ol class="flow" aria-label="Example workflow"><li>Browse the menu</li><li>Find an ordering option</li></ol>
+        
+        <p class="limit">This is a design concept, not the deli’s official site. This page doesn’t take orders.</p>
+      </article>
+      <article class="project" id="cleargrain" aria-labelledby="cleargrain-heading">
+        <div class="projectHead"><span class="tag">Own live site</span></div>
+        <h2 id="cleargrain-heading">Cleargrain</h2>
+        <p class="topic">Services &amp; project intake</p>
+        <p><a href="https://cleargraindocs.com/work/cleargrain-website/">View the Cleargrain website case study</a></p>
+        <p>Small businesses need to understand what they can ask for before they start a project.</p>
+        <p>Built my own site around websites and business tools, with work samples and a way for prospective customers to describe what they need.</p>
+        <ol class="flow" aria-label="Example workflow"><li>See services</li><li>Review work samples</li><li>Start an inquiry</li></ol>
+        
+        <p class="limit">Cleargrain is my business. Its site is live. <a href="https://cleargraindocs.com">Visit Cleargrain</a>.</p>
+      </article>
+    </div>
+</main>
+<footer class="shell foot">Made by <a href="https://cleargraindocs.com">Cleargrain</a>.</footer>
+</body>
+</html>
