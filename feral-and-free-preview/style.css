@@ -70,3 +70,6 @@
 
 /* Original Feral & Free marketplace mark. */
 .nav .seller-brand{display:inline-flex;align-items:center;gap:.65rem;flex:none;text-decoration:none;line-height:1.07;font-family:var(--sans);font-size:.83rem;letter-spacing:.045em;font-weight:750;color:inherit}.seller-mark{display:block;flex:none;border-radius:50%;width:66px;height:66px}.seller-brand span{white-space:nowrap}@media(max-width:680px){.nav .seller-brand{gap:.35rem;font-size:.72rem;letter-spacing:.02em}.nav .seller-mark{width:47px;height:47px}}
+
+/* Readable wordmark: a true text name alongside the original mark. */
+.nav .seller-mark{width:88px;height:88px}.nav .seller-brand-copy{display:grid;gap:.23rem}.nav .seller-brand-copy strong{font-size:1.35rem;letter-spacing:-.025em}.nav .seller-brand-copy small{font-size:.78rem;font-weight:600;letter-spacing:0}.nav{padding-block:.5rem}@media(max-width:680px){.nav .seller-mark{width:68px;height:68px}.nav .seller-brand-copy strong{font-size:1.1rem}.nav .seller-brand-copy small{font-size:.75rem}}@media(max-width:460px){.nav{flex-wrap:wrap;gap:.45rem;padding-block:.55rem}.nav .seller-brand{width:100%;gap:.6rem}.nav nav{width:100%;justify-content:flex-start;gap:1rem}.nav nav a{font-size:.87rem}.nav .nav-shop{padding:.3rem .55rem}}

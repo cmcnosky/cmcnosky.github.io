@@ -6,3 +6,5 @@
 .size-key{font-size:.88rem;color:#465144;margin:.65rem 0;max-width:50ch}
 
 .head .seller-brand{display:inline-flex;align-items:center;gap:.65rem;min-width:0}.head .seller-mark{width:52px;height:52px;border-radius:50%;flex:none}.head .seller-brand .brand-copy{display:block;color:inherit;font:inherit;line-height:1.05;letter-spacing:inherit;text-transform:none}.head .brand-copy small{display:block;margin-top:.25rem;font:700 .64rem/1.15 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase}@media(max-width:38rem){.head .seller-mark{width:40px;height:40px}.head .seller-brand{gap:.45rem}}
+
+.head .seller-mark{width:76px;height:76px}.head .brand-copy small{font-size:.76rem;letter-spacing:.015em;text-transform:none}@media(max-width:38rem){.head .seller-mark{width:61px;height:61px}}@media(max-width:28rem){.head{flex-wrap:wrap;gap:.45rem}.head .seller-brand{width:100%}.head .quiet{margin-left:0}}
