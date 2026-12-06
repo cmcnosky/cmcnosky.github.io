@@ -32,13 +32,6 @@
   const example = byId('fit-example'), stamp = Date.parse(example.dataset.checked);
   if (Date.now() >= stamp && Date.now() - stamp <= 7 * 86400000) {
     example.hidden = false;
-    byId('fit-example-demo')?.addEventListener('click', () => {
-      const factor = unit.value === 'cm' ? 2.54 : 1;
-      [20,27,21,29].forEach((value,i) => {fields[i].value = String(Math.round(value * factor * 100) / 100);});
-      button.click();
-      result.textContent = 'Example only. ' + result.textContent;
-      result.focus();
-    });
     byId('fit-example-use').addEventListener('click', () => {
       const factor = unit.value === 'cm' ? 2.54 : 1;
       fields[2].value = String(Math.round(21 * factor * 100) / 100);
