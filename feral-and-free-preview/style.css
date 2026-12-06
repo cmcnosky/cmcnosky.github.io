@@ -67,3 +67,6 @@
 .fit-example p{margin:.5rem 0 .75rem}
 .finder-controls .fit-example .button{margin:0 .45rem .35rem 0;min-height:44px;padding:.4rem .75rem}
 .fit-example a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em;font-weight:700;font-size:.88rem}
+
+/* Original Feral & Free marketplace mark. */
+.nav .seller-brand{display:inline-flex;align-items:center;gap:.65rem;flex:none;text-decoration:none;line-height:1.07;font-family:var(--sans);font-size:.83rem;letter-spacing:.045em;font-weight:750;color:inherit}.seller-mark{display:block;flex:none;border-radius:50%;width:66px;height:66px}.seller-brand span{white-space:nowrap}@media(max-width:680px){.nav .seller-brand{gap:.35rem;font-size:.72rem;letter-spacing:.02em}.nav .seller-mark{width:47px;height:47px}}
