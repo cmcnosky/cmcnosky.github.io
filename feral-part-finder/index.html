@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Part Finder | Feral &amp; Free</title>
+<style>
+:root{color-scheme:light;--paper:#f5eee2;--ink:#262c27;--green:#254b40;--line:#bcb5a7;--soft:#e7eadf}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 system-ui,sans-serif}main,footer{max-width:51rem;margin:auto;padding:1.4rem clamp(1.25rem,5vw,3rem)}header{margin-block:2rem}.brand{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.825rem}a{color:var(--green);text-underline-offset:.2em}h1,h2,h3{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(2.4rem,9vw,4.6rem);margin:.4em 0 .2em}h2{font-size:1.65rem}p{max-width:58ch}form,.panel{padding:clamp(1rem,4vw,1.7rem);border:1px solid var(--line);border-radius:.6rem;background:#fffaf2;margin-block:1.25rem}label{font-weight:700;display:block;margin-bottom:.35rem}.row{display:flex;gap:.55rem;flex-wrap:wrap}input,button,.button{border:1px solid var(--green);border-radius:.25rem;font:inherit;padding:.65rem .85rem;min-height:2.75rem}input{flex:1 1 13rem;min-width:0;color:var(--ink);background:white}button,.button{background:var(--green);color:white;font-weight:700;cursor:pointer}.button{display:inline-flex;align-items:center;text-decoration:none}a:hover{text-decoration-thickness:2px}.hint{font-size:.91rem}.panel{background:var(--soft)}.panel h2{margin-top:0}.shops{display:flex;gap:.5rem 1.3rem;flex-wrap:wrap;padding:0;list-style:none}.shops a{display:inline-flex;align-items:center;min-height:2.75rem}:focus-visible{outline:3px solid #9b451d;outline-offset:3px}[hidden]{display:none!important}footer{border-top:1px solid var(--line);font-size:.87rem}
+</style></head><body><main><a class="brand" href="../feral-and-free-preview/">← Feral &amp; Free</a>
+<header><h1>Part Finder</h1><p>Check a manufacturer model or part number against the replacement parts we've checked from Feral &amp; Free.</p></header>
+<form id="finder" novalidate><label for="number">Model or part number</label><div class="row"><input id="number" maxlength="72" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="hint"><button type="submit">Check number</button></div><p class="hint" id="hint">Use the full number, including the letters at the end. Look for it on the maker’s label or stamped on the original part.</p></form>
+<noscript><p>The number lookup requires JavaScript. You can still browse the shops below.</p></noscript>
+<section id="results" class="panel" hidden aria-labelledby="result-title"><h2 id="result-title" tabindex="-1"></h2><p id="detail"></p><div id="offer" hidden><a class="button" href="https://www.mercari.com/us/item/m26361042636/" data-feral-click="mercari:m26361042636">View part on Mercari</a><p class="hint">Listing checked December 6, 2026. Check current availability on Mercari.</p></div><p id="maker" hidden><a href="https://macdat.net/files/pdf/apple/developer_notes/powerbook_160_180.pdf#page=32">Apple’s PowerBook 160/180 developer note (PDF)</a></p></section>
+<section aria-labelledby="shops"><h2 id="shops">Browse Feral &amp; Free</h2><p>Try the full part number in the shop search. A search result isn't proof a part fits; double-check the full model number and the part itself.</p>
+<ul class="shops"><li><a id="ebay" href="https://www.ebay.com/str/feralandfree" data-feral-click="shop-ebay">eBay</a></li><li><a href="https://poshmark.com/closet/feralandfree" data-feral-click="shop-poshmark">Poshmark</a></li><li><a href="https://www.mercari.com/u/feralandfreeco/" data-feral-click="shop-mercari">Mercari</a></li></ul></section>
+</main><footer>Made by Cleargrain</footer><script>
+const exact = s => {
+  const clean = s.trim().toUpperCase();
+  return /^[A-Z0-9]+(?:[ -]+[A-Z0-9]+)*$/.test(clean) ? clean.replace(/[ -]/g,'') : '';
+};
+const lookup = (s, now=Date.now()) => {
+  const key=exact(s), current=now<Date.UTC(2026,11,13);
+  if (!key) return 'invalid';
+  if (key==='5900831A') return current ? 'part' : 'stale';
+  if (['POWERBOOK160','APPLEPOWERBOOK160','POWERBOOK180','APPLEPOWERBOOK180'].includes(key)) return 'maker';
+  return 'none';
+};
+const get=id=>document.getElementById(id);
+get('finder').addEventListener('submit',event=>{
+  event.preventDefault();
+  const field=get('number'), value=field.value.trim(), status=lookup(value);
+  const messages={
+    part:['Part number found','The seller lists Apple adapter 590-0831-A. Fit is not verified: the listing describes a different connector than Apple’s PowerBook 160/180 documentation. Compare the connector photos and check the original part number before buying.'],
+    maker:['No verified fit for this model','Apple documents a VID-14 to DB-15 adapter for the PowerBook 160 and 180. We haven’t confirmed that an available Feral & Free listing matches that connector and model.'],
+    stale:['Availability not recently verified','This number appeared in a seller listing, but we haven’t recently verified it is still available. Try searching the shop below.'],
+    none:['No verified match','We don’t have a checked listing for this number. Check the label for a letter or revision suffix, or try the full number in the seller’s eBay shop below.'],
+    invalid:['Enter the full model or part number','Use letters, numbers, spaces or hyphens, as shown on the manufacturer label.']
+  };
+  const [title,detail]=messages[status];
+  get('result-title').textContent=title;
+  get('detail').textContent=detail;
+  get('offer').hidden=status!=='part';
+  get('maker').hidden=status!=='part'&&status!=='maker';
+  get('results').hidden=false;
+  get('ebay').href=status==='invalid'?'https://www.ebay.com/str/feralandfree':'https://www.ebay.com/sch/i.html?_ssn=feralandfree&_nkw='+encodeURIComponent(value);
+  get('ebay').textContent=status==='invalid'?'eBay':'Search this number on eBay';
+  field.setAttribute('aria-invalid',String(status==='invalid'));
+  get('result-title').focus();
+});
+</script>
+</body></html>

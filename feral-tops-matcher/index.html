@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://cmcnosky.github.io/feral-tops-matcher/"><title>Find tops by measurements | Feral &amp; Free shopping guide</title>
+<style>
+:root{color-scheme:light;--cream:#f7f0e0;--paper:#fffbf1;--ink:#243227;--muted:#4c594a;--green:#285141;--line:#c9c1a9}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}a{color:var(--green);text-underline-offset:.18em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a13e27;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(62rem,calc(100% - 2rem));margin:auto}.top{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.top img{width:62px;height:62px;border-radius:50%}.top a{font-weight:700}.hero{padding:2.1rem 0 1.3rem}.hero h1{font:700 clamp(2.35rem,6.6vw,4.45rem)/1.03 Georgia,serif;margin:.2rem 0 .6rem;letter-spacing:-.052em}.hero p{max-width:42rem}.kicker{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:var(--green)}.panel{padding:clamp(1rem,4vw,1.85rem);border:1px solid var(--line);border-radius:1rem;background:var(--paper)}.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}label{display:flex;flex-direction:column;gap:.25rem;font-weight:700}input,select,button{font:inherit;min-height:44px;border:1px solid #637563;border-radius:.45rem;padding:.4rem .64rem;color:inherit;background:white;min-width:0}button{cursor:pointer;font-weight:700}button[type=submit]{background:var(--green);color:white;border-color:var(--green)}.actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.05rem}.hint{font-size:.92rem;color:var(--muted)}.results{margin:1.5rem auto 2.4rem}.result{padding:1.1rem 0;border-top:1px solid var(--line)}.result h3,.result p{margin:.14rem 0 .28rem}.result a{display:inline-block;margin-top:.4rem;font-weight:750}.foot{border-top:1px solid var(--line);padding:1.1rem 0 2rem}.note{font-size:.9rem;color:var(--muted)}@media(max-width:44rem){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:22rem){.controls{grid-template-columns:1fr}}
+</style></head>
+<body><header class="wrap top"><img src="../feral-and-free-preview/feral-free-marketplace-logo.jpg" alt="" width="62" height="62"><a href="../feral-and-free-preview/">Feral &amp; Free shopping guide</a></header>
+<main class="wrap"><section class="hero"><p class="kicker">Shopping tools</p><h1>Find tops by measurements.</h1><p>Lay a similar top flat. Measure underarm to underarm and from the top of the shoulder to the hem. We’ll sort selected Feral &amp; Free listings by how close they are. When a listing doesn’t explain how it measured length, you’ll see it separately as a width-only suggestion.</p></section>
+<section class="panel" aria-label="Find measured tops"><form id="fit-form">
+<div class="controls">
+<label>Units<select id="unit"><option value="in">Inches</option><option value="cm">Centimeters</option></select></label>
+<label>Flat width<input id="width" type="number" min=".1" step="any" inputmode="decimal" required></label>
+<label>Shoulder to hem<input id="length" type="number" min=".1" step="any" inputmode="decimal" required></label>
+<label>Tolerance<select id="margin"><option value="none">Any difference</option><option value=".5">Within ½ in each</option><option value="1">Within 1 in each</option><option value="2">Within 2 in each</option><option value="3">Within 3 in each</option></select></label></div>
+<div class="actions"><button type="submit">Find matching tops</button><button type="button" id="restore" hidden>Use my saved measurements</button></div><p class="hint">Use garment measurements, not body measurements. A similar width and length don’t guarantee a similar fit.</p></form><noscript><p>Enable JavaScript to match measurements, or <a href="https://poshmark.com/closet/feralandfree">browse Feral &amp; Free’s shop</a>.</p></noscript></section>
+<section class="results" aria-labelledby="result-heading"><h2 id="result-heading">Width and length matches</h2><p class="hint">This covers only listings that explicitly state both methods, not the whole shop. Listings expire from the finder after seven days unless checked again. Check current availability on the marketplace.</p><p id="status" role="status" aria-live="polite">Enter the measurements of a top you own.</p><div id="results"></div></section><section class="results" aria-labelledby="width-heading"><h2 id="width-heading">Width-only suggestions</h2><p class="hint">Sorted by flat width only. The seller lists a length but doesn’t say where the measurement starts or ends, so it isn’t compared with yours.</p><p id="width-status" role="status" aria-live="polite">Enter the measurements of a top you own.</p><div id="width-results"></div></section></main>
+<footer class="wrap foot"><p class="note">Independent guide, not the official storefront. Orders are handled on the original marketplaces. Your measurements are not sent anywhere.</p><a href="https://cleargraindocs.com/">Made by Cleargrain</a></footer>
+<script>
+'use strict';
+const catalog=[{id:'6b0f0231fc6d1ea640e63178',title:'Magellan Outdoors holiday hoodie',label:'Poshmark',width:21,length:29,checked:'2026-12-06T03:45:00Z',url:'https://poshmark.com/listing/Magellan-Outdoors-Mens-Classic-Fit-Christmas-Hoodie-Pullover-Size-S-Green-Red-6b0f0231fc6d1ea640e63178'}];
+const widthCatalog=[{"id":"6b0dc4ab0ef1438620354443","title":"Chico’s purple damask cardigan","label":"Poshmark","width":23,"length":26,"checked":"2026-12-06T03:47:00Z","url":"https://poshmark.com/listing/Chicos-Cardigan-Purple-Black-Damask-Puckered-Crinkle-Open-Front-Size-3-XL-6b0dc4ab0ef1438620354443"},{"id":"6af5024ba2c54021841b3f2b","title":"Fashion Forum gray kimono cardigan","label":"Poshmark","width":18.5,"length":30,"checked":"2026-12-06T03:47:00Z","url":"https://poshmark.com/listing/Fashion-Forum-Debr-Ann-Gray-Alpaca-Blend-Kimono-Cardigan-Sweater-Made-in-Peru-6af5024ba2c54021841b3f2b"},{"id":"6b0887b3d47f7e815eac3bee","title":"Lands’ End green cable-knit sweater","label":"Poshmark","width":17.5,"length":23,"checked":"2026-12-06T03:47:00Z","url":"https://poshmark.com/listing/Lands-End-Womens-Cable-Knit-Sweater-Small-Green-Cotton-Crewneck-Classic-Preppy-6b0887b3d47f7e815eac3bee"},{"id":"6b11b7ec37385320ab2ae0ca","title":"Chico’s black beaded cardigan","label":"Poshmark","width":21.5,"length":28,"checked":"2026-12-06T03:47:00Z","url":"https://poshmark.com/listing/Chicos-Cardigan-Black-Beaded-Lace-Velvet-Open-Front-Sweater-Size-3-XL-6b11b7ec37385320ab2ae0ca"},{"id":"6ae6510da5cc54454898dfe3","title":"Green Cattle Drive graphic tee","label":"Poshmark","width":21,"length":26,"checked":"2026-12-06T03:47:00Z","url":"https://poshmark.com/listing/Unbranded-TShirt-Mens-Large-Green-1990-Cattle-Drive-Single-Stitch-VTG-90s-Y2K-6ae6510da5cc54454898dfe3"}];
+const ageLimit=7*86400000, finite=x=>typeof x==='number'&&Number.isFinite(x)&&x>0;
+const fresh=(p,now)=>{const t=Date.parse(p.checked);return Number.isFinite(t)&&t<=now&&now-t<=ageLimit};
+const rank=(list,w,l,margin,now)=>list.filter(p=>fresh(p,now)&&finite(p.width)&&finite(p.length)).map(p=>({...p,dw:p.width-w,dl:p.length-l})).filter(p=>Math.abs(p.dw)<=margin+1e-8&&Math.abs(p.dl)<=margin+1e-8).sort((a,b)=>(Math.hypot(a.dw,a.dl)-Math.hypot(b.dw,b.dl))||(Math.abs(a.dw)-Math.abs(b.dw))||a.id.localeCompare(b.id));
+const rankWidth=(list,w,margin,now)=>list.filter(p=>fresh(p,now)&&finite(p.width)&&finite(p.length)).map(p=>({...p,dw:p.width-w})).filter(p=>Math.abs(p.dw)<=margin+1e-8).sort((a,b)=>Math.abs(a.dw)-Math.abs(b.dw)||a.id.localeCompare(b.id));
+const saved=()=>{try{const d=JSON.parse(localStorage.getItem('feral-and-free-preview:garment-measurements:v1'));return d&&finite(d.widthIn)&&finite(d.lengthIn)?d:null}catch{return null}};
+const get=id=>document.getElementById(id), form=get('fit-form'), unit=get('unit'), width=get('width'), length=get('length'), margin=get('margin'), restore=get('restore'), status=get('status'), output=get('results'), widthStatus=get('width-status'), widthOutput=get('width-results');
+const num=x=>String(Math.round(x*100)/100), scale=()=>unit.value==='cm'?2.54:1;
+let previousScale=scale(), searched=false;
+function show(){
+ const now=Date.now(), k=scale(), m=margin.value==='none'?Infinity:Number(margin.value);
+ const live=typeof navigator==='undefined'||navigator.onLine!==false;
+ output.replaceChildren();widthOutput.replaceChildren();
+ if(!live){status.textContent='You’re offline. Reconnect to shop or check listing availability.';widthStatus.textContent='Width-only suggestions aren’t shown offline.';return;}
+ if(!searched){const n=catalog.filter(p=>fresh(p,now)).length,k=widthCatalog.filter(p=>fresh(p,now)).length;status.textContent=(n===1?'1 measured listing':n+' measured listings')+' ready to compare. Enter the measurements of a top you own.';widthStatus.textContent=k===1?'1 width-only listing ready to compare.':k+' width-only listings ready to compare.';return;}
+ const w=width.valueAsNumber/k,l=length.valueAsNumber/k;
+ if(!finite(w)||!finite(l)){status.textContent='Enter a positive width and length.';widthStatus.textContent='Enter the measurements of a top you own.';return;}
+ const results=rank(catalog,w,l,m,now);
+ status.textContent=results.length?(results.length===1?'1 result':results.length+' results')+' · closest measurements first.':'No recently checked listings match that tolerance. Try a wider tolerance.';
+ const difference=d=>Math.abs(d)<.005?'same':(d>0?'+':'−')+num(Math.abs(d*k))+' '+unit.value;
+ for(const p of results){
+  const card=document.createElement('article');card.className='result';
+  const h=document.createElement('h3');h.textContent=p.title;
+  const measure=document.createElement('p');measure.textContent=num(p.width*k)+' × '+num(p.length*k)+' '+unit.value+' · flat width × shoulder to hem';
+  const delta=document.createElement('p');delta.textContent='Compared with yours: width '+difference(p.dw)+'; length '+difference(p.dl)+'.';
+  const a=document.createElement('a');a.href=p.url;a.textContent='Open '+p.label+' listing';a.dataset.trackId=p.id;a.dataset.marketplace=p.label.toLowerCase();
+  card.append(h,measure,delta,a);output.append(card);
+ }
+ const widths=rankWidth(widthCatalog,w,m,now);
+ widthStatus.textContent=widths.length?(widths.length===1?'1 suggestion':widths.length+' suggestions')+' · closest width first.':'No recently checked listings within that width tolerance.';
+ for(const p of widths){
+  const card=document.createElement('article');card.className='result';
+  const title=document.createElement('h3');title.textContent=p.title;
+  const measure=document.createElement('p');measure.textContent='Flat width: '+num(p.width*k)+' '+unit.value+' · Compared with yours: '+difference(p.dw)+'.';
+  const caution=document.createElement('p');caution.className='note';caution.textContent='Listing length: '+num(p.length*k)+' '+unit.value+'; measuring points not stated.';
+  const a=document.createElement('a');a.href=p.url;a.textContent='Open '+p.label+' listing';a.dataset.trackId=p.id;a.dataset.marketplace=p.label.toLowerCase();
+  card.append(title,measure,caution,a);widthOutput.append(card);
+ }
+}
+const formatMargins=()=>{for(const o of margin.options)if(o.value!=='none')o.textContent='Within '+num(Number(o.value)*scale())+' '+unit.value+' each'};
+form.addEventListener('submit',e=>{e.preventDefault();searched=true;show()});
+for(const el of [width,length])el.addEventListener('input',()=>{if(searched){searched=false;show()}});
+margin.addEventListener('change',()=>{if(searched)show()});
+unit.addEventListener('change',()=>{const k=scale();for(const el of [width,length])if(finite(el.valueAsNumber))el.value=num(el.valueAsNumber/previousScale*k);previousScale=k;formatMargins();show()});
+restore.hidden=!saved();
+restore.addEventListener('click',()=>{const d=saved();if(!d){restore.hidden=true;return;}width.value=num(d.widthIn*scale());length.value=num(d.lengthIn*scale());searched=true;show()});
+addEventListener('online',show);addEventListener('offline',show);formatMargins();show();
+</script>
+</body></html>
