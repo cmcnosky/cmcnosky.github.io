@@ -105,6 +105,7 @@
 <a href="https://poshmark.com/closet/feralandfree"><span class="platform">Poshmark</span><span class="route-details">See the seller’s closet and use its filters to narrow the selection.</span><span class="route-action">Open Poshmark</span></a>
 <a href="https://www.mercari.com/u/feralandfreeco/"><span class="platform">Mercari</span><span class="route-details">See the seller’s Mercari profile for its current listings.</span><span class="route-action">Open Mercari</span></a>
 <a href="https://www.etsy.com/shop/FeralandFreeCompany"><span class="platform">Etsy</span><span class="route-details">Visit Feral and Free Company for vintage decor and collectibles.</span><span class="route-action">Open Etsy</span></a>
+<a href="https://www.depop.com/feralandfreeco/"><span class="platform">Depop</span><span class="route-details">Browse the seller’s Depop shop.</span><span class="route-action">Open Depop</span></a>
 </div></div>
 </section>
 <section id="before-you-buy" class="shell section buy-guide" aria-labelledby="buy-title">
@@ -146,7 +147,7 @@
       ['Search eBay','https://www.ebay.com/sch/i.html?'+qs({_ssn:'feralandfree',_nkw:term})],
       ['Search Poshmark','https://poshmark.com/closet/feralandfree?'+qs({query:term,availability:'available'})],
       ['Search Etsy','https://www.etsy.com/shop/FeralandFreeCompany?'+qs({search_query:term})]);
-    links.push(['Browse Mercari','https://www.mercari.com/u/feralandfreeco/']);
+    links.push(['Browse Mercari','https://www.mercari.com/u/feralandfreeco/'], ['Browse Depop','https://www.depop.com/feralandfreeco/']);
     results.replaceChildren(...links.map(([name,href])=>{const a=document.createElement('a'), li=document.createElement('li');a.textContent=name;a.href=href;li.append(a);return li;}));
     status.textContent='Where to look for “'+term+'”';
     status.hidden=false;results.hidden=false;
