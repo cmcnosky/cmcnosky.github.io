@@ -9,8 +9,9 @@
   --photo-hover: #3b4e5a; --photo-focus: #f5c59e;
 }
 html[data-theme=light] {
-  --mast: #faf7f0; --mast-line: #d4cec1;
-  --toolbar: #e8e3d7; --tool-edge: #928f84;
+  --mast: var(--sage); --mast-line: #93ae82;
+  --toolbar: #b6db9e; --tool-edge: #597052;
+  --dock-bg: #faf7f0;
   --hero-ground: var(--sky); --hero-rule: #91a6ad; --hero-ink: #203647;
   --hero-text: #41515a; --hero-label: #775036;
   --photo-bar: #f7f4ed; --photo-copy: #46545b; --photo-rule: #c8c5b9;
@@ -228,7 +229,7 @@ html[data-theme=light] .theme-toggle .theme-moon { display: block; }
   .brand { gap: 7px; }
   .brand-words strong { font-size: 23px; }
   .brand-words > span { font-size: 10.75px; letter-spacing: .055em; }
-  .mobile-dock { background: var(--mast); gap: 8px; }
+  .mobile-dock { background: var(--dock-bg, var(--mast)); gap: 8px; }
   .mobile-dock a { gap: 7px; border-radius: 4px; }
   .mobile-dock .action-icon { width: 15px; height: 15px; }
 }
