@@ -323,6 +323,7 @@ p{text-wrap:pretty}
 .gallery-action { margin-top: 30px; }
 .contact-restored { padding-top: 12px; }
 .contact-routes h3 a { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .17em; }
+.contact-routes h3 a[href^="mailto:"] { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.28; }
 .contact-region ul { margin: 16px 0 0; padding-left: 20px; }
 .contact-region li + li { margin-top: 7px; }
 @media(max-width:960px) { .gallery-projects { grid-template-columns: repeat(2,minmax(0,1fr)); } }
@@ -738,4 +739,11 @@ html[data-theme=light] .front-lead { color: #374f53; }
   }
   .coverage-inner ul { display: flex; flex-wrap: wrap; gap: 3px 10px; margin: 0; }
   .coverage-inner a { width: fit-content; }
+}
+
+.site-credit { margin-block: .65rem; font-size: .875rem; }
+.site-credit a { display: inline-flex; align-items: center; gap: .4rem; color: inherit; text-decoration: underline; text-underline-offset: .16em; }
+.site-credit img { display: block; width: 20px; height: 20px; flex: 0 0 20px; }
+@media (max-width: 700px) {
+  .mobile-dock a { display: flex; min-height: 44px; align-items: center; justify-content: center; }
 }
