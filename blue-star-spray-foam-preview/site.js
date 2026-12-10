@@ -46,16 +46,51 @@
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
   document.addEventListener('click',event=>{if(menu&&nav&&!nav.contains(event.target)&&!menu.contains(event.target))closeMenu()});
   const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname) || location.protocol === 'file:';
+  const photoChoices = document.querySelector('.field-views');
+  if (photoChoices) {
+    const photo = document.getElementById('field-photo');
+    const tip = document.querySelector('.field-tip');
+    const message = document.querySelector('.field-response');
+    const buttons = [...photoChoices.querySelectorAll('button')];
+    let requested = buttons[0];
+    photoChoices.hidden = false;
+    document.querySelector('.field-default').hidden = true;
+    for (const button of buttons) {
+      button.addEventListener('click', async () => {
+        requested = button;
+        message.textContent = '';
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const next = new Image();
+        next.src = button.dataset.photo;
+        try {
+          await next.decode();
+        } catch {
+          if (requested === button) message.textContent = 'This photo could not load. Try again or open the gallery.';
+          return;
+        }
+        if (requested !== button) return;
+        photo.src = next.src;
+        photo.alt = button.dataset.photoAlt;
+        tip.textContent = button.dataset.tip;
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+      });
+    }
+  }
   const localIntakeOrigin = 'http://127.0.0.1:5173';
   const privacy = document.querySelector('[data-intake-privacy]');
   if (localPreview && privacy) privacy.href = new URL('/privacy', localIntakeOrigin).href;
   const dock = document.querySelector('.mobile-dock');
-  const primaryAction = document.querySelector('.opening .actions, #project-intake');
-  if (dock && primaryAction && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      dock.classList.toggle('beside-primary-action', entry.isIntersecting);
+  const inquiryActions = document.querySelectorAll('main a.button[href*="project.html"], #project-intake');
+  if (dock && inquiryActions.length && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      dock.classList.toggle('beside-primary-action', visible.size > 0);
     });
-    observer.observe(primaryAction);
+    for (const action of inquiryActions) observer.observe(action);
   }
   const frame=document.querySelector('#project-intake');
   if(!frame)return;

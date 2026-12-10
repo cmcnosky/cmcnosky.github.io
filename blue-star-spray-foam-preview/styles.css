@@ -737,7 +737,12 @@ html[data-theme=light] .front-lead { color: #374f53; }
     grid-template-columns: 1fr;
     padding-block: 12px 6px;
   }
-  .coverage-inner ul { display: flex; flex-wrap: wrap; gap: 3px 10px; margin: 0; }
+  .coverage-inner ul {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 2px 22px;
+    margin: 2px 0;
+  }
   .coverage-inner a { width: fit-content; }
 }
 
