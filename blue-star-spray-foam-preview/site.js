@@ -2,7 +2,15 @@
 (()=>{
   const root=document.documentElement;
   const theme=document.querySelector('.theme-toggle');
-  const updateThemeLabel=()=>{if(theme)theme.setAttribute('aria-label',root.dataset.theme==='light'?'Use dim colors':'Use light colors')};
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  function updateThemeLabel() {
+    const label = root.dataset.theme === 'light' ? 'Use dim colors' : 'Use light colors';
+    if (theme) {
+      theme.setAttribute('aria-label', label);
+      theme.title = label;
+    }
+    if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--mast').trim();
+  }
   updateThemeLabel();
   theme?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('bs-main-theme',root.dataset.theme)}catch{}updateThemeLabel()});
   const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('#main-nav'),brand=document.querySelector('.site-header .brand');

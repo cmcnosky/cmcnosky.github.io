@@ -1,14 +1,14 @@
 /* Final interior-page polish. Loaded after styles.css on every non-home page. */
 
 :root {
-  --interior-edge: color-mix(in srgb, var(--line) 78%, #a9c5cb 22%);
-  --interior-edge-strong: color-mix(in srgb, var(--line) 58%, #a9c5cb 42%);
-  --interior-sage: #bed7ad;
+  --interior-edge: color-mix(in srgb, var(--line) 66%, #8fc4e4 34%);
+  --interior-edge-strong: color-mix(in srgb, var(--line) 48%, #78add0 52%);
+  --interior-sage: #c7eca9;
 }
 
 html[data-theme="light"] {
-  --interior-edge: color-mix(in srgb, var(--line) 84%, #31535c 16%);
-  --interior-edge-strong: color-mix(in srgb, var(--line) 66%, #31535c 34%);
+  --interior-edge: color-mix(in srgb, var(--line) 72%, #6ea6cc 28%);
+  --interior-edge-strong: color-mix(in srgb, var(--line) 50%, #4f8dbb 50%);
 }
 
 main:has(> .page-intro) {
@@ -170,21 +170,21 @@ html:has(.reading-nav) {
 }
 
 .scope-pair article:first-child {
-  background: #dbe4de;
-  border-color: #90a9a2;
-  border-top: 4px solid #d96f35;
+  background: #fff0df;
+  border-color: #e4aa86;
+  border-top: 4px solid #eb7438;
 }
 
 .scope-pair article:last-child {
-  background: #cadcdf;
-  color: #183640;
-  border-color: #86a7af;
-  border-top: 4px solid #709aa5;
+  background: #dcefff;
+  color: #173d68;
+  border-color: #90bde0;
+  border-top: 4px solid #2f78bf;
 }
 
 .scope-pair article:last-child p,
 .scope-pair article:last-child ul {
-  color: #3d5860;
+  color: #3d5b71;
 }
 
 .scope-pair li::marker {
@@ -330,42 +330,51 @@ html[data-theme="light"] .commercial-photo .eyebrow {
 }
 
 .contact-routes article:nth-child(1) {
-  background: #214957;
-  color: #f3f7f3;
-  border-color: #648c96;
-  border-top-color: #ffad77;
+  background: #175eaa;
+  color: #fffaf1;
+  border-color: #77a9d4;
+  border-top-color: #ffad78;
 }
 
 .contact-routes article:nth-child(1) p {
-  color: #ccdcde;
+  color: #e4f1ff;
 }
 
 .contact-routes article:nth-child(1) > span,
 .contact-routes article:nth-child(1) .text-link {
-  color: #ffae77;
+  color: #ffd1b1;
 }
 
 .contact-routes article:nth-child(2) {
-  background: #dae5dc;
-  color: #183a36;
-  border-color: #91aa98;
-  border-top-color: #6d9477;
+  background: #e2f3d6;
+  color: #21452d;
+  border-color: #9cc689;
+  border-top-color: #4f8c55;
 }
 
 .contact-routes article:nth-child(3) {
-  background: #c8dde1;
-  color: #173843;
-  border-color: #8aa9b0;
-  border-top-color: #5e94a2;
+  background: #ffe3d2;
+  color: #573322;
+  border-color: #e2ac8f;
+  border-top-color: #d7642f;
 }
 
-.contact-routes article:nth-child(n+2) p {
-  color: #405c60;
+.contact-routes article:nth-child(2) p {
+  color: #46624a;
 }
 
-.contact-routes article:nth-child(n+2) > span,
-.contact-routes article:nth-child(n+2) .text-link {
-  color: #8b421d;
+.contact-routes article:nth-child(3) p {
+  color: #6c4f40;
+}
+
+.contact-routes article:nth-child(2) > span,
+.contact-routes article:nth-child(2) .text-link {
+  color: #326f40;
+}
+
+.contact-routes article:nth-child(3) > span,
+.contact-routes article:nth-child(3) .text-link {
+  color: #93401f;
 }
 
 .contact-routes article h3 {
@@ -445,21 +454,21 @@ html[data-theme="light"] .commercial-photo .eyebrow {
 }
 
 .field-note-grid article:nth-child(1) {
-  border-top: 3px solid #8fc1cc;
+  border-top: 3px solid #4f9bd2;
 }
 
 .field-note-grid article:nth-child(2) {
-  border-top: 3px solid var(--orange-action);
+  border-top: 3px solid #ff9f62;
 }
 
 .field-note-grid article:nth-child(3) {
-  border-top: 3px solid var(--mint);
+  border-top: 3px solid #8ece6d;
 }
 
 .field-note-grid figcaption {
   border-top: 1px solid rgb(255 255 255 / .12);
-  background: #1c3b47;
-  color: #eff5f3;
+  background: #174f83;
+  color: #f5fbff;
   font-size: 12px;
   letter-spacing: .09em;
 }
@@ -541,13 +550,14 @@ html[data-theme="light"] .commercial-photo .eyebrow {
   border: 1px solid var(--soft-edge);
   border-radius: 3px;
   background: color-mix(in srgb, var(--panel-2) 82%, var(--bg) 18%);
-  color: #ffc49c;
+  color: #ffd0b0;
   font-size: 12px;
 }
 
 html[data-theme="light"] .reading-checklist li > span,
 html[data-theme="light"] .reading-compare article > span {
-  color: #71300f;
+  background: #e0effa;
+  color: #174f8e;
 }
 
 .reading-checklist li,
@@ -575,7 +585,7 @@ html[data-theme="light"] .reading-compare article > span {
 }
 
 .reading-table thead th {
-  color: #183a34;
+  color: #21462e;
   font-size: 13px;
   letter-spacing: .035em;
 }
@@ -614,7 +624,7 @@ html[data-theme="light"] .reading-compare article > span {
 .intake-main {
   overflow: hidden;
   border: 1px solid var(--interior-edge-strong);
-  border-top: 4px solid var(--mint);
+  border-top: 4px solid #98d875;
   border-radius: 3px;
   background: var(--panel);
   box-shadow: 0 18px 40px rgb(5 24 33 / .16);
@@ -654,11 +664,11 @@ html[data-theme="light"] .reading-compare article > span {
 
 .intake-aside {
   overflow: hidden;
-  border: 1px solid #5a7d87;
-  border-top: 4px solid var(--orange-action);
+  border: 1px solid #76a5ce;
+  border-top: 4px solid #ffad78;
   border-radius: 3px;
-  background: #244a57;
-  color: #f1f5f2;
+  background: #17558f;
+  color: #fffaf1;
   box-shadow: 0 16px 34px rgb(5 24 33 / .14);
 }
 
@@ -669,7 +679,7 @@ html[data-theme="light"] .reading-compare article > span {
 }
 
 .intake-aside .eyebrow {
-  color: #ffb47f;
+  color: #ffd0ac;
 }
 
 .intake-aside ol {
@@ -682,7 +692,7 @@ html[data-theme="light"] .reading-compare article > span {
   bottom: 30px;
   left: 16px;
   width: 1px;
-  background: #668691;
+  background: #79a5ca;
   content: "";
 }
 
@@ -699,39 +709,36 @@ html[data-theme="light"] .reading-compare article > span {
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid #85a3aa;
+  border: 1px solid #8bb6d9;
   border-radius: 3px;
-  background: #1a3a46;
-  color: #ffb47f;
+  background: #104675;
+  color: #ffd0ac;
 }
 
 .intake-aside li span {
-  color: #c9d8da;
+  color: #dcecff;
   font-size: 15px;
 }
 
 .aside-call {
-  border: 1px solid #587982;
-  border-inline-start: 3px solid var(--mint);
+  border: 1px solid #6d9bc1;
+  border-inline-start: 3px solid #afe18f;
   border-radius: 3px;
-  background: #173743;
+  background: #104676;
 }
 
-.aside-call a {
-  color: #c3dda9;
-}
-
+.aside-call a,
 html[data-theme="light"] .aside-call a {
-  color: #c3dda9;
+  color: #c9f0ad;
 }
 
 .aside-call p {
-  color: #c7d6d8;
+  color: #dbeaff;
 }
 
 html[data-theme="light"] .contact-routes article:first-child > span,
 html[data-theme="light"] .contact-routes article:first-child .text-link {
-  color: #ffd0ad;
+  color: #ffd1b1;
 }
 
 .closing {

@@ -2,22 +2,28 @@
    This layer is linked on index.html only so the interior pages keep their own system. */
 
 :root {
-  --hs-orange: #f3a06b;
-  --hs-sage: #b8d0ac;
-  --hs-sky: #b7cdd2;
-  --hs-metal: #75919a;
-  --hs-paper: #d1ded8;
-  --hs-paper-ink: #153640;
-  --hs-paper-copy: #3a5960;
-  --hs-rule-dark: #56727c;
-  --hs-rule-light: #819fa2;
+  --hs-orange: #ffad78;
+  --hs-sage: #b8e39d;
+  --hs-sky: #a8ddf5;
+  --hs-metal: #72a9c5;
+  --hs-paper: #fff0dc;
+  --hs-paper-ink: #173c68;
+  --hs-paper-copy: #405e72;
+  --hs-rule-dark: #5d89a4;
+  --hs-rule-light: #a8bfd0;
   --hs-corner: 3px;
 }
 
 html[data-theme="light"] {
-  --hs-paper: #dce6e1;
-  --hs-paper-ink: #153640;
-  --hs-paper-copy: #3a565d;
+  --hs-orange: #a94318;
+  --hs-sage: #c8edaf;
+  --hs-sky: #c7eaff;
+  --hs-metal: #5c92b2;
+  --hs-paper: #fff3e2;
+  --hs-paper-ink: #173c68;
+  --hs-paper-copy: #455f70;
+  --hs-rule-dark: #6589a1;
+  --hs-rule-light: #a8c1d1;
 }
 
 /* Three direct routes: keep the clay, blue and green choices visibly distinct. */
@@ -77,21 +83,21 @@ html[data-theme="light"] {
 }
 
 .audience-home {
-  --guide-bg: #633f36;
-  --guide-accent: #ffb08d;
-  --guide-edge: #a87462;
+  --guide-bg: #713f33;
+  --guide-accent: #ffc19f;
+  --guide-edge: #b47a65;
 }
 
 .audience-builder {
-  --guide-bg: #264e72;
-  --guide-accent: #a7d9ef;
-  --guide-edge: #648baa;
+  --guide-bg: #17538b;
+  --guide-accent: #b5e5ff;
+  --guide-edge: #6ba3cf;
 }
 
 .audience-options {
-  --guide-bg: #2d5949;
-  --guide-accent: #b8dda9;
-  --guide-edge: #729b85;
+  --guide-bg: #286144;
+  --guide-accent: #c4eea8;
+  --guide-edge: #78ac84;
 }
 
 .audience-card {
@@ -101,27 +107,27 @@ html[data-theme="light"] {
 }
 
 html[data-theme="light"] .audience-home {
-  --guide-bg: #f0ddd4;
-  --guide-accent: #914a31;
-  --guide-edge: #b48371;
+  --guide-bg: #ffe2d1;
+  --guide-accent: #a33f1c;
+  --guide-edge: #e3aa8d;
 }
 
 html[data-theme="light"] .audience-builder {
-  --guide-bg: #dceaf2;
-  --guide-accent: #2c6487;
-  --guide-edge: #86a9bc;
+  --guide-bg: #dcefff;
+  --guide-accent: #175eb2;
+  --guide-edge: #8fbde2;
 }
 
 html[data-theme="light"] .audience-options {
-  --guide-bg: #dcebdd;
-  --guide-accent: #346c4e;
-  --guide-edge: #86aa94;
+  --guide-bg: #e0f3d4;
+  --guide-accent: #326f40;
+  --guide-edge: #9ac985;
 }
 
 html[data-theme="light"] .audience-card {
-  --guide-text: #17343e;
-  --guide-copy: #324a50;
-  --guide-icon: #fffaf2;
+  --guide-text: #173754;
+  --guide-copy: #3f5768;
+  --guide-icon: #fffaf1;
 }
 
 .audience-icon {
@@ -334,7 +340,7 @@ html[data-theme="light"] .review-process .process-rows li > span {
   overflow: hidden;
   border: 1px solid var(--hs-rule-light);
   border-radius: var(--hs-corner);
-  background: #173b48;
+  background: #174578;
   box-shadow: none;
 }
 
@@ -362,15 +368,15 @@ html[data-theme="light"] .review-process .process-rows li > span {
   min-height: 146px;
   padding: 24px 26px 25px;
   border: 0;
-  border-top: 3px solid #b8d79f;
+  border-top: 3px solid #bce99f;
   border-radius: 0;
-  background: #245143;
+  background: #24704e;
   color: #f2f5ee;
 }
 
 .commercial-story .story-caption {
-  border-top-color: #9ed2e5;
-  background: #1b4659;
+  border-top-color: #a8dcf5;
+  background: #175b91;
 }
 
 .story-caption h3 {
@@ -389,6 +395,24 @@ html[data-theme="light"] .review-process .process-rows li > span {
   color: #d0e1e7;
 }
 
+html[data-theme="light"] .story-caption {
+  background: #def2d1;
+  color: #1b432f;
+}
+
+html[data-theme="light"] .story-caption p {
+  color: #405f48;
+}
+
+html[data-theme="light"] .commercial-story .story-caption {
+  background: #dcefff;
+  color: #173f69;
+}
+
+html[data-theme="light"] .commercial-story .story-caption p {
+  color: #3b5c76;
+}
+
 .round-arrow {
   width: 45px;
   height: 45px;
@@ -403,9 +427,13 @@ html[data-theme="light"] .review-process .process-rows li > span {
   margin-top: 28px;
   padding: 22px;
   border: 1px solid var(--hs-rule-light);
-  border-inline-start: 4px solid #a85632;
+  border-inline-start: 4px solid #e56f36;
   border-radius: var(--hs-corner);
-  background: #ffffff24;
+  background: #ffffff70;
+}
+
+html[data-theme="light"] .secondary-story {
+  background: #fffaf1;
 }
 
 .secondary-story > img {
@@ -441,9 +469,9 @@ html[data-theme="light"] .review-process .process-rows li > span {
 
 /* Measurement explainer: technical, but visually quieter than the project routes. */
 .surface-band {
-  border-block: 1px solid #75959d;
+  border-block: 1px solid #72a9c6;
   background: var(--hs-sky);
-  color: #153943;
+  color: #173d67;
 }
 
 .surface-band .surface-section {
@@ -456,17 +484,17 @@ html[data-theme="light"] .review-process .process-rows li > span {
 
 .surface-band .surface-drawing {
   padding: clamp(16px, 2.2vw, 26px);
-  border: 1px solid #5f818b;
+  border: 1px solid #0f4f91;
   border-top: 4px solid var(--hs-orange);
   border-radius: var(--hs-corner);
-  background: #183e4c;
+  background: #175eb2;
   box-shadow: none;
-  color: #def0ed;
+  color: #f1f9ff;
 }
 
 .surface-band .surface-drawing > span {
   padding-top: 11px;
-  color: #c3d9d9;
+  color: #dcefff;
   font-size: .75rem;
 }
 
@@ -484,7 +512,7 @@ html[data-theme="light"] .review-process .process-rows li > span {
 
 .surface-band .surface-section p:not(.eyebrow) {
   max-width: 54ch;
-  color: #31545d;
+  color: #355873;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -492,9 +520,9 @@ html[data-theme="light"] .review-process .process-rows li > span {
 /* Commercial package: strong contrast around what a project team should send. */
 .bid-band {
   padding-block: clamp(62px, 7vw, 90px);
-  border-bottom: 1px solid #7c9a79;
+  border-bottom: 1px solid #8dbc73;
   background: var(--hs-sage);
-  color: #173b31;
+  color: #193f2b;
 }
 
 .bid-grid {
@@ -524,10 +552,10 @@ html[data-theme="light"] .review-process .process-rows li > span {
 
 .bid-list {
   padding: 8px clamp(22px, 2.5vw, 32px) 26px;
-  border: 1px solid #587985;
+  border: 1px solid #326f9f;
   border-inline-start: 4px solid var(--hs-orange);
   border-radius: var(--hs-corner);
-  background: #193d49;
+  background: #174d80;
   color: #f0f5ef;
 }
 
@@ -535,7 +563,7 @@ html[data-theme="light"] .review-process .process-rows li > span {
 .bid-band .bid-list > p:not(.eyebrow) {
   margin-top: 16px !important;
   padding-block: 7px 20px;
-  color: #bcd3d6;
+  color: #d6eafa;
   font-size: .75rem !important;
   letter-spacing: .13em;
 }
@@ -546,7 +574,7 @@ html[data-theme="light"] .review-process .process-rows li > span {
   gap: 20px;
   align-items: center;
   padding-block: 22px;
-  border-top: 1px solid #4f7079;
+  border-top: 1px solid #5f87a9;
 }
 
 .bid-list > div > span {
@@ -556,9 +584,9 @@ html[data-theme="light"] .review-process .process-rows li > span {
   padding-right: 16px;
   justify-content: flex-start;
   border: 0;
-  border-inline-end: 1px solid #66858c;
+  border-inline-end: 1px solid #79a2c3;
   border-radius: 0;
-  color: #ffb180;
+  color: #ffc29c;
   font-size: .78rem;
   letter-spacing: .08em;
 }
@@ -572,7 +600,7 @@ html[data-theme="light"] .review-process .process-rows li > span {
 .bid-list small {
   display: block;
   margin-top: 20px;
-  color: #c5d6d7;
+  color: #d6eafa;
   font-size: .9rem;
   line-height: 1.62;
 }
