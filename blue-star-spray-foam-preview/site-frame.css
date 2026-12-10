@@ -20,7 +20,13 @@ html[data-theme=light] {
 }
 .site-header { background: var(--mast); border-color: var(--mast-line); }
 .site-header, .site-footer { --brand-ray: #6eaaba; --brand-tip: #c0dce0; --brand-copper: #cb7848; }
-html[data-theme=light] .site-header { --brand-ray: #326482; --brand-tip: #427e9a; --brand-copper: #c07140; }
+.site-header { --brand-border: #ffad70; }
+html[data-theme=light] .site-header { --brand-ray: #326482; --brand-tip: #427e9a; --brand-copper: #c07140; --brand-border: #b95113; }
+.site-header .brand {
+  border: 2px solid var(--brand-border);
+  border-radius: 4px;
+  padding: 5px clamp(5px, .8vw, 12px);
+}
 html[data-theme] :is(.site-header, .site-footer) .brand-mark .ray { fill: var(--brand-ray); }
 html[data-theme] :is(.site-header, .site-footer) .brand-mark .ray-0 { fill: var(--brand-tip); }
 html[data-theme] :is(.site-header, .site-footer) .brand-mark .ray-1 { fill: var(--brand-copper); }
