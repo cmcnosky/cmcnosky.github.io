@@ -26,6 +26,15 @@ html[data-theme="light"] {
   --hs-rule-light: #b5bfbd;
 }
 
+/* The background spans the viewport; .wrap keeps the content on the same grid. */
+html[data-theme="light"] .home-sky {
+  background: var(--sky);
+}
+
+html[data-theme="light"] .home-leaf {
+  background: var(--sage);
+}
+
 /* Three direct routes: keep the clay, blue and green choices visibly distinct. */
 .audience-section {
   position: relative;
@@ -742,6 +751,13 @@ html[data-theme="light"] .secondary-story {
 .closing h2 {
   font-size: clamp(2.2rem, 3.35vw, 3.35rem);
   line-height: 1.05;
+}
+
+html[data-theme="light"] .home-leaf > .closing {
+  margin-bottom: 0;
+  padding: clamp(40px, 5vw, 76px) 0;
+  border: 0;
+  background: transparent;
 }
 
 /* Tablet and phone composition. */
