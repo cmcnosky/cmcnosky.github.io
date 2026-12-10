@@ -16,10 +16,10 @@
 
 html[data-theme="light"] {
   --hs-orange: #9e4528;
-  --hs-sage: #c8cdb4;
-  --hs-sky: #d6e0e2;
+  --hs-sage: var(--sage);
+  --hs-sky: var(--sky);
   --hs-metal: #668995;
-  --hs-paper: #f4eee4;
+  --hs-paper: color-mix(in srgb, var(--sage) 16%, #fbfaf4);
   --hs-paper-ink: #203846;
   --hs-paper-copy: #50626b;
   --hs-rule-dark: #718993;
@@ -113,13 +113,13 @@ html[data-theme="light"] .audience-home {
 }
 
 html[data-theme="light"] .audience-builder {
-  --guide-bg: #e8edef;
+  --guide-bg: color-mix(in srgb, var(--sky) 46%, #f7f8f4);
   --guide-accent: #3e6f85;
   --guide-edge: #a7b7be;
 }
 
 html[data-theme="light"] .audience-options {
-  --guide-bg: #eceee5;
+  --guide-bg: color-mix(in srgb, var(--sage) 40%, #f7f8f4);
   --guide-accent: #60764b;
   --guide-edge: #b1b8a6;
 }

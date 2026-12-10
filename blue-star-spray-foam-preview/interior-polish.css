@@ -23,8 +23,8 @@ html[data-theme="light"] {
   --interior-edge-strong: color-mix(in srgb, var(--line) 58%, #637f8a 42%);
   --interior-heading-accent: #315f73;
   --interior-surface-warm: #f1e9df;
-  --interior-surface-cool: #e8edef;
-  --interior-surface-olive: #eceee5;
+  --interior-surface-cool: color-mix(in srgb, var(--sky) 46%, #f7f8f4);
+  --interior-surface-olive: color-mix(in srgb, var(--sage) 40%, #f7f8f4);
   --interior-surface-ink: #223844;
   --interior-surface-copy: #53636a;
   --interior-oxide: #a64e2f;
@@ -66,6 +66,16 @@ html:has(.reading-nav) {
   width: clamp(110px, 16vw, 210px);
   height: clamp(110px, 16vw, 210px);
   opacity: .22;
+}
+
+/* Extend the color to the page edges while keeping the heading on its normal grid. */
+html[data-theme="light"] .page-intro::before {
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  height: auto;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--sky) 68%, #f7f8f4);
+  pointer-events: none;
 }
 
 .page-intro .back-link {

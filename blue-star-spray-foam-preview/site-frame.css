@@ -11,7 +11,7 @@
 html[data-theme=light] {
   --mast: #faf7f0; --mast-line: #d4cec1;
   --toolbar: #e8e3d7; --tool-edge: #928f84;
-  --hero-ground: #f3eee3; --hero-rule: #aaa89e; --hero-ink: #203647;
+  --hero-ground: var(--sky); --hero-rule: #91a6ad; --hero-ink: #203647;
   --hero-text: #41515a; --hero-label: #775036;
   --photo-bar: #f7f4ed; --photo-copy: #46545b; --photo-rule: #c8c5b9;
   --photo-selected-ink: #233846; --photo-indicator: #965333;
