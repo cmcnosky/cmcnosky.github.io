@@ -2,28 +2,28 @@
    This layer is linked on index.html only so the interior pages keep their own system. */
 
 :root {
-  --hs-orange: #ffad78;
-  --hs-sage: #b8e39d;
-  --hs-sky: #a8ddf5;
-  --hs-metal: #72a9c5;
-  --hs-paper: #fff0dc;
-  --hs-paper-ink: #173c68;
-  --hs-paper-copy: #405e72;
-  --hs-rule-dark: #5d89a4;
-  --hs-rule-light: #a8bfd0;
+  --hs-orange: #cf7954;
+  --hs-sage: #aeb695;
+  --hs-sky: #aebfc3;
+  --hs-metal: #7693a0;
+  --hs-paper: #d9d4ca;
+  --hs-paper-ink: #203846;
+  --hs-paper-copy: #475b64;
+  --hs-rule-dark: #617b86;
+  --hs-rule-light: #9eaaa9;
   --hs-corner: 3px;
 }
 
 html[data-theme="light"] {
-  --hs-orange: #a94318;
-  --hs-sage: #c8edaf;
-  --hs-sky: #c7eaff;
-  --hs-metal: #5c92b2;
-  --hs-paper: #fff3e2;
-  --hs-paper-ink: #173c68;
-  --hs-paper-copy: #455f70;
-  --hs-rule-dark: #6589a1;
-  --hs-rule-light: #a8c1d1;
+  --hs-orange: #9e4528;
+  --hs-sage: #c8cdb4;
+  --hs-sky: #d6e0e2;
+  --hs-metal: #668995;
+  --hs-paper: #f4eee4;
+  --hs-paper-ink: #203846;
+  --hs-paper-copy: #50626b;
+  --hs-rule-dark: #718993;
+  --hs-rule-light: #b5bfbd;
 }
 
 /* Three direct routes: keep the clay, blue and green choices visibly distinct. */
@@ -78,26 +78,26 @@ html[data-theme="light"] {
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
-  height: 4px;
+  height: 6px;
   background: var(--guide-accent);
 }
 
 .audience-home {
-  --guide-bg: #713f33;
-  --guide-accent: #ffc19f;
-  --guide-edge: #b47a65;
+  --guide-bg: #352d2a;
+  --guide-accent: #d17b55;
+  --guide-edge: #725144;
 }
 
 .audience-builder {
-  --guide-bg: #17538b;
-  --guide-accent: #b5e5ff;
-  --guide-edge: #6ba3cf;
+  --guide-bg: #293a46;
+  --guide-accent: #88aebd;
+  --guide-edge: #536f7b;
 }
 
 .audience-options {
-  --guide-bg: #286144;
-  --guide-accent: #c4eea8;
-  --guide-edge: #78ac84;
+  --guide-bg: #30362b;
+  --guide-accent: #9eae7e;
+  --guide-edge: #626d53;
 }
 
 .audience-card {
@@ -107,27 +107,27 @@ html[data-theme="light"] {
 }
 
 html[data-theme="light"] .audience-home {
-  --guide-bg: #ffe2d1;
-  --guide-accent: #a33f1c;
-  --guide-edge: #e3aa8d;
+  --guide-bg: #f1e9e1;
+  --guide-accent: #a64e2f;
+  --guide-edge: #cbb09f;
 }
 
 html[data-theme="light"] .audience-builder {
-  --guide-bg: #dcefff;
-  --guide-accent: #175eb2;
-  --guide-edge: #8fbde2;
+  --guide-bg: #e8edef;
+  --guide-accent: #3e6f85;
+  --guide-edge: #a7b7be;
 }
 
 html[data-theme="light"] .audience-options {
-  --guide-bg: #e0f3d4;
-  --guide-accent: #326f40;
-  --guide-edge: #9ac985;
+  --guide-bg: #eceee5;
+  --guide-accent: #60764b;
+  --guide-edge: #b1b8a6;
 }
 
 html[data-theme="light"] .audience-card {
-  --guide-text: #173754;
-  --guide-copy: #3f5768;
-  --guide-icon: #fffaf1;
+  --guide-text: #203743;
+  --guide-copy: #4d5e66;
+  --guide-icon: var(--guide-accent);
 }
 
 .audience-icon {
@@ -135,10 +135,10 @@ html[data-theme="light"] .audience-card {
   place-items: center;
   width: 48px;
   height: 48px;
-  border: 1px solid color-mix(in srgb, var(--guide-accent) 76%, white);
+  border: 1px solid color-mix(in srgb, var(--guide-accent) 88%, white);
   border-radius: var(--hs-corner);
-  background: var(--guide-accent);
-  color: var(--guide-icon);
+  background: color-mix(in srgb, var(--guide-accent) 12%, var(--guide-bg));
+  color: var(--guide-accent);
 }
 
 .audience-icon svg {
@@ -276,7 +276,7 @@ html[data-theme="light"] .process-rows li:first-child > span {
   border-inline-end: 1px solid var(--hs-rule-dark);
   border-radius: 0;
   background: transparent;
-  color: var(--hs-orange);
+  color: #e7a07d;
   font-size: .84rem;
   font-weight: 800;
   letter-spacing: .08em;
@@ -340,7 +340,7 @@ html[data-theme="light"] .review-process .process-rows li > span {
   overflow: hidden;
   border: 1px solid var(--hs-rule-light);
   border-radius: var(--hs-corner);
-  background: #174578;
+  background: #263b47;
   box-shadow: none;
 }
 
@@ -368,15 +368,15 @@ html[data-theme="light"] .review-process .process-rows li > span {
   min-height: 146px;
   padding: 24px 26px 25px;
   border: 0;
-  border-top: 3px solid #bce99f;
+  border-top: 4px solid #9eae7e;
   border-radius: 0;
-  background: #24704e;
+  background: #30473b;
   color: #f2f5ee;
 }
 
 .commercial-story .story-caption {
-  border-top-color: #a8dcf5;
-  background: #175b91;
+  border-top-color: #88aebd;
+  background: #2c4858;
 }
 
 .story-caption h3 {
@@ -396,21 +396,21 @@ html[data-theme="light"] .review-process .process-rows li > span {
 }
 
 html[data-theme="light"] .story-caption {
-  background: #def2d1;
-  color: #1b432f;
+  background: #eceee5;
+  color: #293c30;
 }
 
 html[data-theme="light"] .story-caption p {
-  color: #405f48;
+  color: #526154;
 }
 
 html[data-theme="light"] .commercial-story .story-caption {
-  background: #dcefff;
-  color: #173f69;
+  background: #e8edef;
+  color: #263d49;
 }
 
 html[data-theme="light"] .commercial-story .story-caption p {
-  color: #3b5c76;
+  color: #50636c;
 }
 
 .round-arrow {
@@ -427,13 +427,13 @@ html[data-theme="light"] .commercial-story .story-caption p {
   margin-top: 28px;
   padding: 22px;
   border: 1px solid var(--hs-rule-light);
-  border-inline-start: 4px solid #e56f36;
+  border-inline-start: 5px solid #a95332;
   border-radius: var(--hs-corner);
-  background: #ffffff70;
+  background: #ffffff18;
 }
 
 html[data-theme="light"] .secondary-story {
-  background: #fffaf1;
+  background: #f7f2ea;
 }
 
 .secondary-story > img {
@@ -469,9 +469,9 @@ html[data-theme="light"] .secondary-story {
 
 /* Measurement explainer: technical, but visually quieter than the project routes. */
 .surface-band {
-  border-block: 1px solid #72a9c6;
+  border-block: 1px solid #718b93;
   background: var(--hs-sky);
-  color: #173d67;
+  color: #223a46;
 }
 
 .surface-band .surface-section {
@@ -484,23 +484,23 @@ html[data-theme="light"] .secondary-story {
 
 .surface-band .surface-drawing {
   padding: clamp(16px, 2.2vw, 26px);
-  border: 1px solid #0f4f91;
+  border: 1px solid #607e8b;
   border-top: 4px solid var(--hs-orange);
   border-radius: var(--hs-corner);
-  background: #175eb2;
+  background: #263f4f;
   box-shadow: none;
-  color: #f1f9ff;
+  color: #f2f1eb;
 }
 
 .surface-band .surface-drawing > span {
   padding-top: 11px;
-  color: #dcefff;
+  color: #cfdbde;
   font-size: .75rem;
 }
 
 .surface-band .eyebrow {
   margin-bottom: 12px;
-  color: #754020;
+  color: #663519;
 }
 
 .surface-band h2 {
@@ -512,7 +512,7 @@ html[data-theme="light"] .secondary-story {
 
 .surface-band .surface-section p:not(.eyebrow) {
   max-width: 54ch;
-  color: #355873;
+  color: #304a54;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -520,9 +520,9 @@ html[data-theme="light"] .secondary-story {
 /* Commercial package: strong contrast around what a project team should send. */
 .bid-band {
   padding-block: clamp(62px, 7vw, 90px);
-  border-bottom: 1px solid #8dbc73;
+  border-bottom: 1px solid #848d70;
   background: var(--hs-sage);
-  color: #193f2b;
+  color: #293a2e;
 }
 
 .bid-grid {
@@ -534,6 +534,7 @@ html[data-theme="light"] .secondary-story {
 
 .bid-band .eyebrow {
   margin-bottom: 13px;
+  color: #2d4435;
 }
 
 .bid-band h2 {
@@ -545,17 +546,17 @@ html[data-theme="light"] .secondary-story {
 
 .bid-band p:not(.eyebrow) {
   max-width: 50ch;
-  color: #355640;
+  color: #2c4636;
   font-size: 1.03rem;
   line-height: 1.68;
 }
 
 .bid-list {
   padding: 8px clamp(22px, 2.5vw, 32px) 26px;
-  border: 1px solid #326f9f;
+  border: 1px solid #5d7884;
   border-inline-start: 4px solid var(--hs-orange);
   border-radius: var(--hs-corner);
-  background: #174d80;
+  background: #263b47;
   color: #f0f5ef;
 }
 
@@ -563,7 +564,7 @@ html[data-theme="light"] .secondary-story {
 .bid-band .bid-list > p:not(.eyebrow) {
   margin-top: 16px !important;
   padding-block: 7px 20px;
-  color: #d6eafa;
+  color: #d3dde0;
   font-size: .75rem !important;
   letter-spacing: .13em;
 }
@@ -574,7 +575,7 @@ html[data-theme="light"] .secondary-story {
   gap: 20px;
   align-items: center;
   padding-block: 22px;
-  border-top: 1px solid #5f87a9;
+  border-top: 1px solid #536c77;
 }
 
 .bid-list > div > span {
@@ -584,9 +585,9 @@ html[data-theme="light"] .secondary-story {
   padding-right: 16px;
   justify-content: flex-start;
   border: 0;
-  border-inline-end: 1px solid #79a2c3;
+  border-inline-end: 1px solid #66808b;
   border-radius: 0;
-  color: #ffc29c;
+  color: #e9a17e;
   font-size: .78rem;
   letter-spacing: .08em;
 }
@@ -600,7 +601,7 @@ html[data-theme="light"] .secondary-story {
 .bid-list small {
   display: block;
   margin-top: 20px;
-  color: #d6eafa;
+  color: #cedadd;
   font-size: .9rem;
   line-height: 1.62;
 }
