@@ -253,6 +253,8 @@ html[data-theme=light] .theme-toggle .theme-moon { display: block; }
   .front-photo figcaption { padding-inline: 5px; gap: 0 2px; }
 }
 @media (max-width: 365px) {
+  .nav-row { min-height: 74px; }
+  .site-header .brand { padding: 2px 4px; }
   .front-stage.wrap { width: calc(100% - 28px); }
   .site-header .brand-words > span > span { display: block; }
   .front-hero .actions { align-items: flex-start; }
