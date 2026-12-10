@@ -1,21 +1,14 @@
 /* Final interior-page polish. Loaded after styles.css on every non-home page. */
 
 :root {
-  --interior-shadow: 0 16px 36px rgb(5 24 33 / .16);
   --interior-edge: color-mix(in srgb, var(--line) 78%, #a9c5cb 22%);
   --interior-edge-strong: color-mix(in srgb, var(--line) 58%, #a9c5cb 42%);
-  --interior-petrol: #244a57;
-  --interior-petrol-deep: #132f3b;
   --interior-sage: #bed7ad;
-  --interior-sky: #b9d4d9;
 }
 
 html[data-theme="light"] {
-  --interior-shadow: 0 14px 34px rgb(23 53 64 / .10);
   --interior-edge: color-mix(in srgb, var(--line) 84%, #31535c 16%);
   --interior-edge-strong: color-mix(in srgb, var(--line) 66%, #31535c 34%);
-  --interior-petrol: #d4e1dc;
-  --interior-petrol-deep: #c2d5d2;
 }
 
 main:has(> .page-intro) {
