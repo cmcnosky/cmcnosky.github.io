@@ -129,7 +129,7 @@ html[data-theme="light"] .audience-builder {
 
 html[data-theme="light"] .audience-options {
   --guide-bg: color-mix(in srgb, var(--sage) 40%, #f7f8f4);
-  --guide-accent: #60764b;
+  --guide-accent: #4b643d;
   --guide-edge: #b1b8a6;
 }
 
