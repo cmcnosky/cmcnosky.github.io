@@ -673,7 +673,7 @@ main h2, .audience-heading h2, .audience-card h3 {
 }
 .site-footer .footer-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.13fr) minmax(0, .9fr) minmax(0, .85fr);
+  grid-template-columns: minmax(max-content, 1.12fr) minmax(0, 1.13fr) minmax(0, .9fr) minmax(0, .85fr);
   gap: clamp(20px, 3vw, 46px);
 }
 .site-footer .footer-top > div { min-width: 0; }
