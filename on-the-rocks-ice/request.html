@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan an order | On The Rocks Ice</title><meta name="description" content="Build an email draft for custom or trade cocktail ice. This is not a booking or payment page.">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#1938d8">
+<meta property="og:type" content="website"><meta property="og:site_name" content="On The Rocks Ice">
+<meta property="og:title" content="Plan an order | On The Rocks Ice"><meta property="og:description" content="Build an email draft for custom or trade cocktail ice. This is not a booking or payment page.">
+<meta property="og:url" content="https://cmcnosky.github.io/on-the-rocks-ice/request.html"><meta property="og:image" content="https://cmcnosky.github.io/on-the-rocks-ice/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="On The Rocks Ice, clear cocktail ice in Southlake, Texas.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cmcnosky.github.io/on-the-rocks-ice/request.html"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/barlow.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=1"><script src="assets/site.js?v=1" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head">
+<a class="brand" href="./" aria-label="On The Rocks Ice home"><img src="assets/mark.svg" alt="" width="39" height="39"><span>ON THE ROCKS<small>ICE <b></b> SOUTHLAKE, TX</small></span></a>
+<button type="button" class="nav-toggle" aria-controls="main-nav" aria-expanded="false">Menu <span class="menu-lines" aria-hidden="true"></span></button>
+<nav class="nav" id="main-nav" aria-label="Main navigation"><a href="ice.html">Ice cuts</a><a href="trade.html">Bars & restaurants</a><a href="events.html">Events & brands</a><a href="pickup.html">Pickup</a><a class="button dark nav-cta" href="request.html">Plan an order</a></nav>
+</div></header>
+<main id="main"><section class="pagehero request-top"><div class="wrap"><p class="eyebrow">TRADE &amp; EVENTS</p><h1>Plan your order.</h1><p class="intro">Put the details in one place. This tool creates a draft you can review and send yourself. Nothing is submitted here.</p></div></section>
+<section class="wrap block request-grid">
+<div class="request-form">
+<noscript><p class="notice">The draft builder needs JavaScript. You can still <a href="mailto:info@ontherocksicellc.com">email On The Rocks Ice</a> or call <a href="tel:+12149307691">214-930-7691</a>.</p></noscript>
+<form id="request-form" hidden>
+<fieldset class="mode-set"><legend>What are you ordering for?</legend><div class="mode-options"><label><input type="radio" value="trade" name="type" checked> <span>Bar or restaurant</span></label><label><input type="radio" value="event" name="type"> <span>Event or brand</span></label></div></fieldset>
+<div class="field-grid"><div><label for="org">Business or event name <span>(optional)</span></label><input id="org" name="org" maxlength="90" autocomplete="organization"></div><div><label for="zip">Receiving ZIP</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="76092" required title="Enter a five-digit U.S. ZIP code"></div></div>
+<div class="field-grid" data-mode="trade"><div><label for="goal">What do you need?</label><select id="goal" name="goal"><option value="sample">Sample / glass fit</option><option value="first">Pricing for a first order</option><option value="standing">Recurring supply</option><option value="multi">Several locations</option></select></div><div><label for="weekly">Pieces per week <span>(optional)</span></label><input id="weekly" name="weekly" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="e.g. 120"></div></div>
+<div class="field-grid" data-mode="event" hidden><div><label for="date">Event date</label><input id="date" name="date" type="date" required></div><div><label for="count">Estimated pieces <span>(optional)</span></label><input id="count" name="count" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="e.g. 150"></div></div>
+<div class="field-grid"><div><label for="cut">Ice cut</label><select id="cut" name="cut"><option value="unsure">Help me choose</option><option value="cube">2″ Cube</option><option value="sphere">2.4″ Sphere</option><option value="spear">Collins Spear</option><option value="custom">Custom cut</option></select></div><div><label for="handoff">Fulfillment</label><select id="handoff" name="handoff"><option>Ask about delivery</option><option>Southlake pickup</option><option>Either works</option></select></div></div>
+<div class="field-grid" data-mode="event" hidden><div><label for="custom">Customization</label><select id="custom" name="custom"><option value="none">No branding / unsure</option><option value="logo">Logo or monogram</option><option value="shape">Custom shape or size</option><option value="both">Branding and custom cut</option></select></div><div><label for="art">Artwork link <span>(optional)</span></label><input id="art" name="art" type="url" maxlength="250" placeholder="https://…"></div></div>
+<label for="notes">Anything else? <span>(optional)</span></label><textarea id="notes" name="notes" rows="4" maxlength="600" placeholder="Glass measurements, other locations, or venue receiving hours"></textarea>
+<div class="actions"><button class="button dark" type="submit">Make my email draft</button></div>
+</form>
+<section id="draft" class="draft" hidden aria-labelledby="draft-title"><h2 id="draft-title" tabindex="-1">Your draft is ready.</h2><p>No message has been sent. Open your mail app or copy the draft into your own email.</p><label for="draft-text">Draft text</label><textarea id="draft-text" readonly rows="11"></textarea><div class="actions"><a class="button dark" id="open-mail" href="mailto:info@ontherocksicellc.com">Open in email</a><button type="button" id="copy-draft" class="button outline">Copy draft</button></div><p class="minor" id="copy-result" role="status"></p></section>
+</div>
+<aside class="request-aside"><p class="eyebrow">GOOD TO KNOW</p><h2>Ask before you book.</h2><p>Pricing, lead times, minimums, and delivery are confirmed by On The Rocks Ice. This page doesn’t reserve inventory or take payment.</p><p>Details stay on this page until you copy them or open your email app.</p><a class="textlink" href="https://www.ontherocksicellc.com/contact">Company contact page</a><a class="textlink" href="tel:+12149307691">Call 214-930-7691</a><a class="textlink" href="pickup.html">Just buying a pack?</a></aside>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="39" height="39"><span>ON THE ROCKS<small>ICE <b></b> SOUTHLAKE, TX</small></span></a><p>Clear cocktail ice for the home bar, the service well, and the big night.</p></div>
+<div><p class="eyebrow">Explore</p><a href="ice.html">Ice cuts</a><a href="trade.html">Bars &amp; restaurants</a><a href="events.html">Events &amp; brands</a><a href="pickup.html">Pickup &amp; stores</a></div>
+<div><p class="eyebrow">On The Rocks Ice</p><a href="https://www.ontherocksicellc.com/contact">Company contact page</a><a href="tel:+12149307691">214-930-7691</a><address>2211 E Continental Blvd, Suite 110<br>Southlake, TX 76092<br>Pickup by appointment</address></div>
+</div><div class="foot-bottom"><p>Independent redesign by Cleargrain. Product photos from the On The Rocks Ice catalog. Orders are confirmed by the company.</p><a class="credit" href="https://cleargraindocs.com/"><img src="assets/cleargrain.svg" width="24" height="24" alt=""> Built by Cleargrain</a></div>
+</div></footer>
+</body></html>
