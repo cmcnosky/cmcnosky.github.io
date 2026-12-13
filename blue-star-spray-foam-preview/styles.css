@@ -8,10 +8,10 @@
   --sage: #c8cfbb; --sky: #bfcfd5; --radius: 3px; --shadow: none;
 }
 html[data-theme=light] {
-  --bg: #f4f8f5; --panel: #edf4ee; --panel-2: #e2f0f7;
+  --bg: #f4f8f5; --panel: #e2f0f7; --panel-2: #edf4ee;
   --text: #213643; --muted: #46555d; --line: #a6aba7;
   --mint: #d2d9c8; --mint-ink: #334638; --orange: #8b4928;
-  --light-panel: #e2f0f7; --light-ink: #243d4b;
+  --light-panel: #edf4ee; --light-ink: #243d4b;
   --paper: #f4eee2; --paper-ink: #273b47; --paper-muted: #43545d;
   --sage: #c8edaf; --sky: #c7eaff; color-scheme: light;
 }
@@ -611,7 +611,7 @@ main h2, .audience-heading h2, .audience-card h3 {
 }
 .front-photo figcaption > span { font-weight: 650; font-size: 1rem; align-self: center; }
 .front-photo figcaption a { font-size: .9375rem; color: inherit; }
-.coverage-strip { background: var(--sage); color: #303e32; border-block: 1px solid #a6b19a; }
+.coverage-strip { background: var(--sky); color: #213e50; border-block: 1px solid #91b0c1; }
 .coverage-inner {
   display: flex;
   justify-content: space-between;
@@ -619,11 +619,11 @@ main h2, .audience-heading h2, .audience-card h3 {
   column-gap: 20px;
   padding-block: 11px;
 }
-.coverage-inner strong { color: #1e372c; font-size: 1rem; }
-.coverage-inner ul { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; list-style: none; margin: 0; padding: 0; color: #2e483b; font-size: .975rem; line-height: 1.55; }
+.coverage-inner strong { color: #19394c; font-size: 1rem; }
+.coverage-inner ul { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; list-style: none; margin: 0; padding: 0; color: #294859; font-size: .975rem; line-height: 1.55; }
 .coverage-inner li { margin: 0; white-space: nowrap; }
-.coverage-inner li + li { padding-inline-start: 14px; border-inline-start: 1px solid #9da995; }
-.coverage-inner a { color: #1d392c; white-space: nowrap; }
+.coverage-inner li + li { padding-inline-start: 14px; border-inline-start: 1px solid #87adbf; }
+.coverage-inner a { color: #173a50; white-space: nowrap; }
 .coverage-inner a:focus-visible, html[data-theme=light] .coverage-inner a:focus-visible { outline-color: #563420; }
 .front-photo a:focus-visible, html[data-theme=light] .front-photo a:focus-visible { outline-color: #ffb588; }
 

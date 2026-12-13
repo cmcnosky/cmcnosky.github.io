@@ -2,17 +2,17 @@
 :root {
   --mast: #233443; --mast-line: #52616c;
   --toolbar: #334858; --tool-edge: #8c9aa2;
-  --hero-ground: #293d4b; --hero-rule: #697c87; --hero-ink: #faf3e7;
+  --hero-ground: #253f36; --hero-rule: #648277; --hero-ink: #faf3e7;
   --hero-text: #e1e6e4; --hero-label: #e7bf9f;
   --photo-bar: #2a3c48; --photo-copy: #e3e7e6; --photo-rule: #667680;
   --photo-selected-ink: #fff6e8; --photo-indicator: #e8a67a;
   --photo-hover: #3b4e5a; --photo-focus: #f5c59e;
 }
 html[data-theme=light] {
-  --mast: var(--sage); --mast-line: #93ae82;
-  --toolbar: #b6db9e; --tool-edge: #597052;
+  --mast: var(--sky); --mast-line: #8dafc2;
+  --toolbar: #b0ddf6; --tool-edge: #496a7d;
   --dock-bg: #faf7f0;
-  --hero-ground: var(--sky); --hero-rule: #91a6ad; --hero-ink: #203647;
+  --hero-ground: var(--sage); --hero-rule: #8ca87e; --hero-ink: #203647;
   --hero-text: #41515a; --hero-label: #775036;
   --photo-bar: #f7f4ed; --photo-copy: #46545b; --photo-rule: #c8c5b9;
   --photo-selected-ink: #233846; --photo-indicator: #965333;
@@ -20,7 +20,7 @@ html[data-theme=light] {
 }
 .site-header { background: var(--mast); border-color: var(--mast-line); }
 .site-header .brand, .site-footer .brand {
-  background: #c8edaf;
+  background: #c7eaff;
   border: 2px solid #b95113;
   border-radius: 5px;
   padding: 4px clamp(5px, .7vw, 10px);
@@ -77,11 +77,11 @@ html[data-theme=light] .theme-toggle .theme-moon { display: block; }
 .button.primary:hover { background: #f0b38a; border-color: #c58a63; box-shadow: none; transform: none; }
 .site-header .button.primary { background: transparent; color: var(--text); border: 1px solid var(--tool-edge); }
 .site-header .button.primary:hover { background: var(--toolbar); border-color: var(--text); }
-.site-footer { background: #253b49; border-top-color: #58717d; }
+.site-footer { background: #203d34; border-top-color: #557a69; }
 .site-footer .footer-top { padding-bottom: clamp(28px, 3vw, 45px); }
 .site-footer .footer-top .eyebrow { color: #d6ddc5; margin-bottom: 14px; }
-.site-footer .site-credit { margin-top: 0; padding-bottom: 14px; color: #d0e4f1; }
-.site-footer .footer-bottom { gap: 12px 24px; color: #d0e4f1; font-size: .875rem; }
+.site-footer .site-credit { margin-top: 0; padding-bottom: 14px; color: #d6eade; }
+.site-footer .footer-bottom { gap: 12px 24px; color: #d6eade; font-size: .875rem; }
 .site-footer .footer-bottom > span:nth-child(2) { font-size: inherit; }
 
 /* An inset field photograph keeps the whole image available without type on top. */
