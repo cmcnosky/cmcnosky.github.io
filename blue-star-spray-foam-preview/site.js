@@ -123,8 +123,8 @@
     if (loading) loading.hidden = true;
   }
   frame.addEventListener('load', () => {
-    if (frame.contentDocument?.URL === 'about:blank') return;
-    dismissLoading();
+    if (frame.src === 'about:blank') return;
+    // The verified ready message dismisses loading, including on browsers that block frame DOM access.
     sendFormTheme();
   });
   window.addEventListener('message',event=>{
