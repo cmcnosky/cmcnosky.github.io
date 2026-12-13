@@ -224,3 +224,19 @@ input:invalid:focus:not(:placeholder-shown){border-color:#971f12}
 .strip-in a:focus-visible{outline-offset:-4px}
 
 @media(max-width:520px){.request-form .field-grid{grid-template-columns:1fr;gap:0}.request-form form>fieldset{margin-bottom:9px}.request-form select{padding-right:33px}}
+
+/* Returning customers and buyer-controlled drafts. */
+.repeat-callout{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px;background:var(--frost);border-left:5px solid var(--blue);padding:clamp(17px,3vw,36px)}
+.repeat-callout>div{min-width:0;max-width:42rem}
+.repeat-callout h2{font-size:clamp(2.6rem,4.5vw,4.2rem);margin:4px 0 9px}
+.repeat-callout p:last-child{margin:0}
+.field-help{font-size:.9rem;line-height:1.45;color:var(--muted);margin:5px 0 12px}
+.draft-setting{margin-top:13px}
+.draft-setting p{margin:.25rem 0}
+.draft-setting button{display:inline-flex;align-items:center;min-height:44px;background:none;padding:0;border:0;cursor:pointer;font:inherit;font-weight:650}
+.draft-setting button[hidden]{display:none}
+#draft-text{overflow-wrap:anywhere}
+.reminder{border-block-end:1px solid #acb8c5;padding-bottom:15px;margin-bottom:17px}
+.reminder summary{font-weight:700;color:#1938d8;cursor:pointer;min-height:44px;padding-block:9px}
+.reminder form .actions{margin-top:9px}
+.reminder form p:empty{display:none}
