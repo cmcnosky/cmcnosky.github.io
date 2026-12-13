@@ -8,7 +8,7 @@
 .hero-quick{display:flex;flex-wrap:wrap;align-items:center;gap:2px 19px;margin-top:3px}
 .hero-quick a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:.9rem;font-weight:700;text-underline-offset:.25em;text-decoration-thickness:.09em}
 .hero-quick a:hover{color:#ffd5bc}
-@media(max-width:870px){
+@media(max-width:990px){
   .hero-copy .hero-intro,.hero-fulfillment{max-width:30rem}
   .hero-copy .hero-order .button{padding-inline:12px}
 }
