@@ -54,35 +54,19 @@
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
   document.addEventListener('click',event=>{if(menu&&nav&&!nav.contains(event.target)&&!menu.contains(event.target))closeMenu()});
   const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname) || location.protocol === 'file:';
-  const photoChoices = document.querySelector('.field-views');
-  if (photoChoices) {
-    const photo = document.getElementById('field-photo');
-    const tip = document.querySelector('.field-tip');
-    const message = document.querySelector('.field-response');
-    const buttons = [...photoChoices.querySelectorAll('button')];
-    let requested = buttons[0];
-    photoChoices.hidden = false;
-    document.querySelector('.field-default').hidden = true;
-    for (const button of buttons) {
-      button.addEventListener('click', async () => {
-        requested = button;
-        message.textContent = '';
-        if (button.getAttribute('aria-pressed') === 'true') return;
-        const next = new Image();
-        next.src = button.dataset.photo;
-        try {
-          await next.decode();
-        } catch {
-          if (requested === button) message.textContent = 'This photo could not load. Try again or open the gallery.';
-          return;
-        }
-        if (requested !== button) return;
-        photo.src = next.src;
-        photo.alt = button.dataset.photoAlt;
-        tip.textContent = button.dataset.tip;
-        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-      });
-    }
+  if (!localPreview && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+    const stats = 'https://blue-star-spray-foam-rebuild.cmcnosky.chatgpt.site/api/activity';
+    document.addEventListener('click', event => {
+      const a = event.target.closest?.('a[href]');
+      if (!event.isTrusted || event.defaultPrevented || !a) return;
+      const url = new URL(a.href);
+      let action = url.protocol === 'tel:' ? 'phone' : url.protocol === 'mailto:' ? 'email' : '';
+      if (url.origin === location.origin && url.pathname.endsWith('/project.html') && !a.getAttribute('href').startsWith('#')) {
+        action = url.searchParams.get('type') === 'bid' ? 'bid' : 'estimate';
+      }
+      if (action) fetch(stats + '?action=' + action, {method:'POST', mode:'no-cors',
+        credentials:'omit', referrerPolicy:'no-referrer', keepalive:true}).catch(()=>{});
+    });
   }
   const localIntakeOrigin = 'http://127.0.0.1:5173';
   const privacy = document.querySelector('[data-intake-privacy]');
@@ -107,9 +91,22 @@
   if (localNotice && localPreview) localNotice.hidden = false;
   const source = localPreview ? new URL('/intake-embed', localIntakeOrigin) : new URL(frame.dataset.intakeSrc);
   const expectedOrigin = source.origin;
+  const bid = new URLSearchParams(location.search).get('type') === 'bid';
+  const intro = document.querySelector('.request-head');
+  if (bid) {
+    source.searchParams.set('type','bid');
+    intro.querySelector('.front-kicker').textContent='Commercial projects';
+    intro.querySelector('h1').textContent='Send a bid package';
+    intro.querySelector('.request-desc').textContent='Send the invitation as you received it. We’ll review the scope and confirm whether we can bid.';
+    const change = document.querySelector('.switch-path');
+    change.href='project.html';
+    change.textContent='Looking for an estimate instead? →';
+    frame.title='Send Blue Star a commercial bid package';
+    document.title='Send a bid package | Blue Star Spray Foam Insulation';
+  }
   if (location.hash === '#measure-surfaces') source.hash = 'measure-surfaces';
   const fallback = document.querySelector('.form-fallback a[target="_blank"]');
-  if (fallback) fallback.href = new URL('/estimate' + source.hash, expectedOrigin).href;
+  if (fallback) fallback.href = new URL('/estimate' + source.search + source.hash, expectedOrigin).href;
   function sendFormTheme() {
     frame.contentWindow?.postMessage({type: 'blue-star:display-theme', theme: root.dataset.theme === 'light' ? 'light' : 'dim'}, expectedOrigin);
   }
@@ -118,7 +115,7 @@
   let receivedState = false;
   const loadingTimer = window.setTimeout(() => {
     if (loading && !loading.hidden) {
-      loading.textContent = 'Still loading. You can open the form in a new tab above.';
+      loading.textContent = 'Still loading. You can open the form in a new tab below or call (864) 373-4464.';
     }
   }, 8000);
   function dismissLoading() {
@@ -137,6 +134,16 @@
     const keys=Object.keys(d).sort().join(',');
     if(keys!=='dirty,height,submitted,type'||d.type!=='blue-star:intake-state'||typeof d.height!=='number'||!Number.isFinite(d.height)||typeof d.dirty!=='boolean'||typeof d.submitted!=='boolean')return;
     frame.style.height=Math.max(360,Math.min(20004,Math.ceil(d.height)+4))+'px';
+    if(d.submitted && !intro.hasAttribute('data-complete')) {
+      intro.setAttribute('data-complete','');
+      intro.querySelector('h1').textContent='Your confirmation';
+      intro.querySelector('.request-desc').hidden=true;
+      document.querySelector('.intake-access').hidden=true;
+      document.querySelector('.intake-aside').hidden=true;
+      frame.closest('.intake-layout').classList.add('confirmed');
+      document.querySelectorAll('a[href="#project-form-start"]').forEach(a=>{a.textContent='View receipt';});
+      intro.scrollIntoView({block:'start',behavior:'instant'});
+    }
     dirty=d.dirty&&!d.submitted;
     if (!receivedState) sendFormTheme();
     receivedState=true;
