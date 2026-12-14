@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
   const root=document.documentElement;
+  root.classList.remove('no-js');
   const theme=document.querySelector('.theme-toggle');
   const themeColor = document.querySelector('meta[name="theme-color"]');
   function updateThemeLabel() {
@@ -20,8 +21,10 @@
     document.addEventListener('click', event => {
       if (!explore.contains(event.target)) explore.open = false;
     });
-    explore.addEventListener('focusout', event => {
-      if (!explore.contains(event.relatedTarget)) explore.open = false;
+    // WebKit moves focus to the body on pointer-down. Closing on blur
+    // removes the link before its click can fire. Close on a new focus instead.
+    document.addEventListener('focusin', event => {
+      if (!explore.contains(event.target)) explore.open = false;
     });
     explore.addEventListener('keydown', event => {
       if (event.key === 'Escape' && explore.open) {
@@ -62,7 +65,7 @@
       const url = new URL(a.href);
       let action = url.protocol === 'tel:' ? 'phone' : url.protocol === 'mailto:' ? 'email' : '';
       if (url.origin === location.origin && url.pathname.endsWith('/project.html') && !a.getAttribute('href').startsWith('#')) {
-        action = url.searchParams.get('type') === 'bid' ? 'bid' : 'estimate';
+        action = url.searchParams.get('type')?.toLowerCase() === 'bid' ? 'bid' : 'estimate';
       }
       if (action) fetch(stats + '?action=' + action, {method:'POST', mode:'no-cors',
         credentials:'omit', referrerPolicy:'no-referrer', keepalive:true}).catch(()=>{});
@@ -84,6 +87,55 @@
     });
     for (const action of inquiryActions) observer.observe(action);
   }
+  // Keep the full-size image link usable when native dialogs are unavailable.
+  const photos = [...document.querySelectorAll('.gallery-project .photo-link')];
+  if (photos.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'photo-viewer';
+    viewer.setAttribute('aria-labelledby','photo-heading');
+    viewer.innerHTML = `<div class="viewer-bar">
+      <strong id="photo-heading" aria-live="polite"></strong>
+      <button type="button" data-close autofocus>Close</button></div>
+      <img alt=""><div class="viewer-controls">
+      <button type="button" data-prev>Previous</button>
+      <span aria-live="polite"></span>
+      <button type="button" data-next>Next</button></div>
+      <p id="photo-detail"></p>`;
+    document.body.append(viewer);
+    let current = 0;
+    showPhoto(0);
+    function showPhoto(index) {
+      current = (index + photos.length) % photos.length;
+      const item = photos[current], caption = item.nextElementSibling;
+      const image = viewer.querySelector('img');
+      image.alt = item.querySelector('img').alt;
+      image.src = item.href;
+      viewer.querySelector('strong').textContent = caption.querySelector('strong').textContent;
+      viewer.querySelector('p').textContent = caption.querySelector('span').textContent;
+      viewer.querySelector('.viewer-controls span').textContent = (current + 1) + ' of ' + photos.length;
+    }
+    photos.forEach((link, i) => {
+      link.setAttribute('aria-haspopup','dialog');
+      link.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        showPhoto(i);
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('[data-close]').onclick = () => viewer.close();
+    viewer.querySelector('[data-prev]').onclick = () => showPhoto(current - 1);
+    viewer.querySelector('[data-next]').onclick = () => showPhoto(current + 1);
+    viewer.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') showPhoto(current - 1);
+      if (e.key === 'ArrowRight') showPhoto(current + 1);
+    });
+    viewer.addEventListener('click', e => {
+      if (e.target !== viewer) return;
+      const b = viewer.getBoundingClientRect();
+      if(e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom) viewer.close();
+    });
+  }
   const frame=document.querySelector('#project-intake');
   if(!frame)return;
   const loading=document.querySelector('#intake-loading');
@@ -91,7 +143,7 @@
   if (localNotice && localPreview) localNotice.hidden = false;
   const source = localPreview ? new URL('/intake-embed', localIntakeOrigin) : new URL(frame.dataset.intakeSrc);
   const expectedOrigin = source.origin;
-  const bid = new URLSearchParams(location.search).get('type') === 'bid';
+  const bid = new URLSearchParams(location.search).get('type')?.toLowerCase() === 'bid';
   const intro = document.querySelector('.request-head');
   if (bid) {
     source.searchParams.set('type','bid');
@@ -100,7 +152,7 @@
     intro.querySelector('.request-desc').textContent='Send the invitation as you received it. We’ll review the scope and confirm whether we can bid.';
     const change = document.querySelector('.switch-path');
     change.href='project.html';
-    change.textContent='Looking for an estimate instead? →';
+    change.textContent='Looking for an estimate? Start here';
     frame.title='Send Blue Star a commercial bid package';
     document.title='Send a bid package | Blue Star Spray Foam Insulation';
   }
@@ -113,14 +165,23 @@
   theme?.addEventListener('click', sendFormTheme);
   let dirty = false;
   let receivedState = false;
+  const access=document.querySelector('.intake-access');
   const loadingTimer = window.setTimeout(() => {
     if (loading && !loading.hidden) {
-      loading.textContent = 'Still loading. You can open the form in a new tab below or call (864) 373-4464.';
+      loading.textContent = 'Form taking too long? Open it separately or call us to get started.';
+      // Keep these actions in reach even if a privacy filter blocks the frame.
+      // Leave the frame mounted so a late response never discards a draft.
+      loading.after(access);
+      frame.classList.add('slow-intake');
     }
   }, 8000);
   function dismissLoading() {
     window.clearTimeout(loadingTimer);
     if (loading) loading.hidden = true;
+    if(frame.classList.contains('slow-intake')) {
+      frame.classList.remove('slow-intake');
+      frame.after(access);
+    }
   }
   frame.addEventListener('load', () => {
     if (frame.src === 'about:blank') return;
@@ -138,7 +199,8 @@
       intro.setAttribute('data-complete','');
       intro.querySelector('h1').textContent='Your confirmation';
       intro.querySelector('.request-desc').hidden=true;
-      document.querySelector('.intake-access').hidden=true;
+      intro.querySelector('.switch-path').hidden=true;
+      access.hidden=true;
       document.querySelector('.intake-aside').hidden=true;
       frame.closest('.intake-layout').classList.add('confirmed');
       document.querySelectorAll('a[href="#project-form-start"]').forEach(a=>{a.textContent='View receipt';});
@@ -150,7 +212,12 @@
     dismissLoading();
   });
   frame.src = source.href;
-  window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+  // The form already handles beforeunload. Registering it twice can
+  // trigger back-to-back prompts on desktop. Some mobile WebKit
+  // versions skip beforeunload, so protect deliberate link clicks there.
+  const mobileWebKit = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!mobileWebKit && 'onbeforeunload' in window) return;
   document.addEventListener('click',event=>{
     const a=event.target instanceof Element ? event.target.closest('a') : null;
     if(!dirty||!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
