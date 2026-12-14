@@ -207,17 +207,19 @@
       intro.scrollIntoView({block:'start',behavior:'instant'});
     }
     dirty=d.dirty&&!d.submitted;
-    if (!receivedState) sendFormTheme();
+    // Only after verifying both origin and frame, take ownership of the
+    // unsaved-work warning. WebKit can block prompts from an embedded page.
+    if (!receivedState) {
+      sendFormTheme();
+      frame.contentWindow?.postMessage({type:'blue-star:parent-guard'},expectedOrigin);
+    }
     receivedState=true;
     dismissLoading();
   });
   frame.src = source.href;
-  // The form already handles beforeunload. Registering it twice can
-  // trigger back-to-back prompts on desktop. Some mobile WebKit
-  // versions skip beforeunload, so protect deliberate link clicks there.
-  const mobileWebKit = /iPad|iPhone|iPod/.test(navigator.userAgent)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!mobileWebKit && 'onbeforeunload' in window) return;
+  window.addEventListener('beforeunload', event=>{
+    if (dirty) { event.preventDefault(); event.returnValue=''; }
+  });
   document.addEventListener('click',event=>{
     const a=event.target instanceof Element ? event.target.closest('a') : null;
     if(!dirty||!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
@@ -225,5 +227,5 @@
     if(!href||/^(#|tel:|mailto:)/.test(href))return;
     if(!window.confirm('You have an unfinished project. Leaving may lose unsent entries. A request already being sent may still complete. Leave anyway?'))event.preventDefault();
     else dirty=false;
-  });
+  },true);
 })();
