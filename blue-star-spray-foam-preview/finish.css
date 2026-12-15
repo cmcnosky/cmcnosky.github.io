@@ -144,7 +144,11 @@ html[data-theme] .project-story:is(:hover,:focus-visible) .round-arrow {backgrou
 #intake-loading {font-size:1rem;line-height:1.48;color:var(--text)}
 #project-intake.slow-intake {height:26rem}
 .intake-main .form-fallback {padding:12px 20px;flex-flow:row wrap;gap:0 22px}
-#service-area,#project-form-start,#measure-surfaces {scroll-margin-top:110px}
+/* The document already reserves the sticky header with scroll-padding. */
+#service-area,#project-form-start,#measure-surfaces {scroll-margin-top:0}
+@media (max-height:540px) and (orientation:landscape) {
+  html[data-theme]:not(:has(.reading-nav)) {scroll-padding-top:16px}
+}
 @media (min-width:961px) and (max-width:1139px) {
   .nav-row.wrap {width:calc(100% - 38px);gap:13px;min-height:82px}
   .nav-row nav {gap:14px}
@@ -179,6 +183,13 @@ html[data-theme] .project-story:is(:hover,:focus-visible) .round-arrow {backgrou
   .nav-row {min-height:80px}
   .nav-row #main-nav.open {max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow:auto;overscroll-behavior:contain}
   .nav-row .nav-explore-list {max-height:none;overflow:visible}
+  .nav-row #main-nav.open {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding-block:8px 14px}
+  #main-nav.open > a:nth-of-type(3),#main-nav.open .mobile-project {grid-column:1/-1}
+  #main-nav.open > a {min-height:46px;align-content:center}
+  #main-nav.open .nav-explore summary {justify-content:space-between}
+  #main-nav.open .mobile-project {
+    background:var(--cta);color:#142f3a;border-radius:5px;margin-top:10px;text-align:center;
+  }
   .front-stage.wrap {grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:25px}
   .front-photo .field-image {aspect-ratio:1.16}
 }
@@ -199,6 +210,9 @@ html[data-theme] .project-story:is(:hover,:focus-visible) .round-arrow {backgrou
   .front-photo .field-image {aspect-ratio:1.7}
   .front-photo figcaption {padding:4px 9px 5px}
   .coverage-inner {max-width:640px}
+}
+@media(max-width:700px) {
+  .site-footer .footer-top > div:first-child p {max-width:none}
 }
 @media(max-width:600px) {
   .site-header .nav-row {min-height:72px}
@@ -221,6 +235,14 @@ html[data-theme] .project-story:is(:hover,:focus-visible) .round-arrow {backgrou
   html[data-theme] .site-header .nav-row .brand {gap:6px}
   html[data-theme] .site-header .nav-row .brand-words strong {font-size:24px}
   html[data-theme] .site-header .nav-row .brand-words>span {font-size:10px;letter-spacing:.1em}
+}
+@media(max-width:520px) and (max-height:620px) {
+  .nav-row #main-nav.open {padding-block:4px 8px;max-height:calc(100dvh - 73px)}
+  #main-nav.open > a, #main-nav.open .nav-explore-list a {
+    min-height:44px;padding-block:6px;line-height:1.35;
+  }
+  #main-nav.open .mobile-project {margin-top:6px}
+  .nav-row .nav-explore-list {padding-block:3px}
 }
 @media(max-width:355px) {
   html[data-theme] .site-header .nav-row .brand-mark {width:39px;height:39px}
@@ -245,6 +267,7 @@ html:has(dialog.photo-viewer[open]) {overflow:hidden}
 .photo-viewer {width:min(960px,94vw);max-width:none;max-height:94dvh;margin:auto;border-radius:10px;
   padding:0 18px 18px;border:1px solid #7aa7b9;color:#f4fbff;background:#132f42;overscroll-behavior:contain}
 .photo-viewer::backdrop {background:#061821e8}
+.photo-viewer .photo-error {padding:28px 10px;text-align:center}
 .photo-viewer img {width:100%;height:min(59dvh,72vw);object-fit:contain;background:#081c28;border-radius:4px}
 .photo-viewer :is(.viewer-bar,.viewer-controls) {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;line-height:1.3}
 .photo-viewer strong {font-size:clamp(1rem,3vw,1.4rem)}
@@ -269,6 +292,7 @@ html.no-js :is(.menu-toggle,.theme-toggle,.mobile-dock,#project-intake,#intake-l
   html.no-js .nav-row {flex-wrap:wrap;padding-block:8px}
   html.no-js .nav-row #main-nav {display:flex;position:static;flex-wrap:wrap;gap:8px 15px;width:100%;padding:8px 0;box-shadow:none;background:transparent}
   html.no-js .nav-explore-list {position:static}
+  html.no-js .nav-explore {width:100%}
 }
 
 /* Use the actual project photos. Vary exposure by scene, never by hover.

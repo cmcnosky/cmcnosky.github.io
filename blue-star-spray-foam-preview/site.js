@@ -143,12 +143,26 @@
       <p id="photo-detail"></p>`;
     document.body.append(viewer);
     let current = 0;
-    showPhoto(0);
+    const failure = document.createElement('p');
+    failure.className = 'photo-error';
+    failure.setAttribute('role', 'status');
+    failure.hidden = true;
+    viewer.querySelector('img').after(failure);
     function showPhoto(index) {
       current = (index + photos.length) % photos.length;
       const item = photos[current], caption = item.nextElementSibling;
-      const image = viewer.querySelector('img');
+      // A new node prevents a slow image from retaining the previous photo
+      // under the new caption. Ignore errors from already skipped selections.
+      const image = new Image();
       image.alt = item.querySelector('img').alt;
+      failure.hidden = true;
+      image.addEventListener('error', () => {
+        if (!viewer.contains(image)) return;
+        image.hidden = true;
+        failure.textContent = 'This photo could not load. Choose another photo or close the gallery and try again.';
+        failure.hidden = false;
+      }, {once:true});
+      viewer.querySelector('img').replaceWith(image);
       image.src = item.href;
       viewer.querySelector('strong').textContent = caption.querySelector('strong').textContent;
       viewer.querySelector('p').textContent = caption.querySelector('span').textContent;
@@ -196,6 +210,16 @@
     frame.title='Send Blue Star a commercial bid package';
     document.title='Send a bid package | Blue Star Spray Foam Insulation';
   }
+  // Return to the active form without reloading it or discarding files.
+  // Keep the opposite path available for intentional estimate/bid switches.
+  const sameForm = [...document.querySelectorAll('a[href]')].filter(a => {
+    const href = a.getAttribute('href');
+    return href === (bid ? 'project.html?type=bid' : 'project.html');
+  });
+  for (const a of sameForm) {
+    a.href = '#project-form-start';
+    a.textContent = bid ? 'Back to bid package' : 'Back to estimate form';
+  }
   if (location.hash === '#measure-surfaces') source.hash = 'measure-surfaces';
   const fallback = document.querySelector('.form-fallback a[target="_blank"]');
   if (fallback) fallback.href = new URL('/estimate' + source.search + source.hash, expectedOrigin).href;
@@ -208,7 +232,7 @@
   const access=document.querySelector('.intake-access');
   const loadingTimer = window.setTimeout(() => {
     if (loading && !loading.hidden) {
-      loading.textContent = 'Form taking too long? Open it separately or call us to get started.';
+      loading.textContent = 'Form taking too long? Open it separately, call, or email us.';
       // Keep these actions in reach even if a privacy filter blocks the frame.
       // Leave the frame mounted so a late response never discards a draft.
       loading.after(access);
@@ -244,6 +268,10 @@
       document.querySelector('.intake-aside').hidden=true;
       frame.closest('.intake-layout').classList.add('confirmed');
       document.querySelectorAll('a[href="#project-form-start"]').forEach(a=>{a.textContent='View receipt';});
+      for (const a of sameForm) {
+        a.href = bid ? 'project.html?type=bid' : 'project.html';
+        a.textContent = bid ? 'Send another bid package' : 'Request another estimate';
+      }
       intro.scrollIntoView({block:'start',behavior:'instant'});
     }
     dirty=d.dirty&&!d.submitted;
