@@ -91,7 +91,7 @@
   // A slow request must never replace a more recent selection.
   const views = document.querySelector('.field-views');
   if (views) {
-    const image = document.getElementById('field-photo');
+    let image = document.getElementById('field-photo');
     const caption = document.getElementById('field-caption');
     const buttons = [...views.querySelectorAll('button')];
     let request = 0;
@@ -102,13 +102,19 @@
         const id = ++request;
         const photo = new Image();
         const {image: src, alt, caption: description} = button.dataset;
+        photo.alt = alt;
         photo.src = src;
         views.setAttribute('aria-busy', 'true');
         try {
           await photo.decode();
           if (request !== id) return;
-          image.src = src;
-          image.alt = alt;
+          // Move the decoded image itself into the frame. Assigning its URL a second
+          // time can leave the previous picture on screen with the new caption.
+          photo.id = image.id;
+          photo.width = photo.naturalWidth;
+          photo.height = photo.naturalHeight;
+          image.replaceWith(photo);
+          image = photo;
           const project = src.split('/').pop().split('.')[0];
           document.querySelector('.field-gallery').href = 'projects.html#' + project;
           caption.textContent = description;
