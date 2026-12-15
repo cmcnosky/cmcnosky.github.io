@@ -1,0 +1,52 @@
+name: Blue Star intake and handoff
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+permissions: {}
+concurrency:
+  group: blue-star-health
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public form and private review status
+        shell: bash
+        env:
+          CHECK_TOKEN: ${{ secrets.BLUESTAR_HEALTH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, sys, time, urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect)
+          opener.addheaders=[('User-Agent','BlueStarMonitor/1.0')]
+          def check():
+              base='https://www.bluestarsprayfoam.com'
+              intake='https://blue-star-spray-foam-rebuild.cmcnosky.chatgpt.site'
+              token=os.environ.pop('CHECK_TOKEN', None)
+              if not token:
+                  sys.exit("::error::The monitoring credential is unavailable.")
+              for attempt in range(3):
+                  try:
+                      with opener.open(base+'/project.html?type=bid',timeout=12) as p:
+                          if p.status!=200 or (intake+'/intake-embed').encode() not in p.read(300000):
+                              raise ValueError()
+                      with opener.open(intake+'/intake-embed?type=bid', timeout=12) as f:
+                          if f.status!=200 or b'plan-files' not in f.read(500000):
+                              raise ValueError()
+                      request=urllib.request.Request(intake+'/api/ops/status', headers={'Authorization':'Bearer '+token})
+                      with opener.open(request,timeout=12) as r:
+                          if r.status==204 and r.headers.get('X-Blue-Star-Monitor')=='v1':
+                              print("Form available. Review monitor reports no alerts.")
+                              return
+                  except Exception:
+                      pass
+                  if attempt<2:
+                      time.sleep(12)
+              sys.exit("::error::Check Blue Star’s live form, private staff dashboard, review schedule and sender account. Do not resubmit or resend automatically.")
+          check()
+          PY
