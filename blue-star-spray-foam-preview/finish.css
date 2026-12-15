@@ -17,7 +17,7 @@ html[data-theme] {
   --hero-ground:#193742; --hero-ink:var(--text); --hero-label:var(--orange); --hero-text:#e0ecea;
   --hero-rule:#64808a; --photo-rule:#385963; --photo-bar:#193741;
   --photo-copy:#cfdfdf; --photo-selected-ink:#fffaf0; --photo-hover:#30515b;
-  --photo-indicator:var(--cta); --photo-focus:#ffc89f; --toolbar:#294852; --tool-edge:#65818b;
+  --marker:var(--brand-border); --photo-indicator:var(--marker); --photo-focus:#ffc89f; --toolbar:#294852; --tool-edge:#65818b;
   --brand-primary:#67caff; --brand-top:#a0e9ff; --brand-copy:#f5f7ef; --brand-sub:#c4d8dd;
   --hs-sky:#c7dde1; --hs-sage:#c5dab9; --hs-paper:#e3e8e1;
   --hs-orange:#ffac73; --interior-heading-accent:var(--mint);
@@ -29,9 +29,8 @@ html[data-theme=light] {
   --sky:#e2f0f4; --sage:#e1efda;
   --hero-ground:#e7f3f6; --hero-ink:var(--text); --hero-label:#984317; --hero-text:#294b55;
   --hero-rule:#90aead; --photo-rule:#bfd4d3; --photo-bar:#f7faf4; --photo-copy:#365763;
-  --photo-selected-ink:#142f3a; --photo-hover:#daecec; --photo-indicator:#bd5116;
+  --photo-selected-ink:#142f3a; --photo-hover:#daecec; --marker:#bd5116;
   --photo-focus:#7c3917; --toolbar:#d8e8e7; --tool-edge:#7d989e;
-  --brand-primary:#1278af; --brand-top:#1498af; --brand-copy:#133645; --brand-sub:#345b69;
   --hs-sky:#daeaf1; --hs-sage:#d7e9cf; --hs-paper:#f7f9f5; --hs-orange:#9b441b;
 }
 html[data-theme] body,html[data-theme] :is(.button,button,.brand-words,.brand-words strong) {
@@ -39,7 +38,6 @@ html[data-theme] body,html[data-theme] :is(.button,button,.brand-words,.brand-wo
 }
 html[data-theme] .site-header {background:var(--mast);border-bottom:1px solid var(--mast-line);box-shadow:none}
 html[data-theme] .site-footer {
-  --brand-primary:#67caff; --brand-top:#a0e9ff; --brand-copy:#f5f7ef; --brand-sub:#c4d8dd;
   background:#132e38;border-top:1px solid var(--rule);
 }
 html[data-theme] :is(.site-header .nav-row,.site-footer) .brand {
@@ -48,8 +46,8 @@ html[data-theme] :is(.site-header .nav-row,.site-footer) .brand {
   border:2px solid var(--brand-border);border-radius:7px;box-shadow:none;
 }
 html[data-theme=light] .site-header .nav-row .brand {
-  /* Key the lime edge against the pale masthead without dimming the mark. */
-  box-shadow:0 0 0 1px #268348,inset 0 0 0 1px #268348;
+  /* Keep the small green lettering on navy in both themes. */
+  background:#152f3a;box-shadow:0 0 0 1px #268348;
 }
 @media (max-width:410px) {
   html[data-theme] .site-header .nav-row .brand {padding:4px 7px 4px 5px}
@@ -67,9 +65,13 @@ html[data-theme] :is(.site-header .nav-row,.site-footer) .brand-words strong {
 html[data-theme] :is(.site-header .nav-row,.site-footer) .brand-words>span {
   color:var(--brand-sub);font-weight:760;font-size:12px;line-height:1.22;letter-spacing:.13em;
 }
+html[data-theme] :is(.site-header .nav-row,.site-footer) .brand-words>span>span {
+  color:var(--brand-border);
+}
 .nav-row {min-height:84px}
 .nav-row .button {white-space:nowrap}
 html[data-theme] .nav-row nav :is(a,summary) {font-size:clamp(.95rem,1.15vw,1.06rem);font-weight:680;letter-spacing:-.012em}
+html[data-theme=dark] .nav-row nav a[aria-current=page] {color:var(--marker);border-bottom-color:currentColor}
 .nav-row .nav-explore-list {max-height:calc(100dvh - 94px);overflow:auto}
 .nav-row .nav-explore-list a {min-height:44px;display:flex;align-items:center}
 html[data-theme] .nav-row .button,html[data-theme] main .button {
@@ -89,12 +91,27 @@ html[data-theme] main :is(h1,h1 span,h2,h2 span) {
   line-height:1.06;letter-spacing:-.036em;
 }
 html[data-theme] main .page-intro h1 {font-size:clamp(2.4rem,4.9vw,4.65rem);line-height:1.015;margin-bottom:14px}
-html[data-theme] main .page-intro h1 span {color:var(--title-blue);line-height:inherit}
+html[data-theme] main .page-intro h1 span {color:var(--brand-border);line-height:inherit}
+html[data-theme=light] main .page-intro h1 span {color:var(--title-blue)}
 html[data-theme] main .request-head h1 {font-size:clamp(2.23rem,4.6vw,4.25rem)}
 html[data-theme] main .front-hero, .request-head {
   background:linear-gradient(106deg,var(--hero-ground) 42%,color-mix(in srgb,var(--hero-ground) 92%,#94e3e4));
 }
 html[data-theme] main .page-intro::after {display:none}
+/* Short rules identify headings and selections. Keep action buttons and
+   the color-coded groups of cards independent of these markers. */
+.page-intro .eyebrow {border-left-color:var(--marker)}
+.section-heading::after {background:var(--marker)}
+html[data-theme=dark] .page-intro::before,
+html[data-theme=dark] .residential-lead > div::before,
+html[data-theme=dark] .surface-section > div:last-child::before {background:var(--marker)}
+html[data-theme=dark] :is(.secondary-story,.reading-nav,.scope-example,main > .closing,.commercial-pricing-note > div) {
+  border-inline-start-color:var(--marker);
+}
+html[data-theme=dark] .home-sky .closing {border-top-color:var(--marker)}
+/* These panels stay dark even when the rest of the page is light. */
+.surface-band .surface-drawing,.intake-aside {border-top-color:var(--brand-border)}
+.bid-band .bid-list {border-inline-start-color:var(--brand-border)}
 .front-copy {container-type:inline-size}
 .front-stage.wrap {grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(24px,3.3vw,48px);padding-block:clamp(24px,2.6vw,38px)}
 .front-copy .front-kicker,.request-head .front-kicker {font-weight:800;letter-spacing:.123em;margin-bottom:18px;font-size:.875rem}
@@ -124,7 +141,8 @@ html[data-theme] main .front-hero .actions .button {min-height:51px;padding-inli
 .front-photo .field-image {aspect-ratio:1.78}
 .front-photo .field-image::after {
   content:"";position:absolute;inset:0 auto auto 0;pointer-events:none;width:30px;height:30px;
-  border-top:3px solid var(--cta);border-left:3px solid var(--cta)
+  border-top:3px solid var(--brand-border);border-left:3px solid var(--brand-border);
+  filter:drop-shadow(1px 1px 0 #102e38);
 }
 .front-photo figcaption {background:var(--photo-bar);color:var(--photo-copy);border:0;padding:4px 13px 5px;gap:0 8px}
 .front-photo figcaption .field-gallery,.field-views button {font-size:1rem;font-weight:665;letter-spacing:-.01em;cursor:pointer}
