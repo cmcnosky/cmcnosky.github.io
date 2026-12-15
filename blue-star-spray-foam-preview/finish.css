@@ -10,7 +10,7 @@
 html[data-theme] {
   --display-face:"DM Sans","Segoe UI",Arial,sans-serif;
   --headline:"DM Serif Text",Georgia,serif;
-  --cta:#ffa568; --cta-hover:#ffb781; --service:#c6dcb9;
+  --brand-border:#88ff72; --cta:#ffa568; --cta-hover:#ffb781; --service:#c6dcb9;
   --rule:#527079; --title-blue:#c4e3b7; --mast:#152f3a; --mast-line:#45626b;
   --bg:#193742; --panel:#203f49; --panel-2:#264954; --line:#4c6d77;
   --text:#fbf8ee; --muted:#d1e0df; --orange:#ffb27e; --mint:#c4e3b7;
@@ -43,7 +43,16 @@ html[data-theme] .site-footer {
   background:#132e38;border-top:1px solid var(--rule);
 }
 html[data-theme] :is(.site-header .nav-row,.site-footer) .brand {
-  padding:0;background:none;border:0;box-shadow:none;color:var(--brand-copy);gap:10px;flex-shrink:0;
+  display:inline-flex;width:fit-content;flex-shrink:0;align-items:center;gap:10px;
+  padding:4px 12px 4px 8px;color:var(--brand-copy);background:none;
+  border:2px solid var(--brand-border);border-radius:7px;box-shadow:none;
+}
+html[data-theme=light] .site-header .nav-row .brand {
+  /* Key the lime edge against the pale masthead without dimming the mark. */
+  box-shadow:0 0 0 1px #268348,inset 0 0 0 1px #268348;
+}
+@media (max-width:410px) {
+  html[data-theme] .site-header .nav-row .brand {padding:4px 7px 4px 5px}
 }
 html[data-theme] :is(.site-header .nav-row,.site-footer) .brand-mark .ray {
   stroke:none;fill:var(--brand-primary);
