@@ -114,7 +114,7 @@ html[data-theme] main .intake-aside h2 {margin-top:0}
  .site-header .nav-row .brand-words strong {font-size:21px}
  .site-header .nav-row .brand-words>span {font-size:9.5px;letter-spacing:.005em}
 }
-main .commercial-summary .bid-tools {padding-block:clamp(30px,4vw,56px) 6px}
+main .commercial-summary .bid-tools {padding-block:var(--panel-space) 0;margin-bottom:var(--panel-space)}
 .intake-layout.confirmed.wrap {grid-template-columns:1fr;max-width:830px}
 .intake-layout.confirmed .intake-aside[hidden] {display:none}
 @media (max-width:600px) {.intake-layout.confirmed.wrap {width:100%}}

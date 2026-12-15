@@ -38,14 +38,14 @@ html[data-theme="light"] .home-leaf {
 /* Three direct routes: keep the clay, green and blue choices visibly distinct. */
 .audience-section {
   position: relative;
-  padding-block: clamp(48px, 5.5vw, 82px);
+  padding-block: var(--band-space);
   background: var(--bg);
   border-block: 1px solid var(--line);
 }
 
 .audience-heading {
   display: block;
-  margin-bottom: clamp(25px, 3vw, 40px);
+  margin-bottom: var(--panel-space);
 }
 
 .audience-heading .eyebrow {
@@ -72,8 +72,7 @@ html[data-theme="light"] .home-leaf {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 360px;
-  padding: clamp(24px, 2.4vw, 34px);
+  padding: var(--panel-space);
   overflow: hidden;
   border: 1px solid var(--guide-edge);
   border-radius: var(--hs-corner);
@@ -157,7 +156,7 @@ html[data-theme="light"] .audience-card {
 }
 
 .audience-label {
-  margin: clamp(22px, 2.3vw, 34px) 0 9px;
+  margin: 16px 0 8px;
   color: var(--guide-accent);
   font-size: .84rem;
   font-weight: 800;
@@ -173,7 +172,7 @@ html[data-theme="light"] .audience-card {
 }
 
 .audience-description {
-  margin: 17px 0 25px;
+  margin: 12px 0 18px;
   max-width: 38ch;
   color: var(--guide-copy);
   font-size: 1rem;
@@ -212,27 +211,27 @@ html[data-theme="light"] .audience-card {
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
   gap: clamp(48px, 7vw, 96px);
   align-items: start;
-  padding-block: clamp(62px, 7vw, 96px);
+  padding-block: var(--band-space);
 }
 
 .review-process .process-heading h2 {
-  max-width: 13ch;
-  font-size: clamp(2.55rem, 4vw, 4rem);
+  max-width: 20ch;
+  font-size: clamp(2.4rem, 3.6vw, 3.5rem);
   line-height: 1.02;
   text-wrap: balance;
 }
 
 .process-heading > p:not(.eyebrow) {
   max-width: 43ch;
-  margin-top: 23px;
+  margin-top: 14px;
   font-size: 1.0625rem;
   line-height: 1.7;
 }
 
 .material-preview {
   max-width: 48ch;
-  margin: 24px 0;
-  padding: 9px 18px 9px 20px;
+  margin: 16px 0 0;
+  padding: 4px 16px;
   border: 1px solid var(--line);
   border-inline-start: 3px solid var(--hs-sage);
   border-radius: var(--hs-corner);
@@ -256,6 +255,7 @@ html[data-theme="light"] .audience-card {
 }
 
 .process-rows {
+  margin-top: 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -263,7 +263,7 @@ html[data-theme="light"] .audience-card {
   display: grid;
   grid-template-columns: 62px minmax(0, 1fr);
   gap: 24px;
-  padding-block: 28px;
+  padding-block: 19px;
   border-top: 1px solid var(--line);
 }
 
@@ -311,7 +311,7 @@ html[data-theme="light"] .review-process .process-rows li > span {
 
 /* Real-work photography: equal visual weight, clear labels and crisp frames. */
 .project-paths {
-  padding-block: clamp(62px, 7vw, 92px) clamp(34px, 4vw, 52px);
+  padding-block: var(--band-space) var(--panel-space);
   border-block: 1px solid var(--hs-rule-light);
   background: var(--hs-paper);
   color: var(--hs-paper-ink);
@@ -322,8 +322,8 @@ html[data-theme="light"] .review-process .process-rows li > span {
   grid-template-columns: minmax(0, 1.2fr) minmax(260px, .65fr);
   gap: clamp(32px, 6vw, 84px);
   align-items: end;
-  margin-bottom: clamp(30px, 4vw, 48px);
-  padding-bottom: 28px;
+  margin-bottom: var(--panel-space);
+  padding-bottom: var(--item-space);
   border-bottom: 1px solid var(--hs-rule-light);
 }
 
@@ -374,8 +374,8 @@ html[data-theme="light"] .review-process .process-rows li > span {
 
 .story-caption,
 .commercial-story .story-caption {
-  min-height: 146px;
-  padding: 24px 26px 25px;
+  min-height: 118px;
+  padding: 18px 22px;
   border: 0;
   border-top: 4px solid #88aebd;
   border-radius: 0;
@@ -433,8 +433,8 @@ html[data-theme="light"] .commercial-story .story-caption p {
   grid-template-columns: 170px minmax(0, 1fr) auto;
   gap: clamp(22px, 3vw, 36px);
   align-items: center;
-  margin-top: 28px;
-  padding: 22px;
+  margin-top: var(--item-space);
+  padding: 16px;
   border: 1px solid var(--hs-rule-light);
   border-inline-start: 5px solid #a95332;
   border-radius: var(--hs-corner);
@@ -462,7 +462,7 @@ html[data-theme="light"] .secondary-story {
 }
 
 .gallery-provenance {
-  margin-top: 22px;
+  margin-top: 12px;
   padding-top: 0;
   border: 0;
   color: var(--hs-paper-copy);
@@ -488,7 +488,7 @@ html[data-theme="light"] .secondary-story {
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   gap: clamp(44px, 6vw, 84px);
   align-items: center;
-  padding-block: clamp(58px, 6vw, 84px);
+  padding-block: var(--band-space);
 }
 
 .surface-band .surface-drawing {
@@ -528,7 +528,7 @@ html[data-theme="light"] .secondary-story {
 
 /* Commercial package: strong contrast around what a project team should send. */
 .bid-band {
-  padding-block: clamp(62px, 7vw, 90px);
+  padding-block: var(--band-space);
   border-bottom: 1px solid #848d70;
   background: var(--hs-sky);
   color: #293a2e;
@@ -583,7 +583,7 @@ html[data-theme="light"] .secondary-story {
   grid-template-columns: 44px minmax(0, 1fr);
   gap: 20px;
   align-items: center;
-  padding-block: 22px;
+  padding-block: 16px;
   border-top: 1px solid #536c77;
 }
 
@@ -617,7 +617,7 @@ html[data-theme="light"] .secondary-story {
 
 /* Gallery preview: restrained captions make the field photography do the work. */
 .photo-feature {
-  padding-block: clamp(58px, 6vw, 86px);
+  padding-block: var(--band-space);
   border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
@@ -673,7 +673,7 @@ html[data-theme="light"] .secondary-story {
   grid-template-columns: minmax(250px, .78fr) minmax(0, 1.22fr);
   gap: clamp(50px, 7vw, 96px);
   align-items: start;
-  padding-block: clamp(62px, 7vw, 94px);
+  padding-block: var(--band-space);
 }
 
 .faq-section > div:first-child {
@@ -682,8 +682,8 @@ html[data-theme="light"] .secondary-story {
 }
 
 .faq-section > div:first-child h2 {
-  max-width: 13ch;
-  font-size: clamp(2.35rem, 3.5vw, 3.55rem);
+  max-width: 18ch;
+  font-size: clamp(2.35rem, 3.4vw, 3.5rem);
   line-height: 1.04;
 }
 
@@ -739,8 +739,8 @@ html[data-theme="light"] .secondary-story {
 .closing {
   align-items: center;
   gap: clamp(38px, 6vw, 76px);
-  margin-bottom: clamp(46px, 6vw, 72px);
-  padding: clamp(32px, 4vw, 50px);
+  margin-bottom: var(--band-space);
+  padding: clamp(24px, 2.5vw, 36px);
   border: 1px solid var(--line);
   border-top: 4px solid var(--hs-orange);
   border-left-width: 1px;
@@ -763,8 +763,7 @@ html[data-theme="light"] .home-sky > .closing {
 /* Tablet and phone composition. */
 @media (max-width: 1020px) {
   .audience-card {
-    min-height: 340px;
-    padding: 24px;
+    padding: 19px;
   }
 
   .review-process,
@@ -783,7 +782,7 @@ html[data-theme="light"] .home-sky > .closing {
   }
 }
 
-@media (max-width: 840px) {
+@media (max-width: 739px) {
   .review-process,
   .surface-band .surface-section,
   .bid-grid,
@@ -794,7 +793,7 @@ html[data-theme="light"] .home-sky > .closing {
 
   .review-process,
   .faq-section {
-    gap: 38px;
+    gap: 22px;
   }
 
   .process-heading > p:not(.eyebrow),
@@ -807,15 +806,15 @@ html[data-theme="light"] .home-sky > .closing {
     display: flex;
     flex-direction: column-reverse;
     align-items: stretch;
-    gap: 34px;
+    gap: 20px;
   }
 
   .bid-grid {
-    gap: 36px;
+    gap: 20px;
   }
 
   .photo-feature-inner {
-    gap: 32px;
+    gap: 20px;
   }
 
   .photo-feature-pair img {
@@ -828,10 +827,6 @@ html[data-theme="light"] .home-sky > .closing {
 }
 
 @media (max-width: 760px) {
-  .audience-section {
-    padding-block: 39px;
-  }
-
   .audience-grid,
   .project-pair {
     grid-template-columns: minmax(0, 1fr);
@@ -873,17 +868,13 @@ html[data-theme="light"] .home-sky > .closing {
 
   .audience-description {
     max-width: 64ch;
-    margin: 16px 0;
-  }
-
-  .review-process {
-    padding-block: 54px;
+    margin: 12px 0;
   }
 
   .process-rows li {
     grid-template-columns: 52px minmax(0, 1fr);
     gap: 17px;
-    padding-block: 24px;
+    padding-block: 15px;
   }
 
   .process-rows li > span,
@@ -893,13 +884,13 @@ html[data-theme="light"] .home-sky > .closing {
   }
 
   .project-paths {
-    padding-block: 50px 30px;
+    padding-block: var(--band-space) 20px;
   }
 
   .editorial-heading {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-bottom: 24px;
+    gap: 12px;
+    padding-bottom: 14px;
   }
 
   .editorial-heading > p {
@@ -917,7 +908,7 @@ html[data-theme="light"] .home-sky > .closing {
   .story-caption,
   .commercial-story .story-caption {
     min-height: 0;
-    padding: 22px;
+    padding: 16px;
   }
 
   .secondary-story {
@@ -932,13 +923,6 @@ html[data-theme="light"] .home-sky > .closing {
 
   .secondary-story > .text-link {
     grid-column: 1 / -1;
-  }
-
-  .surface-band .surface-section,
-  .bid-band,
-  .photo-feature,
-  .faq-section {
-    padding-block: 52px;
   }
 
   .bid-list {
@@ -960,8 +944,8 @@ html[data-theme="light"] .home-sky > .closing {
 
   .closing {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 30px 24px;
+    gap: 14px;
+    padding: 22px 18px;
   }
 }
 
@@ -1042,13 +1026,7 @@ html[data-theme="light"] .home-sky > .closing {
     padding-right: 10px;
   }
 
-  .photo-feature-pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .photo-feature-pair img {
-    height: clamp(190px, 58vw, 240px);
-  }
+  .photo-feature-pair figcaption {padding: 10px;}
 
   .faq-list summary {
     min-height: 72px;
@@ -1076,4 +1054,45 @@ html[data-theme="light"] .home-sky > .closing {
   .closing {
     border-color: CanvasText;
   }
+}
+
+/* Group the icon and audience label, leaving the full card width for the title. */
+@media (min-width: 761px) {
+  .audience-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 12px;
+  }
+  .audience-card .audience-label {margin: 0; align-self: center; line-height: 1.35}
+  .audience-card :is(h3, .audience-description, .audience-link) {grid-column: 1/-1}
+  .audience-card h3 {margin-top: 14px; max-width: none; font-size: clamp(1.65rem, 2.34vw, 2.13rem)}
+  .audience-icon {width: 42px; height: 42px}
+  .audience-link {padding-top: 10px; min-height: 44px}
+}
+.review-process .process-heading .button {margin-top: 16px}
+.review-process .process-heading .eyebrow, .editorial-heading .eyebrow {margin-bottom: 12px}
+.surface-band h2 {margin-bottom: 14px}
+@media (min-width: 740px) and (max-width: 940px) {
+  .review-process, .surface-band .surface-section, .bid-grid, .faq-section, .photo-feature-inner {gap: 26px}
+  .surface-band .surface-section {grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr)}
+  .process-rows li {grid-template-columns: 42px minmax(0, 1fr); gap: 14px; padding-block: 15px}
+  .bid-list {padding-inline: 16px}
+  .photo-feature-pair {grid-template-columns: repeat(2, minmax(0, 1fr));gap: 10px}
+  .photo-feature-pair img {height: 210px}
+}
+@media (max-width: 760px) {
+  .audience-card {padding: 16px}
+  .audience-card h3 {font-size: clamp(1.6rem, 7vw, 2rem)}
+  .audience-card .audience-description {margin: 10px 0}
+  .audience-card .audience-link {min-height: 42px;padding-top: 8px}
+  .project-pair {gap: 16px}
+  .secondary-story {gap: 12px; padding: 14px}
+  .editorial-heading > p {margin-top: 0}
+}
+@media (max-width: 739px) {
+  .review-process .process-heading h2, .faq-section > div:first-child h2 {max-width: none}
+  .faq-section > div:first-child > p:not(.eyebrow) {margin-top: 12px}
+  .process-rows li {padding-block: 14px}
+  .bid-list > div {padding-block: 14px}
 }

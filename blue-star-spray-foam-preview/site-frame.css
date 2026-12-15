@@ -1,5 +1,9 @@
 /* Shared masthead, wordmark and contact controls. */
+/* Shared vertical rhythm for full-width bands, panels, and related rows. */
 :root {
+  --band-space: clamp(30px, 3.65vw, 52px);
+  --panel-space: clamp(18px, 1.85vw, 26px);
+  --item-space: clamp(14px, 1.5vw, 20px);
   --mast: #233443; --mast-line: #52616c;
   --toolbar: #334858; --tool-edge: #8c9aa2;
   --hero-ground: #253f36; --hero-rule: #648277; --hero-ink: #faf3e7;

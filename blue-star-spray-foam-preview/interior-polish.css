@@ -1024,12 +1024,6 @@ html[data-theme="light"] .contact-routes article:first-child .text-link {
   }
 }
 
-@media (max-width: 400px) {
-  .reading-nav > div {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .gallery-project,
   .gallery-project img {
@@ -1070,4 +1064,158 @@ html[data-theme="light"] .contact-routes article:first-child .text-link {
     padding-block: 8px;
   }
   #project-intake { height: 110rem; }
+}
+
+/* Page introductions and headings share the same two-column reading order. */
+.page-intro.wrap {
+  padding-block: clamp(10px, 1.4vw, 22px) clamp(22px, 2.35vw, 34px);
+}
+.page-intro.wrap .back-link {margin-bottom: 8px;width: fit-content}
+.page-intro.wrap .eyebrow {margin-bottom: 12px}
+.page-intro.wrap > p:last-child {margin: 0; line-height: 1.58}
+.page-intro.wrap + .section,
+.page-intro.wrap + .residential-lead {padding-top: var(--panel-space)}
+main .section, main > .surface-section {padding-block: var(--band-space)}
+main .section + .section:not(.reading-section),
+main .surface-section + .section {padding-top: 0}
+main .section-heading {
+  gap: 12px clamp(24px, 4vw, 60px);
+  padding-bottom: var(--item-space);
+  margin-bottom: var(--panel-space);
+}
+main .section-heading .eyebrow {margin-bottom: 10px}
+main .section-heading > p {margin: 0; max-width: 52ch; line-height: 1.56}
+.section-heading:has(> div:only-child) {grid-template-columns: 1fr}
+.section-heading > div:only-child h2 {max-width: none}
+main .detail-grid, main .field-note-grid, main .scope-pair {gap: var(--item-space)}
+main .detail-grid article, main .scope-pair article, main .service-note {padding: var(--panel-space)}
+main .detail-grid article > span:first-child {margin-bottom: 10px}
+main .detail-grid article h3 {margin-block: 0 10px}
+main .detail-grid article p {line-height: 1.55}
+main .detail-grid article > .text-link {padding-block: 10px 6px; min-height: 44px; align-content: center}
+main .closing {padding: var(--panel-space); margin-bottom: var(--band-space);row-gap: 12px}
+main .section.faq-section {row-gap: 0}
+main .residential-lead {padding-bottom: 0}
+main .scope-example {margin-block: var(--band-space) 0; padding: var(--panel-space)}
+main .gallery-source-note {margin-top: var(--panel-space)}
+main .commercial-pricing-note {padding-top: var(--panel-space)}
+main .commercial-pricing-note > div {padding: var(--panel-space)}
+main .commercial-pricing-note .text-link {margin-top: 12px}
+main .bid-files {padding: var(--panel-space)}
+main .bid-files a {padding-block: 11px;min-height: 44px}
+main .reading-nav {padding: 8px 14px;column-gap: 18px}
+main .reading-nav > div {gap: 0 16px}
+main .reading-section:nth-of-type(even) {padding-block: var(--panel-space);margin-block: var(--item-space)}
+main .reading-section .section-heading {padding-bottom: var(--item-space)}
+main .prose {padding-block: var(--panel-space) var(--band-space)}
+main .prose h2 {margin-block: 28px 12px; padding-top: 14px}
+main .prose::before {top:var(--panel-space); bottom:var(--band-space)}
+main .error-actions {padding-block: var(--panel-space) var(--band-space)}
+main .intake-layout {padding-bottom: var(--band-space)}
+main .intake-aside {padding: var(--panel-space)}
+main .request-head {padding-block: var(--panel-space)}
+main .request-head .front-kicker {margin-bottom: 10px}
+
+@media (min-width: 761px) {
+  main .page-intro:not(.commercial-intro), main .request-head > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
+    column-gap: clamp(24px, 4vw, 58px);
+    align-items: center;
+  }
+  .page-intro:not(.commercial-intro) > :is(.back-link, .eyebrow, h1) {grid-column: 1}
+  html[data-theme] main .page-intro:not(.commercial-intro) h1 {margin: 0;max-width: none}
+  .page-intro:not(.commercial-intro) > .eyebrow {align-self: end}
+  .page-intro:not(.commercial-intro) > h1 {align-self: start}
+  .page-intro:not(.commercial-intro) > p:last-child {
+    grid-area: 2/2/4/3;
+    padding-inline-start: var(--panel-space);
+    border-inline-start: 2px solid var(--line);
+  }
+  main .section-heading:not(:has(> div:only-child)) {grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr)}
+  main .request-head > .wrap {row-gap: 0}
+  main .request-head .front-kicker {align-self: end; margin: 0 0 6px}
+  html[data-theme] main .request-head h1 {grid-column: 1; font-size: clamp(2.2rem, 4.1vw, 4rem);margin: 0}
+  main .request-head .request-desc {grid-area: 1/2;align-self: end}
+  main .request-head .switch-path {grid-area: 2/2;align-self: start;justify-self: start;margin-top: 0}
+  main .reading-nav > div {column-gap: clamp(10px, 1.1vw, 16px)}
+  main .scope-example.wrap, main .commercial-pricing-note > div, main .gallery-source-note {
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    align-items: start;
+    column-gap: clamp(20px, 4vw, 54px);
+  }
+  main .scope-example.wrap > .eyebrow, main .commercial-pricing-note .eyebrow {grid-column: 1; margin: 0 0 10px}
+  main .scope-example.wrap h2, main .commercial-pricing-note h2 {grid-area: 2/1/5/2;margin:0}
+  main .scope-example.wrap > p:not(.eyebrow), main .commercial-pricing-note p:not(.eyebrow),
+  main .commercial-pricing-note .text-link, main .gallery-source-note :is(a,p) {grid-column: 2}
+  main .scope-example.wrap > h2 + p, main .commercial-pricing-note h2 + p {grid-row: 1/3; margin: 0}
+  main .gallery-source-note h2 {grid-area: 1/1/3/2; margin: 0;align-self: center}
+  main .gallery-source-note p {margin: 0}
+}
+@media (min-width: 961px) {
+  main .reading-nav {top: 85px}
+  html:has(.reading-nav) {scroll-padding-top: 158px}
+  .commercial-intro-photo {min-height: 355px}
+}
+@media (max-width: 700px) {
+  main .commercial-intro {row-gap: 18px}
+  main .page-intro + .section {padding-top: 22px}
+  main .reading-nav > div {column-gap: 12px}
+  main .reading-nav {padding-block: 12px}
+  main .reading-nav a {padding-block: 0; line-height: 1.3}
+  main .section .section-heading {row-gap: 12px}
+  main .intake-aside li {padding-block: 14px}
+}
+
+/* Keep direct contact visible without breaking the email address mid-word. */
+main .contact-routes article {container-type: inline-size; min-height: 0}
+html[data-theme] main .contact-routes h2 {
+  font: 770 clamp(1.25rem, 7.3cqi, 1.65rem)/1.24 var(--display-face);
+  letter-spacing: -.03em; margin: 0 0 10px; color: inherit;
+  overflow-wrap: anywhere;
+}
+html[data-theme] main .contact-routes h2:has(a[href^="mailto:"]) {
+  font-size: clamp(1.125rem, 6.45cqi, 1.5rem);
+  text-wrap: initial;
+}
+.contact-routes h2 a {text-decoration: underline; text-underline-offset: 4px}
+.contact-routes .contact-actions {
+  display: flex; flex-wrap: wrap; align-items: center;
+  column-gap: 14px; margin-top: auto; padding-top: 8px;
+}
+.contact-routes .contact-actions .text-link {margin: 0; display: inline-flex; align-items: center;min-height: 44px}
+@media (min-width: 1060px) {
+  main .contact-routes {grid-template-columns: minmax(0,.86fr) minmax(0,1.09fr) minmax(0,1.05fr)}
+}
+@media (min-width: 701px) and (max-width: 1059px) {
+  main .contact-routes {grid-template-columns: repeat(2,minmax(0,1fr))}
+  main .contact-routes article:last-child {
+    grid-column: 1/-1;display: grid;grid-template-columns: 1fr auto;column-gap: 24px
+  }
+  main .contact-routes article:last-child > :not(.contact-actions) {grid-column: 1}
+  .contact-routes .contact-actions {grid-area: 1/2/4/3;display: grid;padding: 0;margin: auto 0}
+}
+
+@media (min-width: 961px) and (max-width: 1020px) {
+  main .reading-nav > div {column-gap: 10px}
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  main .reading-nav {grid-template-columns: minmax(0,1fr);row-gap: 0;padding-top: 14px}
+}
+@media (min-width: 701px) and (max-width: 760px) {
+  .contact-region {column-gap: 24px}
+}
+@media (max-width: 700px) {
+  main .contact-region {row-gap: 18px}
+  main .contact-region .eyebrow {margin-bottom: 8px}
+  main .contact-region ul {margin-top: 8px}
+  main .reading-nav > div {grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(44px, max-content); align-items: stretch}
+}
+@media (min-width: 740px) and (max-width: 940px) {
+  main .commercial-summary .bid-tools {grid-template-columns: 1fr 1fr;gap: 24px}
+}
+@media (min-width: 701px) and (max-width: 805px) {
+  main .reading-nav > div {display: grid;grid-template-columns: repeat(4, minmax(0,1fr));gap: 0 12px}
+  main .reading-nav a {line-height: 1.3;padding-block: 5px}
 }
