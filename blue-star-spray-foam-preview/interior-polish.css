@@ -1223,3 +1223,18 @@ html[data-theme] main .contact-routes h2:has(a[href^="mailto:"]) {
   main .reading-nav > div {display: grid;grid-template-columns: repeat(4, minmax(0,1fr));gap: 0 12px}
   main .reading-nav a {line-height: 1.3;padding-block: 5px}
 }
+
+/* Project guides use the same photo, estimate and example styles as the bid page. */
+.surface-path {display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin:0 0 1.1rem; color:var(--muted)}
+.surface-path a {font-size:1rem; font-weight:750; padding-block:.44rem; text-decoration:underline; text-underline-offset:.24em}
+.surface-guide .commercial-intro-copy > p:not(.eyebrow) {max-width:56ch; margin-block:1rem; line-height:1.58}
+.surface-guide .commercial-intro-photo img {width:100%; object-fit:cover}
+.surface-guide + .surface-steps .section-heading {display:block}
+.surface-steps .section-heading h2 {max-width:32ch}
+.surface-steps + #area-example {scroll-margin-top:8rem}
+.surface-steps + #area-example p + p {margin-top:.75em}
+.surface-steps + #area-example + .faq-section p + p {margin-top:1em}
+html[data-theme] main .page-intro.surface-guide h1 {font-size:clamp(2.25rem, 5.1vw, 4.6rem); max-width:none; text-wrap:balance}
+@media(max-width:700px) {
+  html[data-theme] main .page-intro.surface-guide h1 {font-size:clamp(2.1rem,9.6vw,3.22rem)}
+}
