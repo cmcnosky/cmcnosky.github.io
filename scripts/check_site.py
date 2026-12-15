@@ -11,6 +11,14 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_HOST = "cmcnosky.github.io"
+# These project homepages share the host but deploy from their own GitHub
+# Pages repositories. Only the exact root URLs are external to this checkout.
+PROJECT_HOMEPAGES = {
+    "/grapevine-rocks-live/",
+    "/kiss-it-goodbuy-preview/",
+    "/tolberts-preview/",
+    "/weinbergers-deli/",
+}
 PRIMARY_RESUME_NAME = "Chris-McNosky-Business-Analysis-Resume.pdf"
 CASE_STUDIES = ROOT / "why-hire" / "Chris-McNosky-Tokio-Grafana-Case-Studies.pdf"
 PRIMARY_RESUME = ROOT / "why-hire" / PRIMARY_RESUME_NAME
@@ -78,6 +86,8 @@ def local_target(page: Path, href: str) -> Path | None:
     if href.startswith("#"):
         return None
     raw = unquote(parsed.path)
+    if raw in PROJECT_HOMEPAGES:
+        return None
     if not raw:
         if not parsed.netloc:
             return None
