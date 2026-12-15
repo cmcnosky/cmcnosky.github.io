@@ -90,10 +90,12 @@
   // Only change the visible selection after the requested image has decoded.
   // A slow request must never replace a more recent selection.
   const views = document.querySelector('.field-views');
+  const preview = document.querySelector('.field-image');
+  const choices = [...document.querySelectorAll('.field-views button')];
   if (views) {
     let image = document.getElementById('field-photo');
     const caption = document.getElementById('field-caption');
-    const buttons = [...views.querySelectorAll('button')];
+    const buttons = choices;
     let request = 0;
     views.hidden = false;
     document.querySelector('.field-default').hidden = true;
@@ -117,6 +119,8 @@
           image = photo;
           const project = src.split('/').pop().split('.')[0];
           document.querySelector('.field-gallery').href = 'projects.html#' + project;
+          preview.href = src;
+          preview.setAttribute('aria-label', 'Enlarge ' + button.textContent.toLowerCase() + ' photo');
           caption.textContent = description;
           for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
         } catch {
@@ -128,7 +132,16 @@
     }
   }
   // Keep the full-size image link usable when native dialogs are unavailable.
-  const photos = [...document.querySelectorAll('.gallery-project .photo-link')];
+  const links = [...document.querySelectorAll('.gallery-project .photo-link')];
+  const photos = preview ? choices.map(button => ({
+    src: button.dataset.image, alt: button.dataset.alt,
+    title: button.textContent, detail: button.dataset.caption
+  })) : links.map(link => {
+    const caption = link.nextElementSibling;
+    return {src: link.href, alt: link.querySelector('img').alt,
+            title: caption.querySelector('strong').textContent,
+            detail: caption.querySelector('span').textContent};
+  });
   if (photos.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
     const viewer = document.createElement('dialog');
     viewer.className = 'photo-viewer';
@@ -136,47 +149,75 @@
     viewer.innerHTML = `<div class="viewer-bar">
       <strong id="photo-heading" aria-live="polite"></strong>
       <button type="button" data-close autofocus>Close</button></div>
-      <img alt=""><div class="viewer-controls">
+      <div class="viewer-stage">
+        <img alt=""><span class="photo-status" role="status"></span>
+      </div>
+      <div class="viewer-controls">
       <button type="button" data-prev>Previous</button>
       <span aria-live="polite"></span>
       <button type="button" data-next>Next</button></div>
-      <p id="photo-detail"></p>`;
+      <div class="viewer-detail"><p id="photo-detail"></p>
+        <a href="project.html">Request an estimate <span aria-hidden="true">→</span></a>
+      </div>`;
     document.body.append(viewer);
     let current = 0;
-    const failure = document.createElement('p');
-    failure.className = 'photo-error';
-    failure.setAttribute('role', 'status');
-    failure.hidden = true;
-    viewer.querySelector('img').after(failure);
+    const stage = viewer.querySelector('.viewer-stage');
+    const status = stage.querySelector('.photo-status');
+    const detail = viewer.querySelector('#photo-detail');
     function showPhoto(index) {
       current = (index + photos.length) % photos.length;
-      const item = photos[current], caption = item.nextElementSibling;
-      // A new node prevents a slow image from retaining the previous photo
-      // under the new caption. Ignore errors from already skipped selections.
+      const item = photos[current];
       const image = new Image();
-      image.alt = item.querySelector('img').alt;
-      failure.hidden = true;
-      image.addEventListener('error', () => {
-        if (!viewer.contains(image)) return;
-        image.hidden = true;
-        failure.textContent = 'This photo could not load. Choose another photo or close the gallery and try again.';
-        failure.hidden = false;
-      }, {once:true});
-      viewer.querySelector('img').replaceWith(image);
-      image.src = item.href;
-      viewer.querySelector('strong').textContent = caption.querySelector('strong').textContent;
-      viewer.querySelector('p').textContent = caption.querySelector('span').textContent;
+      image.alt = item.alt;
+      image.draggable = false;
+      status.textContent = '';
+      stage.setAttribute('aria-busy','true');
+      // A fast cache hit shouldn't flash a loading indicator.
+      const waiting = setTimeout(() => {
+        if (stage.contains(image)) status.textContent = 'Loading photo…';
+      }, 300);
+      function finish(failed) {
+        clearTimeout(waiting);
+        if (!stage.contains(image)) return;
+        stage.removeAttribute('aria-busy');
+        image.hidden = failed;
+        status.textContent = failed ? 'Photo unavailable. Try another photo or close and reopen this one.' : '';
+      }
+      image.onload = () => finish(false);
+      image.onerror = () => finish(true);
+      stage.querySelector('img').replaceWith(image);
+      image.src = item.src;
+      viewer.querySelector('strong').textContent = item.title;
+      // Keep the project notes separate from transient loading and error messages.
+      detail.textContent = item.detail;
       viewer.querySelector('.viewer-controls span').textContent = (current + 1) + ' of ' + photos.length;
     }
-    photos.forEach((link, i) => {
+    (preview ? [preview] : links).forEach((link, i) => {
       link.setAttribute('aria-haspopup','dialog');
       link.addEventListener('click', e => {
         if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        showPhoto(i);
+        showPhoto(preview ? Math.max(0, choices.findIndex(btn => btn.getAttribute('aria-pressed') === 'true')) : i);
         viewer.showModal();
+        viewer.scrollTop = 0;
       });
     });
+    if (preview) viewer.addEventListener('close', () => {
+      const selected = choices[current];
+      if (selected.getAttribute('aria-pressed') !== 'true') selected.click();
+    });
+    let start;
+    stage.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive:true});
+    stage.addEventListener('touchcancel', () => { start = null; });
+    stage.addEventListener('touchend', event => {
+      if (!start || event.touches.length) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.8)) showPhoto(current + (dx < 0 ? 1 : -1));
+    }, {passive:true});
     viewer.querySelector('[data-close]').onclick = () => viewer.close();
     viewer.querySelector('[data-prev]').onclick = () => showPhoto(current - 1);
     viewer.querySelector('[data-next]').onclick = () => showPhoto(current + 1);
@@ -189,6 +230,35 @@
       const b = viewer.getBoundingClientRect();
       if(e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom) viewer.close();
     });
+  }
+  // Follow the reader on long guides without rewriting the URL or browser history.
+  const guide = document.querySelector('.reading-nav');
+  if (guide) {
+    const entries = [...guide.querySelectorAll('a[href^="#"]')].map(link => ({
+      link, section: document.getElementById(link.hash.slice(1))
+    })).filter(entry => entry.section);
+    let last, scheduled = false;
+    function markSection() {
+      scheduled = false;
+      const edge = Math.max(parseFloat(getComputedStyle(root).scrollPaddingTop) || 0,
+                            Math.min(innerHeight * .28, 260)) + 10;
+      let active;
+      for (const entry of entries) {
+        if (entry.section.getBoundingClientRect().top <= edge) active = entry;
+      }
+      if (active === last) return;
+      last?.link.removeAttribute('aria-current');
+      active?.link.setAttribute('aria-current','location');
+      last = active;
+    }
+    function schedule() {
+      if (!scheduled) {scheduled = true; requestAnimationFrame(markSection);}
+    }
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    window.addEventListener('pageshow',schedule);
+    document.addEventListener('toggle',schedule,true);
+    markSection();
   }
   const frame=document.querySelector('#project-intake');
   if(!frame)return;
