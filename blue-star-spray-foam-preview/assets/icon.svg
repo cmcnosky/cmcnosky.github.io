@@ -2,11 +2,11 @@
   <defs>
     <path id="ray" d="M32 3 39 20.876 35.2 26.5 28.8 26.5 25 20.876Z"/>
   </defs>
-  <g stroke="#000" stroke-width="2.15" stroke-linejoin="round">
-    <use href="#ray" fill="#008eae"/>
-    <use href="#ray" transform="rotate(72 32 33)" fill="#f47919"/>
-    <use href="#ray" transform="rotate(144 32 33)" fill="#1174b7"/>
-    <use href="#ray" transform="rotate(216 32 33)" fill="#1174b7"/>
-    <use href="#ray" transform="rotate(288 32 33)" fill="#1174b7"/>
+  <g stroke="#153340" stroke-width="1.35" stroke-linejoin="round">
+    <use href="#ray" fill="#a0e9ff"/>
+    <use href="#ray" transform="rotate(72 32 33)" fill="#ff974e"/>
+    <use href="#ray" transform="rotate(144 32 33)" fill="#67caff"/>
+    <use href="#ray" transform="rotate(216 32 33)" fill="#67caff"/>
+    <use href="#ray" transform="rotate(288 32 33)" fill="#67caff"/>
   </g>
 </svg>

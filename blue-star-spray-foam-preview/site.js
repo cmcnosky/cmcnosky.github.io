@@ -87,6 +87,40 @@
     });
     for (const action of inquiryActions) observer.observe(action);
   }
+  // Only change the visible selection after the requested image has decoded.
+  // A slow request must never replace a more recent selection.
+  const views = document.querySelector('.field-views');
+  if (views) {
+    const image = document.getElementById('field-photo');
+    const caption = document.getElementById('field-caption');
+    const buttons = [...views.querySelectorAll('button')];
+    let request = 0;
+    views.hidden = false;
+    document.querySelector('.field-default').hidden = true;
+    for (const button of buttons) {
+      button.addEventListener('click', async () => {
+        const id = ++request;
+        const photo = new Image();
+        const {image: src, alt, caption: description} = button.dataset;
+        photo.src = src;
+        views.setAttribute('aria-busy', 'true');
+        try {
+          await photo.decode();
+          if (request !== id) return;
+          image.src = src;
+          image.alt = alt;
+          const project = src.split('/').pop().split('.')[0];
+          document.querySelector('.field-gallery').href = 'projects.html#' + project;
+          caption.textContent = description;
+          for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
+        } catch {
+          if (request === id) caption.textContent = 'This photo could not load. Try again or open the gallery.';
+        } finally {
+          if (request === id) views.removeAttribute('aria-busy');
+        }
+      });
+    }
+  }
   // Keep the full-size image link usable when native dialogs are unavailable.
   const photos = [...document.querySelectorAll('.gallery-project .photo-link')];
   if (photos.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
