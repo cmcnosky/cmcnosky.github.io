@@ -144,7 +144,7 @@ html[data-theme="light"] .page-intro::before {
 .commercial-intro-photo::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgb(7 27 35 / .86));
+  background: linear-gradient(180deg, transparent 40%, rgb(7 27 35 / .91));
   content: "";
   pointer-events: none;
 }
@@ -166,10 +166,14 @@ html[data-theme="light"] .page-intro::before {
 .commercial-intro-photo figcaption span {
   display: block;
   margin-bottom: 8px;
-  color: #ffc095;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .14em;
+  width: fit-content;
+  padding: .22em .55em;
+  border-radius: 3px;
+  color: var(--on-orange);
+  background: var(--brand-orange);
+  font-size: .875rem;
+  font-weight: 850;
+  letter-spacing: .065em;
 }
 
 .commercial-intro-photo figcaption strong {
@@ -329,7 +333,7 @@ html[data-theme="light"] .page-intro::before {
 }
 
 .commercial-photo .eyebrow {
-  color: #ffc095;
+  color: var(--orange);
 }
 
 html[data-theme="light"] .commercial-photo .eyebrow {
@@ -606,7 +610,7 @@ html[data-theme="light"] .commercial-photo .eyebrow {
   border: 1px solid var(--soft-edge);
   border-radius: 3px;
   background: color-mix(in srgb, var(--panel-2) 82%, var(--bg) 18%);
-  color: #e6a07e;
+  color: var(--orange-on-slate);
   font-size: 12px;
 }
 
@@ -721,7 +725,7 @@ html[data-theme="light"] .reading-compare article > span {
 .intake-aside {
   overflow: hidden;
   border: 1px solid #536e7a;
-  border-top: 5px solid #cf7954;
+  border-top: 5px solid var(--brand-orange);
   border-radius: 3px;
   background: #214239;
   color: #f3efe8;
@@ -735,7 +739,7 @@ html[data-theme="light"] .reading-compare article > span {
 }
 
 .intake-aside .eyebrow {
-  color: #e8a17f;
+  color: var(--orange-on-slate);
 }
 
 .intake-aside ol {
@@ -768,7 +772,7 @@ html[data-theme="light"] .reading-compare article > span {
   border: 1px solid #78939e;
   border-radius: 3px;
   background: #19372c;
-  color: #e8a17f;
+  color: var(--orange-on-slate);
 }
 
 .intake-aside li span {

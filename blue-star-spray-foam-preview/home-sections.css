@@ -285,7 +285,7 @@ html[data-theme="light"] .process-rows li:first-child > span {
   border-inline-end: 1px solid var(--hs-rule-dark);
   border-radius: 0;
   background: transparent;
-  color: #e7a07d;
+  color: var(--orange);
   font-size: .84rem;
   font-weight: 800;
   letter-spacing: .08em;
@@ -596,7 +596,7 @@ html[data-theme="light"] .secondary-story {
   border: 0;
   border-inline-end: 1px solid #66808b;
   border-radius: 0;
-  color: #e9a17e;
+  color: var(--orange-on-slate);
   font-size: .78rem;
   letter-spacing: .08em;
 }
