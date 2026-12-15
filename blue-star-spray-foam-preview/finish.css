@@ -103,7 +103,15 @@ html[data-theme] main .front-hero h1 {
   font-size:clamp(3.65rem,6.75vw,6.5rem);font-size:min(18.5cqw,6.55rem);
   line-height:.985;letter-spacing:-.045em;word-spacing:.025em;text-wrap:initial;
 }
-html[data-theme] main .front-hero h1 span {line-height:inherit;color:var(--title-blue);letter-spacing:inherit}
+html[data-theme] main .front-hero h1 span {line-height:inherit;color:var(--brand-border);letter-spacing:inherit}
+/* Keep the same green fill legible against the light sky background. */
+html[data-theme=light] main .front-hero h1 span {
+  -webkit-text-stroke: max(2.5px, .046em) #153942;
+  paint-order: stroke fill;
+}
+@media (forced-colors: active) {
+  html[data-theme=light] main .front-hero h1 span {-webkit-text-stroke: 0}
+}
 .front-hero .front-lead {font-size:clamp(1.04rem,1.35vw,1.22rem);line-height:1.5;font-weight:480;max-width:49ch;letter-spacing:-.008em;margin-top:16px;text-wrap:pretty}
 .front-hero .actions {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:505px;margin-top:20px}
 html[data-theme] main .front-hero .actions .button {min-height:51px;padding-inline:clamp(12px,1.2vw,21px);font-size:1.035rem;gap:8px}
