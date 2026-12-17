@@ -60,7 +60,18 @@
   // Only the production site reports counts. Never send a visitor identifier,
   // the referring URL, form fields, dimensions, filenames or raw query data.
   const signalsEnabled = false; // Enabled only when packaging the marker files for Netlify.
-  const reportable = signalsEnabled && location.origin === 'https://www.bluestarsprayfoam.com'
+  // Opt our manual test tab out of customer counters, including later pages.
+  let internalVisit = false;
+  if (signalsEnabled) {
+    const qa = new URLSearchParams(location.search).get('bs_qa');
+    internalVisit = qa === '1';
+    try {
+      if (qa === '1') sessionStorage.setItem('bs-internal','1');
+      if (qa === '0') sessionStorage.removeItem('bs-internal');
+      internalVisit = sessionStorage.getItem('bs-internal') === '1';
+    } catch {}
+  }
+  const reportable = !internalVisit && signalsEnabled && location.origin === 'https://www.bluestarsprayfoam.com'
     && document.querySelector('meta[name="robots"]')?.content.startsWith('index,')
     && !navigator.webdriver && !navigator.globalPrivacyControl
     && navigator.doNotTrack !== '1' && window.doNotTrack !== '1'
@@ -69,10 +80,10 @@
   const formKind = bid ? 'bid' : 'estimate';
   const measured = new Set();
   function trafficSource() {
-    const allowed = ['maps', 'linkedin', 'google', 'search', 'referral', 'direct'];
+    const allowed = ['maps', 'linkedin', 'google', 'search', 'referral', 'trade', 'directory', 'direct'];
     const hint = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
     const source = hint === 'google_maps' || hint === 'gbp' ? 'maps'
-      : hint === 'linkedin' || hint === 'google' ? hint : '';
+      : ['linkedin','google','trade','directory'].includes(hint) ? hint : '';
     let host = '';
     try { host = new URL(document.referrer).hostname; } catch {}
     const external = host && host !== location.hostname && host !== 'bluestarsprayfoam.com';
@@ -80,6 +91,8 @@
     if (!channel && external) {
       const matches = domain => host === domain || host.endsWith('.' + domain);
       channel = matches('linkedin.com') || matches('lnkd.in') ? 'linkedin'
+        : ['buildingconnected.com','procore.com','planhub.com','constructconnect.com','thebluebook.com'].some(matches) ? 'trade'
+        : ['angi.com','homeadvisor.com','yelp.com','bbb.org','houzz.com'].some(matches) ? 'directory'
         : matches('maps.google.com') ? 'maps' : matches('google.com') ? 'google'
         : ['bing.com','duckduckgo.com','search.yahoo.com','brave.com','ecosia.org'].some(matches) ? 'search'
         : 'referral';
@@ -110,7 +123,9 @@
   if (reportable) {
     const section = new Map([
       ['/commercial.html','commercial'], ['/projects.html','gallery'],
-      ['/residential.html','residential'], ['/contact.html','contact']
+      ['/residential.html','residential'], ['/contact.html','contact'],
+      ['/upstate-sc.html','upstate'], ['/bid-invitation.html','invitation'],
+      ['/metal-building-insulation.html','metal']
     ]).get(location.pathname);
     const engage = event => {
       if (!event.isTrusted || document.visibilityState !== 'visible') return;
@@ -122,6 +137,10 @@
     }
     const stats = 'https://blue-star-spray-foam-rebuild.cmcnosky.chatgpt.site/api/activity';
     document.addEventListener('click', event => {
+      if (!event.isTrusted || event.defaultPrevented) return;
+      if (event.target.closest?.('[data-bid-copy]')) measure('invitation_copy');
+      if (event.target.closest?.('#us-copy')) measure('area_copy');
+      if (event.target.closest?.('a[href^="downloads/blue-star-"][href$=".pdf"]')) measure('guide_click');
       const a = event.target.closest?.('a[href]');
       if (!event.isTrusted || event.defaultPrevented || !a) return;
       const url = new URL(a.href);

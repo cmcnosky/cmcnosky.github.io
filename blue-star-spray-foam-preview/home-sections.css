@@ -1096,3 +1096,6 @@ html[data-theme="light"] .home-sky > .closing {
   .process-rows li {padding-block: 14px}
   .bid-list > div {padding-block: 14px}
 }
+
+.audience-heading .local-path{display:inline-flex;align-self:center;line-height:1.4;font-weight:740;padding:8px 0;font-size:clamp(16px,1.26vw,18px)}
+@media(max-width:900px){.audience-heading:has(.local-path){flex-wrap:wrap;gap:10px;grid-template-columns:1fr}}

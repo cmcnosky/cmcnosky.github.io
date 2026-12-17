@@ -1,0 +1,509 @@
+.biddesk-hero {
+  padding-block: clamp(24px, 4vw, 55px) clamp(38px, 6vw, 76px);
+}
+
+.biddesk-hero .back-link {
+  display: inline-block;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.biddesk-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, .7fr);
+  gap: clamp(34px, 6vw, 86px);
+  align-items: end;
+}
+
+.biddesk-hero h1 span {
+  color: var(--mint);
+}
+
+.biddesk-lead {
+  max-width: 62ch;
+  margin-top: 24px;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.62;
+}
+
+.biddesk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.biddesk-readiness {
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--orange-action);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.biddesk-readiness h2 {
+  font-size: clamp(1.8rem, 2.3vw, 2.4rem);
+}
+
+.biddesk-readiness ul {
+  display: grid;
+  gap: 18px;
+  margin: 25px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.biddesk-readiness li {
+  display: grid;
+  grid-template-columns: 11px 1fr;
+  gap: 3px 12px;
+}
+
+.biddesk-readiness li::before {
+  content: "";
+  grid-row: 1 / 3;
+  width: 9px;
+  height: 9px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.biddesk-readiness strong,
+.biddesk-readiness span {
+  grid-column: 2;
+}
+
+.biddesk-readiness span {
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.biddesk-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.biddesk-editor,
+.biddesk-preview {
+  min-width: 0;
+  padding: clamp(26px, 4vw, 52px);
+}
+
+.biddesk-preview {
+  align-self: stretch;
+  color: var(--paper-ink, #18323b);
+  background: var(--paper, #edf2eb);
+}
+
+.biddesk-preview .eyebrow {
+  color: #7b3f1e;
+}
+
+.biddesk-section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  align-items: end;
+  margin-bottom: 30px;
+}
+
+.biddesk-section-heading > p {
+  max-width: 37ch;
+}
+
+.biddesk-section-heading h2 {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.biddesk-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.biddesk-fields label,
+.biddesk-notes {
+  display: grid;
+  gap: 8px;
+  color: var(--text);
+  font-size: .91rem;
+  font-weight: 750;
+}
+
+.biddesk-field-wide {
+  grid-column: 1 / -1;
+}
+
+.biddesk-fields input,
+.biddesk-notes textarea {
+  width: 100%;
+  min-height: 49px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  outline: 0;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.45;
+}
+
+.biddesk-notes textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.biddesk-fields input:focus,
+.biddesk-notes textarea:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 25%, transparent);
+}
+
+.biddesk-fields input::placeholder,
+.biddesk-notes textarea::placeholder {
+  color: var(--muted);
+  opacity: .8;
+}
+
+.biddesk-notes > span {
+  padding: 0;
+  color: var(--text);
+  font-size: .91rem;
+  font-weight: 750;
+}
+
+.biddesk-checklist input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--mint);
+}
+
+.biddesk-privacy {
+  display: grid;
+  gap: 5px;
+  margin-top: 24px;
+  padding: 15px 17px;
+  border-inline-start: 4px solid var(--orange-action);
+  border-radius: 0 5px 5px 0;
+  color: var(--muted);
+  background: var(--bg);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+.biddesk-privacy strong {
+  color: var(--text);
+}
+
+.biddesk-preview-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  align-items: start;
+}
+
+.biddesk-preview-head h2 {
+  font-size: clamp(2rem, 3vw, 2.7rem);
+}
+
+.biddesk-draft-label {
+  padding: 6px 9px;
+  border: 1px solid #67847f;
+  border-radius: 4px;
+  color: #314e4b;
+  font-size: .74rem;
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+
+.biddesk-letter {
+  display: grid;
+  gap: 14px;
+  margin-top: 29px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #91a49e;
+  border-radius: 5px;
+  background: #f8faf5;
+  box-shadow: 0 17px 35px #0a273016;
+}
+
+.biddesk-letter p {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 13px;
+  color: #314c51;
+  line-height: 1.5;
+}
+
+.biddesk-letter strong {
+  color: #18323b;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.biddesk-letter hr {
+  width: 100%;
+  margin: 5px 0;
+  border: 0;
+  border-top: 1px solid #bdc9c3;
+}
+
+.biddesk-letter .biddesk-letter-block,
+.biddesk-letter .biddesk-letter-fine {
+  display: block;
+}
+
+.biddesk-letter .biddesk-letter-fine {
+  color: #526a6c;
+  font-size: .82rem;
+}
+
+.biddesk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 21px;
+}
+
+.biddesk-toolbar .button {
+  min-height: 46px;
+  padding: 11px 17px;
+  font-size: .9rem;
+}
+
+.biddesk-toolbar .outline {
+  border-color: #78918c;
+  color: #203c42;
+}
+
+.biddesk-reset {
+  min-height: 44px;
+  padding: 7px 4px;
+  border-bottom: 1px solid #78918c;
+  color: #314e4b;
+  background: transparent;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.biddesk-status {
+  min-height: 24px;
+  margin-top: 13px;
+  color: #405d60;
+  font-size: .83rem;
+}
+
+.biddesk-check-section {
+  padding-block: clamp(55px, 7vw, 90px);
+}
+
+.biddesk-check-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .36fr);
+  gap: clamp(26px, 5vw, 64px);
+  align-items: start;
+}
+
+.biddesk-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.biddesk-checklist label {
+  display: flex;
+  gap: 13px;
+  min-height: 102px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.48;
+}
+
+.biddesk-checklist strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text);
+  font-size: .98rem;
+}
+
+.biddesk-check-progress {
+  position: sticky;
+  top: 126px;
+  padding: 23px;
+  border-top: 4px solid var(--mint);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.biddesk-check-progress > span {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.biddesk-progress-track {
+  height: 8px;
+  margin-block: 17px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--line) 75%, transparent);
+}
+
+.biddesk-progress-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--mint);
+  transition: width .2s ease;
+}
+
+.biddesk-check-progress p {
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+.biddesk-closing .biddesk-actions {
+  margin-top: 20px;
+}
+
+html[data-theme="light"] .biddesk-fields input,
+html[data-theme="light"] .biddesk-notes textarea {
+  background: var(--panel-2);
+}
+
+@media (max-width: 920px) {
+  .biddesk-hero-grid,
+  .biddesk-workspace,
+  .biddesk-check-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .biddesk-preview {
+    border-top: 1px solid #91a49e;
+  }
+
+  .biddesk-check-progress {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .biddesk-hero {
+    padding-top: 20px;
+  }
+
+  .biddesk-hero .back-link {
+    margin-bottom: 18px;
+  }
+
+  .biddesk-fields,
+  .biddesk-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .biddesk-section-heading {
+    display: block;
+  }
+
+  .biddesk-section-heading > p {
+    margin-top: 18px;
+  }
+
+  .biddesk-workspace {
+    width: 100%;
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .biddesk-editor,
+  .biddesk-preview {
+    padding-inline: 18px;
+  }
+
+  .biddesk-letter {
+    padding: 20px 17px;
+  }
+
+  .biddesk-letter p {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .biddesk-toolbar .button {
+    flex: 1 1 135px;
+  }
+
+  .biddesk-checklist label {
+    min-height: 0;
+  }
+}
+
+@media print {
+  .utility,
+  .site-header,
+  .biddesk-hero,
+  .biddesk-editor,
+  .biddesk-toolbar,
+  .biddesk-status,
+  .biddesk-check-section,
+  .biddesk-closing,
+  .site-footer,
+  .mobile-dock {
+    display: none !important;
+  }
+
+  body,
+  main,
+  .biddesk-workspace,
+  .biddesk-preview {
+    color: #142d3b !important;
+    background: #fff !important;
+  }
+
+  .biddesk-workspace {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+
+  .biddesk-preview {
+    padding: 0;
+  }
+
+  .biddesk-letter {
+    border-color: #7b8d91;
+    box-shadow: none;
+  }
+
+  .biddesk-draft-label {
+    color: #314e4b;
+  }
+}
+
+.biddesk-editor .biddesk-section-heading{display:block}
+.biddesk-editor .biddesk-section-heading>p{margin-top:12px}
+.biddesk-letter,.biddesk-letter span,.biddesk-letter p{min-width:0;overflow-wrap:anywhere}
+.biddesk-preview,.biddesk-editor{min-width:0}
+.biddesk-select{width:100%;background:#fff;color:#173641;padding:12px}
+.biddesk-status,.biddesk-privacy,.biddesk-checklist label{font-size:1rem}
+.biddesk-hero h1 span{color:var(--marker)}
+html[data-theme=light] .biddesk-hero h1 span{color:#23603d}
+.no-js :is(.biddesk-editor,.biddesk-toolbar,.biddesk-status,.biddesk-check-progress){display:none}
+.no-js .biddesk-workspace{display:block}
+@media print{.biddesk-select,.skip,.biddesk-preview-head .eyebrow{display:none!important}.biddesk-letter p{color:#193742!important}.biddesk-preview,.biddesk-workspace{position:static!important;overflow:visible!important}}
