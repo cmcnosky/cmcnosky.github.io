@@ -1238,3 +1238,19 @@ html[data-theme] main .page-intro.surface-guide h1 {font-size:clamp(2.25rem, 5.1
 @media(max-width:700px) {
   html[data-theme] main .page-intro.surface-guide h1 {font-size:clamp(2.1rem,9.6vw,3.22rem)}
 }
+
+/* Keep related guide links clear of the preceding description. */
+#upstate-projects .detail-grid article > p:last-child {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: center;
+}
+#upstate-projects .detail-grid article > p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}

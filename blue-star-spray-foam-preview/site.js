@@ -57,7 +57,69 @@
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
   document.addEventListener('click',event=>{if(menu&&nav&&!nav.contains(event.target)&&!menu.contains(event.target))closeMenu()});
   const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname) || location.protocol === 'file:';
-  if (!localPreview && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+  // Only the production site reports counts. Never send a visitor identifier,
+  // the referring URL, form fields, dimensions, filenames or raw query data.
+  const signalsEnabled = false; // Enabled only when packaging the marker files for Netlify.
+  const reportable = signalsEnabled && location.origin === 'https://www.bluestarsprayfoam.com'
+    && document.querySelector('meta[name="robots"]')?.content.startsWith('index,')
+    && !navigator.webdriver && !navigator.globalPrivacyControl
+    && navigator.doNotTrack !== '1' && window.doNotTrack !== '1'
+    && typeof window.fetch === 'function';
+  const bid = new URLSearchParams(location.search).get('type')?.toLowerCase() === 'bid';
+  const formKind = bid ? 'bid' : 'estimate';
+  const measured = new Set();
+  function trafficSource() {
+    const allowed = ['maps', 'linkedin', 'google', 'search', 'referral', 'direct'];
+    const hint = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+    const source = hint === 'google_maps' || hint === 'gbp' ? 'maps'
+      : hint === 'linkedin' || hint === 'google' ? hint : '';
+    let host = '';
+    try { host = new URL(document.referrer).hostname; } catch {}
+    const external = host && host !== location.hostname && host !== 'bluestarsprayfoam.com';
+    let channel = source;
+    if (!channel && external) {
+      const matches = domain => host === domain || host.endsWith('.' + domain);
+      channel = matches('linkedin.com') || matches('lnkd.in') ? 'linkedin'
+        : matches('maps.google.com') ? 'maps' : matches('google.com') ? 'google'
+        : ['bing.com','duckduckgo.com','search.yahoo.com','brave.com','ecosia.org'].some(matches) ? 'search'
+        : 'referral';
+    }
+    // Retain only a coarse category between pages in this tab. A new
+    // recognizable external visit replaces the prior category.
+    try {
+      if (!channel) channel = sessionStorage.getItem('bs-source');
+      if (!allowed.includes(channel)) channel = 'direct';
+      sessionStorage.setItem('bs-source', channel);
+    } catch {}
+    return allowed.includes(channel) ? channel : 'direct';
+  }
+  const channel = reportable ? trafficSource() : '';
+  function measure(stage) {
+    if (!channel || measured.has(stage)) return;
+    measured.add(stage);
+    // A fixed one-byte, same-origin file appears as a count in the host's
+    // request report. No analytics SDK, visitor cookie or form dependency.
+    try {
+      fetch('/bs-events/' + stage + '-' + channel + '.txt', {
+        method:'GET', mode:'same-origin', cache:'no-store', credentials:'omit',
+        referrerPolicy:'no-referrer', redirect:'error', keepalive:true
+      }).catch(()=>{});
+    } catch {}
+  }
+  const formSignal = step => measure(formKind + '_' + step);
+  if (reportable) {
+    const section = new Map([
+      ['/commercial.html','commercial'], ['/projects.html','gallery'],
+      ['/residential.html','residential'], ['/contact.html','contact']
+    ]).get(location.pathname);
+    const engage = event => {
+      if (!event.isTrusted || document.visibilityState !== 'visible') return;
+      measure('engaged');
+      if (section) measure(section);
+    };
+    for (const type of ['pointerdown','keydown','wheel','touchstart']) {
+      document.addEventListener(type, engage, {passive:true, once:true});
+    }
     const stats = 'https://blue-star-spray-foam-rebuild.cmcnosky.chatgpt.site/api/activity';
     document.addEventListener('click', event => {
       const a = event.target.closest?.('a[href]');
@@ -67,8 +129,13 @@
       if (url.origin === location.origin && url.pathname.endsWith('/project.html') && !a.getAttribute('href').startsWith('#')) {
         action = url.searchParams.get('type')?.toLowerCase() === 'bid' ? 'bid' : 'estimate';
       }
-      if (action) fetch(stats + '?action=' + action, {method:'POST', mode:'no-cors',
-        credentials:'omit', referrerPolicy:'no-referrer', keepalive:true}).catch(()=>{});
+      if (a.matches('.form-fallback a[target="_blank"]')) formSignal('fallback');
+      if (!action) return;
+      measure(action + '_click');
+      try {
+        fetch(stats + '?action=' + action, {method:'POST', mode:'no-cors',
+          credentials:'omit', referrerPolicy:'no-referrer', keepalive:true}).catch(()=>{});
+      } catch {}
     });
   }
   const localIntakeOrigin = 'http://127.0.0.1:5173';
@@ -267,7 +334,6 @@
   if (localNotice && localPreview) localNotice.hidden = false;
   const source = localPreview ? new URL('/intake-embed', localIntakeOrigin) : new URL(frame.dataset.intakeSrc);
   const expectedOrigin = source.origin;
-  const bid = new URLSearchParams(location.search).get('type')?.toLowerCase() === 'bid';
   const intro = document.querySelector('.request-head');
   if (bid) {
     source.searchParams.set('type','bid');
@@ -299,9 +365,15 @@
   theme?.addEventListener('click', sendFormTheme);
   let dirty = false;
   let receivedState = false;
+  let started = false, confirmed = false;
+  formSignal('open');
+  window.addEventListener('pagehide', event => {
+    if (started && !confirmed && !event.persisted) formSignal('left');
+  });
   const access=document.querySelector('.intake-access');
   const loadingTimer = window.setTimeout(() => {
     if (loading && !loading.hidden) {
+      formSignal('slow');
       loading.textContent = 'Form taking too long? Open it separately, call, or email us.';
       // Keep these actions in reach even if a privacy filter blocks the frame.
       // Leave the frame mounted so a late response never discards a draft.
@@ -328,6 +400,16 @@
     if(!d||typeof d!=='object'||Array.isArray(d))return;
     const keys=Object.keys(d).sort().join(',');
     if(keys!=='dirty,height,submitted,type'||d.type!=='blue-star:intake-state'||typeof d.height!=='number'||!Number.isFinite(d.height)||typeof d.dirty!=='boolean'||typeof d.submitted!=='boolean')return;
+    if (!receivedState) formSignal('ready');
+    if (d.dirty && !d.submitted && !started && !confirmed) {
+      started = true;
+      measure('engaged');
+      formSignal('started');
+    }
+    if (d.submitted && !confirmed) {
+      confirmed = true;
+      formSignal('complete');
+    }
     frame.style.height=Math.max(360,Math.min(20004,Math.ceil(d.height)+4))+'px';
     if(d.submitted && !intro.hasAttribute('data-complete')) {
       intro.setAttribute('data-complete','');
