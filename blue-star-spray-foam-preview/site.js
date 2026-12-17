@@ -172,6 +172,10 @@
         const photo = new Image();
         const {image: src, alt, caption: description} = button.dataset;
         photo.alt = alt;
+        if (button.dataset.sources && image.sizes) {
+          photo.sizes = image.sizes;
+          photo.srcset = button.dataset.sources;
+        }
         photo.src = src;
         views.setAttribute('aria-busy', 'true');
         try {
