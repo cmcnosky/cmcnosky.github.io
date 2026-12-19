@@ -256,12 +256,14 @@
   const links = [...document.querySelectorAll('.gallery-project .photo-link')];
   const photos = preview ? choices.map(button => ({
     src: button.dataset.image, alt: button.dataset.alt,
-    title: button.textContent, detail: button.dataset.caption
+    title: button.textContent, detail: button.dataset.caption,
+    tips: document.querySelector('.field-prompts [data-project="' + button.dataset.topic + '"]')
   })) : links.map(link => {
     const caption = link.nextElementSibling;
     return {src: link.href, alt: link.querySelector('img').alt,
             title: caption.querySelector('strong').textContent,
-            detail: caption.querySelector('span').textContent};
+            detail: caption.querySelector('span').textContent,
+            tips: caption.querySelector('[data-project]')};
   });
   if (photos.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
     const viewer = document.createElement('dialog');
@@ -278,7 +280,8 @@
       <button type="button" data-prev>Previous</button>
       <span aria-live="polite"></span>
       <button type="button" data-next>Next</button></div>
-      <div class="viewer-detail"><p id="photo-detail"></p>
+      <div class="viewer-detail"><div><p id="photo-detail"></p>
+        <p class="viewer-question" aria-live="polite"><b></b> <span></span></p></div>
         <a href="${bidPhoto ? 'project.html?type=bid' : 'project.html'}">${bidPhoto ? 'Send a bid package' : 'Request an estimate'} <span aria-hidden="true">→</span></a>
       </div>`;
     document.body.append(viewer);
@@ -312,6 +315,14 @@
       viewer.querySelector('strong').textContent = item.title;
       // Keep the project notes separate from transient loading and error messages.
       detail.textContent = item.detail;
+      const question = viewer.querySelector('.viewer-question');
+      question.hidden = !item.tips;
+      if (item.tips) {
+        question.querySelector('b').textContent = item.tips.querySelector('dt').textContent;
+        question.querySelector('span').textContent = item.tips.querySelector('dd').textContent;
+        viewer.querySelector('.viewer-detail a').href =
+          (bidPhoto ? 'project.html?type=bid&' : 'project.html?') + 'project=' + item.tips.dataset.project;
+      }
       viewer.querySelector('.viewer-controls span').textContent = (current + 1) + ' of ' + photos.length;
     }
     (preview ? [preview] : links).forEach((link, i) => {
@@ -394,10 +405,10 @@
     source.searchParams.set('type','bid');
     intro.querySelector('.front-kicker').textContent='Commercial projects';
     intro.querySelector('h1').textContent='Send a bid package';
-    intro.querySelector('.request-desc').textContent='Send the invitation as you received it. We’ll review the scope and confirm whether we can bid.';
+    intro.querySelector('.request-desc').textContent='If the plans already answer a question, skip it. Include the time zone with any deadline so we can check availability.';
     const change = document.querySelector('.switch-path');
     change.href='project.html';
-    change.textContent='Looking for an estimate? Start here';
+    change.textContent='Switch to estimate';
     frame.title='Send Blue Star a commercial bid package';
     document.title='Send a bid package | Blue Star Spray Foam Insulation';
   }
@@ -410,6 +421,44 @@
   for (const a of sameForm) {
     a.href = '#project-form-start';
     a.textContent = bid ? 'Back to bid package' : 'Back to estimate form';
+  }
+  // Topic changes update guidance only. Do not reload the upload frame, add
+  // customer details to the URL, or treat viewing a photo as a scope choice.
+  const prep = document.querySelector('.job-start');
+  const topic = prep?.querySelector('#job-topic');
+  if (topic) {
+    const hint = intro.querySelector('.request-desc');
+    const requested = new URLSearchParams(location.search).get('project');
+    const samples = Array.from(prep.querySelectorAll('[data-sample]'));
+    const known = samples.some(panel => panel.dataset.sample === requested);
+    const defaultTopic = bid ? 'commercial' : 'general';
+    prep.querySelectorAll('[data-job-bid]').forEach(el => { el.hidden = !bid; });
+    prep.querySelectorAll('[data-job-estimate]').forEach(el => { el.hidden = bid; });
+    const otherMode = Array.from(document.querySelectorAll('a[href]')).filter(el =>
+      el.getAttribute('href') === (bid ? 'project.html' : 'project.html?type=bid'));
+    const originalHint = hint.textContent;
+    function showTopic(value, specific) {
+      topic.value = value;
+      const selected = samples.find(panel => panel.dataset.sample === value);
+      if (!selected) return;
+      for (const panel of samples) panel.hidden = panel !== selected;
+      const label = topic.selectedOptions[0].textContent;
+      prep.querySelector('[data-job-label]').textContent = specific
+        ? label + ' · Example & tips' : 'Questions and examples';
+      // A photo is context, not a chosen scope. Offer a practical first
+      // question without putting anything in the customer's notes.
+      if (specific && value !== 'commercial') {
+        const ask = document.createElement('strong');
+        ask.textContent = selected.querySelector('dt').textContent;
+        hint.replaceChildren(ask, ' ', selected.querySelector('dd').textContent);
+      } else {
+        hint.textContent = originalHint;
+      }
+      const path = bid ? 'project.html' : 'project.html?type=bid';
+      for (const link of otherMode) link.href = path + (specific && value !== defaultTopic ? (bid ? '?' : '&') + 'project=' + value : '');
+    }
+    showTopic(known ? requested : defaultTopic, known || bid);
+    topic.addEventListener('change', () => showTopic(topic.value, true));
   }
   if (location.hash === '#measure-surfaces') source.hash = 'measure-surfaces';
   const fallback = document.querySelector('.form-fallback a[target="_blank"]');
@@ -468,6 +517,7 @@
     frame.style.height=Math.max(360,Math.min(20004,Math.ceil(d.height)+4))+'px';
     if(d.submitted && !intro.hasAttribute('data-complete')) {
       intro.setAttribute('data-complete','');
+      if (prep) prep.hidden = true;
       intro.querySelector('h1').textContent='Your confirmation';
       intro.querySelector('.request-desc').hidden=true;
       intro.querySelector('.switch-path').hidden=true;

@@ -736,3 +736,95 @@ html[data-theme] .audience-home .audience-label {font-size:.9rem}
     border-left: 2px solid var(--mint);
   }
 }
+
+/* The checklist stays in the jobsite palette, including in light mode. */
+.job-start {
+  background:#0c2834;color:#f5faf2;border-block-end:1px solid #42707c;
+  padding-block:16px 18px;
+}
+.job-start[hidden],.job-start [hidden] {display:none}
+.job-heading {display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+html[data-theme] main .job-heading h2 {color:#f5faf2;font:730 clamp(1.22rem,2vw,1.5rem)/1.2 var(--display-face);margin:0;letter-spacing:-.025em}
+html[data-theme] main a.job-go {display:inline-flex;color:#91fc81;align-items:center;min-height:44px;font-size:1rem;line-height:1.3;letter-spacing:0;font-weight:750;text-underline-offset:4px;text-decoration:underline}
+.job-basics,.job-notes .job-questions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:10px 0 16px}
+.job-basics>div {padding:0 0 0 14px;border-left:3px solid #79dafb}
+.job-basics>div:first-child {border-color:#88ff72}
+.job-basics>div:last-child {border-color:#ff8630}
+.job-start .job-basics dt,.job-questions dt {font-size:1.05rem;font-weight:760;line-height:1.35;letter-spacing:-.014em;color:#fffaf0}
+.job-basics dd,.job-questions dd {margin:4px 0 0;color:#d2e6e7;font-size:1rem;line-height:1.45}
+main .job-details,main .job-notes {color:#f6f8ef;min-width:0;max-width:100%;background:#163c47;box-shadow:none;border:1px solid #4c7780;border-radius:6px;padding:0;margin:14px 0 0;overflow-wrap:anywhere}
+.job-start .job-notes {margin-top:0}
+main .job-details {background:#102f3a}
+main :is(.job-notes,.job-details)>summary {
+  display:flex;align-items:center;gap:9px;font:730 1rem/1.35 var(--display-face);
+  justify-content:flex-start;color:#93ff84;list-style:none;min-height:46px;
+  cursor:pointer;padding:11px 16px;letter-spacing:0;border-radius:5px;text-transform:none;
+}
+main :is(.job-notes,.job-details)>summary::-webkit-details-marker {display:none}
+main :is(.job-notes,.job-details)>summary::after {content:'+';font:600 1.4rem/1 var(--display-face);margin-left:auto;color:inherit}
+main :is(.job-notes,.job-details)[open]>summary::after {content:'−'}
+main .job-notes summary small {font-size:.87rem;color:#c0dbdf;font-weight:560}
+main .job-answers {background:#102f3a;padding:14px 16px;border-top:1px solid #466774;border-radius:0 0 5px 5px}
+html[data-theme] main .job-answers p {font:500 1rem/1.45 var(--display-face);color:#d4e6e7;margin:0;letter-spacing:0;max-width:none}
+.job-questions {margin:14px 0 0}
+.job-questions>div+div {margin-top:14px}
+.job-notes .job-questions {grid-template-columns:repeat(auto-fit,minmax(min(256px,100%),1fr));margin:16px 0 0}
+.job-notes .job-questions>div+div {margin:0}
+html[data-theme] main .job-answers .job-example {color:#f3faf1;background:#174238;border-left:3px solid #88ff72;margin:15px 0 0;padding:11px 14px}
+.job-example b {color:#9eff89;margin-right:6px}
+.request-desc strong {display:block;color:var(--title-blue);line-height:1.35;margin-bottom:3px}
+main .job-notes summary small {white-space:nowrap}
+main .gallery-project {display:flex;flex-direction:column}
+main .gallery-project figcaption {display:flex;flex-direction:column;flex:1 1 auto}
+main .gallery-project figcaption>span {flex:1 0 auto}
+main .gallery-projects:has(.job-details[open]) {align-items:start}
+main .gallery-project .photo-link {flex:none}
+.job-choice {display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid #466774}
+.job-choice label {font-size:1rem;font-weight:720;color:#fbf8ee}
+.job-choice select {color-scheme:dark;min-width:0;max-width:100%;width:auto;border:1px solid #91dbcf;border-radius:4px;min-height:44px;background:#092732;color:white;padding:8px 12px;font:650 1rem/1.3 var(--display-face)}
+.job-choice select:focus-visible {outline:3px solid #88ff72;outline-offset:3px}
+.job-choice p {flex:1 1 245px}
+.job-details a.job-go {margin-top:9px}
+main .gallery-project .job-details {margin-top:15px}
+.photo-viewer .viewer-detail .viewer-question {margin:9px 0 0;line-height:1.42;font-size:1rem;color:#d2e6e7}
+.photo-viewer .viewer-question b {color:#94ff83}
+.photo-viewer .viewer-stage {height:min(50dvh,62vw)}
+@media (max-width:880px) {
+  .job-basics {grid-template-columns:1fr;gap:12px}
+  .job-basics>div {padding-left:12px;line-height:1.38}
+  .job-basics dt,.job-basics dd {display:inline}
+  .job-basics dt {margin-right:5px}
+  .job-notes .job-questions {grid-template-columns:1fr}
+  .job-start {padding-block:12px 16px}
+  .job-heading {gap:0 10px}
+  .photo-viewer .viewer-stage {height:min(39dvh,77vw)}
+}
+@media (max-width:600px) {
+  .job-start .wrap {width:calc(100% - 40px)}
+  main .job-answers {padding:14px}
+  .job-start .job-heading h2 {max-width:calc(100% - 108px)}
+  main :is(.job-notes,.job-details)>summary {padding:10px 13px}
+  .job-start .job-heading a.job-go {font-size:.9375rem}
+  .job-choice select {width:100%}
+  .job-start .job-basics {margin:5px 0 12px;gap:10px}
+  main .request-head {padding-block:16px 10px}
+  main .request-head .front-kicker {display:none}
+  html[data-theme] main .request-head h1 {margin:0}
+  main .request-head .request-desc {margin:8px 0 0;font-size:1rem;line-height:1.4}
+  .request-head .request-links {gap:0 14px;justify-content:space-between;align-items:center}
+  .request-head .request-links a {margin:0;letter-spacing:-.02em;font-size:.9375rem}
+  .request-head .request-links .switch-path {margin-top:0}
+  .job-basics dd, .job-basics dt {font-size:1rem}
+  html[data-theme] main .job-start .job-heading h2 {font-size:1.125rem;max-width:calc(100% - 114px)}
+  main .job-notes summary small {font-size:.8125rem}
+  .job-start .job-notes summary {font-size:.97rem}
+  .job-start .wrap {width:calc(100% - 32px)}
+}
+
+@media(max-width:370px) {
+  html[data-theme] main .request-head h1 {font-size:clamp(1.66rem,8.4vw,1.92rem)}
+  .request-head .request-links {gap:0 8px}
+  .request-head .request-links a {font-size:.90625rem}
+  .job-start .job-heading a.job-go {font-size:.90625rem}
+  .job-start .job-notes summary {gap:6px;font-size:.94rem}
+}
