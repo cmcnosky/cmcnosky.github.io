@@ -715,3 +715,24 @@ html[data-theme=light] :is(main,.nav-row) .button.primary {border-color:#a93e00}
 html[data-theme=light] .nav-row nav a[aria-current=page] {color:#873a18;border-bottom-color:var(--brand-orange)}
 html[data-theme] .audience-home .audience-label {font-size:.9rem}
 .intake-aside ol li::before {font-size:.875rem;font-weight:800}
+
+/* Keep all three bid examples together on medium screens. */
+@media (min-width: 621px) and (max-width: 960px) {
+  .commercial-examples .gallery-project:last-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column: 1 / -1;
+  }
+  .commercial-examples .gallery-project:last-child .photo-link { min-height: 235px; }
+  .commercial-examples .gallery-project:last-child img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-position: 50% 33%;
+  }
+  .commercial-examples .gallery-project:last-child figcaption {
+    align-content: center;
+    border-top: 0;
+    border-left: 2px solid var(--mint);
+  }
+}

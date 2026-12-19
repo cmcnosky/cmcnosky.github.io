@@ -127,13 +127,44 @@
       ['/upstate-sc.html','upstate'], ['/bid-invitation.html','invitation'],
       ['/metal-building-insulation.html','metal']
     ]).get(location.pathname);
+    // Keep a stricter reading signal separate from raw interaction. A page is
+    // "qualified" only after it has been visible in the foreground for 12
+    // seconds and a real user has interacted with it. This filters ordinary
+    // crawlers, background tabs and quick accidental opens without assigning
+    // an identifier or retaining activity across pages.
+    const qualifiedAfter = 12000;
+    let interacted = false, visibleFor = 0;
+    let visibleSince = document.visibilityState === 'visible' ? performance.now() : null;
+    let qualificationTimer = 0;
+    function visibleTime(now = performance.now()) {
+      return visibleFor + (visibleSince === null ? 0 : Math.max(0, now - visibleSince));
+    }
+    function scheduleQualification() {
+      window.clearTimeout(qualificationTimer);
+      qualificationTimer = 0;
+      if (!interacted || document.visibilityState !== 'visible' || measured.has('qualified')) return;
+      const remaining = qualifiedAfter - visibleTime();
+      if (remaining <= 0) measure('qualified');
+      else qualificationTimer = window.setTimeout(scheduleQualification, remaining + 25);
+    }
+    document.addEventListener('visibilitychange', () => {
+      const now = performance.now();
+      if (document.visibilityState === 'visible') visibleSince = now;
+      else if (visibleSince !== null) {
+        visibleFor += Math.max(0, now - visibleSince);
+        visibleSince = null;
+      }
+      scheduleQualification();
+    });
     const engage = event => {
-      if (!event.isTrusted || document.visibilityState !== 'visible') return;
+      if (interacted || !event.isTrusted || document.visibilityState !== 'visible') return;
       measure('engaged');
       if (section) measure(section);
+      interacted = true;
+      scheduleQualification();
     };
     for (const type of ['pointerdown','keydown','wheel','touchstart']) {
-      document.addEventListener(type, engage, {passive:true, once:true});
+      document.addEventListener(type, engage, {passive:true});
     }
     const stats = 'https://blue-star-spray-foam-rebuild.cmcnosky.chatgpt.site/api/activity';
     document.addEventListener('click', event => {
@@ -236,6 +267,7 @@
     const viewer = document.createElement('dialog');
     viewer.className = 'photo-viewer';
     viewer.setAttribute('aria-labelledby','photo-heading');
+    const bidPhoto = location.pathname.endsWith('/commercial.html');
     viewer.innerHTML = `<div class="viewer-bar">
       <strong id="photo-heading" aria-live="polite"></strong>
       <button type="button" data-close autofocus>Close</button></div>
@@ -247,7 +279,7 @@
       <span aria-live="polite"></span>
       <button type="button" data-next>Next</button></div>
       <div class="viewer-detail"><p id="photo-detail"></p>
-        <a href="project.html">Request an estimate <span aria-hidden="true">→</span></a>
+        <a href="${bidPhoto ? 'project.html?type=bid' : 'project.html'}">${bidPhoto ? 'Send a bid package' : 'Request an estimate'} <span aria-hidden="true">→</span></a>
       </div>`;
     document.body.append(viewer);
     let current = 0;

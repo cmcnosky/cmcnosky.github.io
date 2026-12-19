@@ -10,9 +10,9 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - name: Check public form and private review status
+      - name: Verify homepage, estimate and commercial forms, and review health
         shell: bash
         env:
           CHECK_TOKEN: ${{ secrets.BLUESTAR_HEALTH_TOKEN }}
@@ -22,31 +22,57 @@ jobs:
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, *args):
                   return None
-          opener=urllib.request.build_opener(NoRedirect)
-          opener.addheaders=[('User-Agent','BlueStarMonitor/1.0')]
-          def check():
-              base='https://www.bluestarsprayfoam.com'
-              intake='https://blue-star-spray-foam-rebuild.cmcnosky.chatgpt.site'
-              token=os.environ.pop('CHECK_TOKEN', None)
-              if not token:
-                  sys.exit("::error::The monitoring credential is unavailable.")
-              for attempt in range(3):
+
+          opener = urllib.request.build_opener(NoRedirect)
+          opener.addheaders = [('User-Agent','BlueStarMonitor/2.0'), ('DNT','1'), ('Sec-GPC','1')]
+          base = 'https://www.bluestarsprayfoam.com'
+          intake = 'https://blue-star-spray-foam-rebuild.cmcnosky.chatgpt.site'
+          token = os.environ.pop('CHECK_TOKEN', None)
+          if not token:
+              sys.exit("::error::The monitoring credential is unavailable.")
+
+          def verify(label, url, *markers):
+              headers = {'Cache-Control':'no-cache'}
+              private = url == intake + '/api/ops/status'
+              if private:
+                  headers['Authorization'] = 'Bearer ' + token
+              request = urllib.request.Request(url, headers=headers)
+              with opener.open(request, timeout=9) as response:
+                  if response.geturl() != url:
+                      return False
+                  if private:
+                      return response.status == 204 and response.headers.get('X-Blue-Star-Monitor') == 'v1'
+                  body = response.read(800001)
+                  return (response.status == 200 and len(body) <= 800000 and
+                          response.headers.get_content_type() == 'text/html' and
+                          all(marker.encode() in body for marker in markers))
+
+          checks = [('Homepage', base+'/', 'Request an estimate', 'Blue Star Spray Foam')]
+          for label, query in [('Estimate',''), ('Commercial bid','?type=bid')]:
+              checks.append((label+' page', base+'/project.html'+query, 'id="project-intake"',
+                             'data-intake-src="'+intake+'/intake-embed"'))
+              checks.append((label+' upload', intake+'/intake-embed'+query,
+                             'id="plan-files"', 'application/pdf,image/jpeg,image/png', 'id="project-intake"'))
+          checks.append(('Review health', intake+'/api/ops/status'))
+          # Retrying just the failures avoids generating a second set of good visits.
+          pending = checks
+          for attempt in range(3):
+              missed = []
+              for check in pending:
                   try:
-                      with opener.open(base+'/project.html?type=bid',timeout=12) as p:
-                          if p.status!=200 or (intake+'/intake-embed').encode() not in p.read(300000):
-                              raise ValueError()
-                      with opener.open(intake+'/intake-embed?type=bid', timeout=12) as f:
-                          if f.status!=200 or b'plan-files' not in f.read(500000):
-                              raise ValueError()
-                      request=urllib.request.Request(intake+'/api/ops/status', headers={'Authorization':'Bearer '+token})
-                      with opener.open(request,timeout=12) as r:
-                          if r.status==204 and r.headers.get('X-Blue-Star-Monitor')=='v1':
-                              print("Form available. Review monitor reports no alerts.")
-                              return
+                      if verify(*check):
+                          print(check[0] + ': OK')
+                          continue
                   except Exception:
                       pass
-                  if attempt<2:
-                      time.sleep(12)
-              sys.exit("::error::Check Blue Star’s live form, private staff dashboard, review schedule and sender account. Do not resubmit or resend automatically.")
-          check()
+                  missed.append(check)
+              pending = missed
+              if not missed:
+                  break
+              if attempt < 2:
+                  time.sleep(10)
+          if pending:
+              sys.exit("::error::Blue Star check failed after retries. Inspect " +
+                       ", ".join(item[0] for item in pending) + ". Do not send a test or resend.")
+          print("Both inquiry paths available. Review monitor reports no alerts.")
           PY
