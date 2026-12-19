@@ -9,13 +9,19 @@
   const sq = value => value > 0 && value < 0.05 ? '<0.1 sq ft' : format.format(value) + ' sq ft';
   let copyText = '';
   function calculate() {
-    const raw = fields.map(field => field.value.trim());
+    const raw = fields.map((field,i) => {
+      const entry = field.value.trim();
+      // Support grouped dimensions and the two common ways to write roof rise.
+      if (i === 3) return entry.replace(/^(\d+(?:\.\d+)?)\s*(?:\/|:|in)\s*12$/i, '$1');
+      return /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(entry) ? entry.replace(/,/g,'') : entry;
+    });
     const numbers = raw.map(Number);
     const [length,width,height,pitch] = numbers;
     const pitched = raw[3] !== '';
     copyText = '';
     el('copy').disabled = true;
     el('feedback').textContent = '';
+    el('next').hidden = true;
     el('output').hidden = true;
     el('output').value = '';
     outputs.forEach(node => node.textContent = '—');
@@ -61,7 +67,8 @@
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
-      if (value===copyText) el('feedback').textContent = 'Copied. Paste these figures into your project description.';
+      if (value!==copyText) return;
+      el('feedback').textContent = 'Copied. Nothing has been sent.';
     } catch {
       if (value!==copyText) return;
       el('feedback').textContent = 'Select and copy the text below.';
@@ -70,6 +77,7 @@
       output.hidden = false;
       output.select();
     }
+    el('next').hidden = false;
   });
   sheet.hidden=false;
   calculate();

@@ -14,7 +14,12 @@
     ...Array.from(workspace.querySelectorAll('.biddesk-letter p'), p =>
       p.querySelector('strong') ? p.querySelector('strong').textContent + ': ' + p.querySelector('span').textContent : p.textContent)
   ].join('\n');
+  const nextStep = workspace.querySelector('[data-bid-next]');
+  const nextHelp = nextStep.querySelector('p').textContent;
+  let generation = 0;
   const update = () => {
+    generation++;
+    nextStep.hidden = true;
     manual.hidden = true;
     manual.value = '';
     const due = field('deadline') || field('timezone')
@@ -38,14 +43,23 @@
 
   workspace.querySelector('[data-bid-copy]').addEventListener('click', async () => {
     const text = invitationText();
+    const revision = generation;
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = 'Invitation copied. Paste it into your bid system or email.';
+      if (revision !== generation) return;
+      status.textContent = 'Copied. Nothing has been sent.';
     } catch {
+      if (revision !== generation) return;
       manual.value = text;
       manual.hidden = false;
       manual.select();
       status.textContent = 'Select and copy the invitation text above, or use Print.';
+    }
+    nextStep.hidden = false;
+    if (text.length > 4000) {
+      nextStep.querySelector('p').textContent = 'This draft exceeds the 4,000-character notes limit. Use Print to save it as a PDF, then attach it on the bid form.';
+    } else {
+      nextStep.querySelector('p').textContent = nextHelp;
     }
   });
 

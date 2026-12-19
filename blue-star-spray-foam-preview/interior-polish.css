@@ -610,8 +610,8 @@ html[data-theme="light"] .commercial-photo .eyebrow {
   border: 1px solid var(--soft-edge);
   border-radius: 3px;
   background: color-mix(in srgb, var(--panel-2) 82%, var(--bg) 18%);
-  color: var(--orange-on-slate);
-  font-size: 12px;
+  color: #ffad70;
+  font-size: 14px;
 }
 
 html[data-theme="light"] .reading-checklist li > span,
@@ -731,6 +731,9 @@ html[data-theme="light"] .reading-compare article > span {
   color: #f3efe8;
   box-shadow: 0 16px 34px rgb(5 24 33 / .14);
 }
+
+.intake-aside > p {color:#e4f4ee}
+.intake-aside > p a.body-link {color:#c0ffba}
 
 .intake-aside h2 {
   font-family: var(--display-face, Georgia, "Times New Roman", serif);

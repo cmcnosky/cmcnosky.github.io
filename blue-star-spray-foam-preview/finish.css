@@ -828,3 +828,37 @@ main .gallery-project .job-details {margin-top:15px}
   .job-start .job-heading a.job-go {font-size:.90625rem}
   .job-start .job-notes summary {gap:6px;font-size:.94rem}
 }
+
+/* Keep form help, the user's measurements and the bid draft distinct. */
+html[data-theme] main .job-basics a.job-direct {color:#a3ff95;text-decoration:underline;text-underline-offset:3px;font-weight:750}
+.draft-next:not([hidden]) {border-left:3px solid var(--marker);padding:0 0 0 14px;margin:12px 0 16px}
+.draft-next a.body-link {display:inline-flex;align-items:center;min-height:44px;line-height:1.3;font-weight:750;text-underline-offset:4px}
+html[data-theme] main .draft-next p {font-size:1rem;line-height:1.45;margin:3px 0 0}
+@media print {.draft-next {display:none!important}}
+
+/* Mobile and keyboard access to the full text of the three commercial downloads. */
+.bid-reading {padding-block:clamp(20px,4vw,48px);border-block:1px solid var(--line)}
+.bid-reading h2 {margin:9px 0;font-size:clamp(1.75rem,3.6vw,2.75rem)}
+.bid-reading .job-details {margin-top:14px}
+html[data-theme] main .bid-reading summary {padding:18px;font-size:1.125rem}
+.bid-reading .ref-body {padding:clamp(15px,3vw,32px);overflow-wrap:anywhere;background:#0c2834}
+html[data-theme] main .ref-body :is(p,ol,ul,dl,table,li) {max-width:73ch;font-size:1.03rem;line-height:1.58;color:#e0eeee}
+.ref-body :is(p,dl,ul,ol) {margin:0 0 16px}
+.ref-body ul,.ref-body ol {padding-left:1.4em;list-style:revert}
+.ref-body li::marker {color:#a7ff92}
+.ref-body li {margin-bottom:.45em}
+html[data-theme] main .ref-body h3 {color:#f9f7ed;font-size:1.45rem;margin:1.4em 0 .5em}
+html[data-theme] main .ref-body h4,.ref-body dt {color:#a8dff7;font-size:1.08rem;line-height:1.35;font-weight:750;margin:.85em 0 .3em}
+.ref-body dd {margin:0}
+.ref-body .note {padding:14px 16px;border-left:3px solid #ffa762;background:#1b4048}
+.ref-body .note :last-child {margin:0}
+html[data-theme] main .ref-body a {color:#98ff8e}
+.reference-table {overflow:auto;max-width:100%;margin:16px 0}
+.reference-table:focus-visible {outline:3px solid #90ff7c;outline-offset:3px}
+.ref-body table {border-collapse:collapse;width:100%;min-width:580px}
+.ref-body caption {text-align:left;padding:.6em 0;font-weight:700}
+.ref-body th,.ref-body td {padding:.65em;border:1px solid #547780;vertical-align:top;text-align:left}
+.ref-body th {background:#1c434a;color:#a7ff92}
+@media (max-width:740px) {
+  .reference-table::before {content:"Scroll the table sideways to see all four columns.";display:block;font-size:.94rem;color:#b9e7fb;position:sticky;left:0}
+}

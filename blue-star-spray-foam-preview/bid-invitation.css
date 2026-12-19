@@ -507,3 +507,20 @@ html[data-theme=light] .biddesk-hero h1 span{color:#23603d}
 .no-js :is(.biddesk-editor,.biddesk-toolbar,.biddesk-status,.biddesk-check-progress){display:none}
 .no-js .biddesk-workspace{display:block}
 @media print{.biddesk-select,.skip,.biddesk-preview-head .eyebrow{display:none!important}.biddesk-letter p{color:#193742!important}.biddesk-preview,.biddesk-workspace{position:static!important;overflow:visible!important}}
+
+/* Maintain the high-contrast drafting panel on screen, with paper output for print. */
+@media screen {
+  .biddesk-preview {background:#173945;color:#fffaf1}
+  html[data-theme] main .biddesk-preview .biddesk-preview-head .eyebrow {color:#ffa762}
+  .biddesk-preview .biddesk-draft-label {color:#a9ff96;border-color:#6d998c}
+  .biddesk-preview .biddesk-letter {background:#0c2834;border-color:#50767b;box-shadow:none}
+  html[data-theme] main .biddesk-preview .biddesk-letter p,
+  html[data-theme] main .biddesk-preview .biddesk-status,
+  html[data-theme] main .biddesk-preview .draft-next p {color:#e2eeee}
+  .biddesk-letter strong {color:#9cddf4;font-size:.85rem}
+  .biddesk-letter hr {border-color:#527480}
+  .biddesk-preview .biddesk-toolbar .outline,.biddesk-reset {color:#e0f1ef;border-color:#8db4b7;background:transparent}
+  .biddesk-select {background:#0e2d37;color:#f7faf1;border:1px solid #95b8c1}
+  html[data-theme] main .biddesk-preview .draft-next a {color:#a7ff92}
+  .biddesk-letter .biddesk-letter-fine {font-size:.95rem}
+}

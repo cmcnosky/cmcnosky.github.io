@@ -409,7 +409,11 @@
     const change = document.querySelector('.switch-path');
     change.href='project.html';
     change.textContent='Switch to estimate';
+    const guide=document.querySelector('[data-help-guide]');
+    guide.href='resources.html#formal-bids';
+    guide.textContent='Bid checklist ↗';
     frame.title='Send Blue Star a commercial bid package';
+    document.querySelector('[data-next-step]').textContent='We’ll confirm whether we can meet your deadline and bid on the requested scope.';
     document.title='Send a bid package | Blue Star Spray Foam Insulation';
   }
   // Return to the active form without reloading it or discarding files.
