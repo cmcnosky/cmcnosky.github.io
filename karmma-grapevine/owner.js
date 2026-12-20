@@ -22,3 +22,20 @@ form.addEventListener("input", update);
 form.addEventListener("reset", () => { one("#net").textContent = initial; });
 one("#print").hidden = false;
 one("#print").addEventListener("click", () => window.print());
+
+const score = one("#compare");
+const formatter = new Intl.NumberFormat("en-US", {signDisplay:"exceptZero"});
+function scoreRows() {
+  for (const row of score.querySelectorAll("tbody tr")) {
+    const [before, pilot] = row.querySelectorAll("input");
+    const delta = row.querySelector("output");
+    const bad = !before.validity.valid || !pilot.validity.valid;
+    const missing = !before.value || !pilot.value;
+    delta.textContent = bad ? "Invalid" : missing ? "—" : formatter.format(pilot.valueAsNumber - before.valueAsNumber);
+  }
+}
+score.hidden = false;
+score.addEventListener("submit", e => e.preventDefault());
+score.addEventListener("input", scoreRows);
+score.addEventListener("reset", () => requestAnimationFrame(scoreRows));
+scoreRows();

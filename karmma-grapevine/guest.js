@@ -1,5 +1,5 @@
 "use strict";
-const planner = one("#plan-form");
+const planner = one("#request");
 const day = one("#when");
 const hour = one("#hour");
 const party = one("#party");
@@ -21,7 +21,17 @@ function schedule(value) {
   const n = date.getUTCDay();
   return { label: longDate.format(date), late: n === 5 || n === 6, deal: n >= 1 && n <= 4, open: n === 0 ? "Noon" : "11 AM" };
 }
+function streetHours() {
+  const now = grapevineNow();
+  const s = schedule(now.date);
+  const n = new Date(now.date + "T12:00:00Z").getUTCDay();
+  // Only Saturday and Sunday inherit service from the preceding night.
+  const overnight = (n === 6 || n === 0) && now.minute < 120;
+  one("#today").textContent = overnight ? "Late hours to 2 AM · Today from " + s.open :
+    "Today · " + s.open + " – " + (s.late ? "2 AM next day" : "midnight");
+}
 function visit() {
+  streetHours();
   const out = one("#answer");
   const heading = one("#occasion-day");
   heading.textContent = "Happy hour picks";
@@ -31,25 +41,35 @@ function visit() {
   }
   const s = schedule(calendar.value);
   const offer = new Date(calendar.value + "T12:00:00Z");
-  if (!s.deal) offer.setUTCDate(offer.getUTCDate() + (8 - offer.getUTCDay()) % 7);
+  const now = grapevineNow();
+  const passed = s.deal && calendar.value === now.date && now.minute >= 19 * 60;
+  if (passed) offer.setUTCDate(offer.getUTCDate() + 1);
+  if ([0,5,6].includes(offer.getUTCDay())) {
+    offer.setUTCDate(offer.getUTCDate() + (8 - offer.getUTCDay()) % 7);
+  }
   const when = offer.toLocaleDateString("en-US", {weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});
-  heading.textContent = (s.deal ? "Happy hour · " : "Next happy hour · ") + when;
+  heading.textContent = (s.deal && !passed ? "Happy hour · " : "Next happy hour · ") + when;
   out.textContent = s.label + " · " + s.open + (s.late ? " to 2 AM the next day." : " to midnight.") +
-    (s.deal ? " Happy hour runs 4–7 PM." : " No regular happy hour.");
+    (passed ? " Happy hour ended at 7 PM." : s.deal ? " Happy hour runs 4–7 PM." : " No regular happy hour.");
 }
 function populate() {
   const current = grapevineNow();
   const previous = hour.value;
   day.min = calendar.min = current.date;
+  const slotKey = [day.value, current.date, Math.floor(current.minute/30)].join("|");
+  if (hour.dataset.slots === slotKey) return;
+  hour.dataset.slots = slotKey;
+  day.setCustomValidity("");
   hour.length = 1;
-  for (let i=16*60; i<24*60; i+=30) {
+  const first = day.value && day.validity.valid && schedule(day.value).open === "11 AM" ? 11 : 12;
+  for (let i=first*60; i<24*60; i+=30) {
     if (day.value === current.date && i <= current.minute) continue;
-    const time = Math.floor(i / 60) % 12 + (i % 60 ? ":30" : ":00") + " PM";
+    const time = (Math.floor(i / 60) % 12 || 12) + (i % 60 ? ":30" : ":00") + (i < 720 ? " AM" : " PM");
     hour.add(new Option(time, String(i)));
   }
   hour.value = previous;
   if (hour.selectedIndex < 0) hour.selectedIndex = 0;
-  day.setCustomValidity(hour.length === 1 ? "Please choose a later date. Dinner times have passed." : "");
+  day.setCustomValidity(hour.length === 1 ? "Please choose a later date. Today’s start times have passed." : "");
 }
 function clearDraft() {
   one("#draft").hidden = true;
@@ -63,7 +83,7 @@ day.addEventListener("change", populate);
 planner.addEventListener("submit", e => {
   e.preventDefault();
   populate();
-  if (!planner.reportValidity()) return;
+  if (!planner.reportValidity()) { clearDraft(); return; }
   const kind = one("#occasion").value;
   const question = one("#note").value.trim().replace(/[\uD800-\uDFFF]/gu, "");
   const date = schedule(day.value).label;
@@ -103,4 +123,16 @@ calendar.addEventListener("change", visit);
 populate();
 visit();
 planner.hidden = one("#calendar").hidden = false;
-window.addEventListener("pageshow", () => { clearDraft(); populate(); visit(); });
+let lastDay = grapevineNow().date;
+function refresh() {
+  const now = grapevineNow();
+  if (lastDay !== now.date && calendar.value === lastDay) calendar.value = now.date;
+  lastDay = now.date;
+  const selected = hour.value;
+  populate();
+  if (selected !== hour.value || !day.validity.valid) clearDraft();
+  visit();
+}
+window.addEventListener("pageshow", refresh);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+setInterval(() => { if (!document.hidden) refresh(); }, 60000);

@@ -11,11 +11,27 @@ const groups = [...document.querySelectorAll(".category")].map(el => ({
     li, text: fold(li.textContent + " " + el.querySelector("h2").textContent.replace("Non-Vegetarian", "nonveg") + (el.id==="momo" ? " dumplings chicken vegetable" : ""))
   }))
 }));
-let mode = location.hash === "#happy-hour" ? "hour" : "all";
+let mode = "all";
+// A shared category link should work with HTML anchors even without JS.
+function readCategory() {
+  const id = location.hash.slice(1);
+  const matched = groups.some(group => group.id === id);
+  if (!matched) return;
+  mode = id === "happy-hour" ? "hour" : "all";
+  category.value = mode === "hour" ? "" : id;
+  query.value = "";
+}
+readCategory();
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#browse") return;
+  readCategory();
+  showMenu();
+});
 function showMenu() {
   const request = fold(query.value);
   const wantsVeg = /\b(veg|vegetarian|vegetable)\b/.test(request) && !/\bnon[ -]?veg/.test(request);
-  const terms = request.replace(/\bnon[ -]?veg(etarian)?\b/g, "nonveg")
+  const prices = request.match(/\$\d+(?:\.\d{1,2})?/g) || [];
+  const terms = request.replace(/\$\d+(?:\.\d{1,2})?/g, "").replace(/\bnon[ -]?veg(etarian)?\b/g, "nonveg")
     .replace(/\b(veg|vegetarian|vegetable)( options?)?\b/g, "").trim().split(" ");
   let total = 0;
   filters.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.type === mode)));
@@ -28,28 +44,32 @@ function showMenu() {
     );
     let shown = 0;
     for (const {li,text} of rows) {
-      li.hidden = !matchesGroup || ((mode === "veg" || wantsVeg) && !li.hasAttribute("data-veg")) || !terms.every(item => text.includes(item));
+      li.hidden = !matchesGroup || ((mode === "veg" || wantsVeg) && !li.hasAttribute("data-veg")) || !terms.every(item => text.includes(item)) ||
+        !prices.every(p => (text.match(/\$\d+(?:\.\d{1,2})?/g)||[]).some(v => Number(v.slice(1)) === Number(p.slice(1))));
       if (!li.hidden) shown++;
     }
     el.hidden = !shown;
     total += shown;
   }
+  one("#menu-empty").hidden = total > 0;
   one("#count").textContent = total ? total + (total===1 ? " listing" : " listings") : "No matches. Try a different word or reset the menu.";
 }
 controls.hidden = false;
 query.addEventListener("input", showMenu);
 function cancelAnchor() {
-  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (location.hash) history.replaceState(null, "", location.href.split("#")[0]);
 }
 filters.forEach(btn => btn.addEventListener("click", () => {
   cancelAnchor();
   category.value = "";
   mode = btn.dataset.type;
+  if (mode === "hour") history.replaceState(null, "", "#happy-hour");
   showMenu();
 }));
 category.addEventListener("change", () => {
   cancelAnchor();
   mode = "all";
+  if (category.value) history.replaceState(null, "", "#" + category.value);
   showMenu();
 });
 one("#clear").addEventListener("click", () => {
