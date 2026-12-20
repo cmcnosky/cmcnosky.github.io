@@ -18,7 +18,7 @@ permissions:
 jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -29,7 +29,11 @@ jobs:
       - name: Render the current proposal, guest and menu previews
         run: |
           python -m pip install --quiet 'playwright==1.55.0'
-          python -m playwright install chromium --only-shell
+          if command -v google-chrome >/dev/null; then
+            export KARMMA_CHROME="$(command -v google-chrome)"
+          else
+            python -m playwright install chromium --only-shell
+          fi
           python karmma-grapevine/refresh_previews.py --if-needed
           python karmma-grapevine/refresh_previews.py --check
       - name: Commit only generated files and request a Pages rebuild

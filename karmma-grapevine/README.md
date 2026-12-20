@@ -41,7 +41,7 @@ For a menu refresh, check each section in menu.html against the location menu, i
 
 ## Updating shared links
 
-Run `python refresh_previews.py` with Python Playwright and Chromium from the clean project directory before publishing. The renderer uses the three real page headings, typography and photographs. It reads local assets only. Publish all three HTML files and the three generated JPEGs together. To verify the release, run `python refresh_previews.py --check`.
+The [link preview workflow](https://github.com/cmcnosky/cmcnosky.github.io/actions/workflows/karmma-link-preview.yml) checks pushes to this project on main. It renders stale cards, commits only the three HTML pages and three preview JPEGs when needed, then requests a GitHub Pages rebuild. Wait for the Pages deployment to finish before sharing. To include refreshed images directly in the initial commit, run `python refresh_previews.py` with Python Playwright and Chromium from the clean project directory. The renderer uses the three real page headings, typography and photographs. It reads local assets only. Publish all three HTML files and the three generated JPEGs together. To verify the release, run `python refresh_previews.py --check`.
 
 The renderer derives a version from the contents of the Karmma project. Any change to the source updates all three page, stylesheet, script and preview URLs. The Share controls use those URLs and never include guest input or manager figures. Use a fresh Share link when posting an update. A service may retain its preview for older messages.
 
