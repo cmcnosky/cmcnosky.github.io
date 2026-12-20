@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" stroke="#e7ad65" stroke-width=".75">
+<defs><g id="petal">
+<path d="M180 177Q161 90 180 29Q199 90 180 177ZM180 150Q143 65 180 9Q217 65 180 150Z"/>
+<path d="M180 9V2M180 48V123M154 16Q174 28 180 46Q186 28 206 16M170 26L180 14L190 26"/>
+<circle cx="180" cy="35" r="2"/>
+</g></defs>
+<circle cx="180" cy="180" r="177"/>
+<circle cx="180" cy="180" r="167"/>
+<circle cx="180" cy="180" r="112"/>
+<use href="#petal" transform="rotate(0 180 180)"/>
+<use href="#petal" transform="rotate(18 180 180)"/>
+<use href="#petal" transform="rotate(36 180 180)"/>
+<use href="#petal" transform="rotate(54 180 180)"/>
+<use href="#petal" transform="rotate(72 180 180)"/>
+<use href="#petal" transform="rotate(90 180 180)"/>
+<use href="#petal" transform="rotate(108 180 180)"/>
+<use href="#petal" transform="rotate(126 180 180)"/>
+<use href="#petal" transform="rotate(144 180 180)"/>
+<use href="#petal" transform="rotate(162 180 180)"/>
+<use href="#petal" transform="rotate(180 180 180)"/>
+<use href="#petal" transform="rotate(198 180 180)"/>
+<use href="#petal" transform="rotate(216 180 180)"/>
+<use href="#petal" transform="rotate(234 180 180)"/>
+<use href="#petal" transform="rotate(252 180 180)"/>
+<use href="#petal" transform="rotate(270 180 180)"/>
+<use href="#petal" transform="rotate(288 180 180)"/>
+<use href="#petal" transform="rotate(306 180 180)"/>
+<use href="#petal" transform="rotate(324 180 180)"/>
+<use href="#petal" transform="rotate(342 180 180)"/>
+</svg>

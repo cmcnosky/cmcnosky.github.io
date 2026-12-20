@@ -38,3 +38,11 @@ For a menu refresh, check each section in menu.html against the location menu, i
 - Create a group request for a future date. Confirm that past dates fail and editing the headcount invalidates the draft. Review the draft locally without sending.
 - Try break-even, a one-cent loss and a negative operating contribution. Print with blank fields and verify that financial entries are excluded.
 - Inspect the public folder before release. Keep real customer information, operating records and credentials out of it.
+
+## Updating shared links
+
+Run `python refresh_previews.py` with Python Playwright and Chromium from the clean project directory before publishing. The renderer uses the three real page headings, typography and photographs. It reads local assets only. Publish all three HTML files and the three generated JPEGs together. To verify the release, run `python refresh_previews.py --check`.
+
+The renderer derives a version from the contents of the Karmma project. Any change to the source updates all three page, stylesheet, script and preview URLs. The Share controls use those URLs and never include guest input or manager figures. Use a fresh Share link when posting an update. A service may retain its preview for older messages.
+
+The emblem, martini and Order Online sign share a three-second light cycle. Reduced motion and Pause glow leave the links fully usable. Keep the pickup labels in the large and compact layouts and check the actual Toast URL after any provider change. The guest gallery uses only the six original restaurant photographs.
