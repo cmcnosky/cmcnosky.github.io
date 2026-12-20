@@ -27,3 +27,12 @@ document.addEventListener("click", e => {
 document.addEventListener("focusin", e => {
   if (!mobileNav.hidden && !e.target.closest(".mast")) setNav(false);
 });
+
+const quick = one(".quick");
+const mainActions = one(".guest .pitch .actions");
+if (mainActions && quick && "IntersectionObserver" in window) {
+  const dock = new IntersectionObserver(([entry]) => {
+    quick.hidden = entry.boundingClientRect.bottom > 0;
+  });
+  dock.observe(mainActions);
+}

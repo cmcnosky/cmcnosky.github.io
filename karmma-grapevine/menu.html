@@ -26,9 +26,9 @@
   <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="design.css?v=2">
-  <script defer src="common.js?v=2" onerror="document.documentElement.classList.add('static')"></script>
-  <script defer src="menu.js?v=2"></script>
+  <link rel="stylesheet" href="design.css?v=3">
+  <script defer src="common.js?v=3" onerror="document.documentElement.classList.add('static')"></script>
+  <script defer src="menu.js?v=3" onerror="document.documentElement.classList.add('static')"></script>
 </head>
 <body class="menu">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,34 +44,37 @@
   <clipPath id="brass" clipPathUnits="objectBoundingBox"><path transform="scale(.001388889)" d="M4 356Q4 215 162 109Q171 83 209 65Q260 41 316 46Q354 49 379 60Q474 64 539 101Q608 121 613 164Q719 250 715 369C709 521 558 661 355 661C161 661 4 511 4 356Z"/></clipPath>
   <filter id="clarity" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -0.16 0 -0.16 1.64 -0.16 0 -0.16 0" preserveAlpha="true"/></filter>
 </svg>
-<div class="preview"><span>Independent Cleargrain concept</span><a href="https://www.karmmankocktails.com/grapevine/">Official restaurant site <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a></div>
+<div class="preview"><span>Independent Cleargrain concept</span><a href="https://www.karmmankocktails.com/grapevine/">Official site <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a></div>
 <header class="mast">
   <div class="wrap mast-row">
-    <a class="wordmark" href="guest.html"><img src="assets/mark.svg" alt="" width="54" height="51"><span>Karmma <i>&amp;</i> Kocktails<small>Grapevine &nbsp; · &nbsp; Texas</small></span></a>
+    <a class="wordmark" href="guest.html"><img src="assets/mark.svg" alt="" width="54" height="51"><span>Karmma <i>&amp;</i> Kocktails<small>By Teatro <span>·</span> Grapevine, TX</small></span></a>
     <nav aria-label="Main"><a href="menu.html" aria-current="page">Menu</a><a href="guest.html#happy-hour">Happy hour</a><a href="guest.html#groups">Groups</a><a href="guest.html#visit">Hours &amp; directions</a></nav>
     <a class="btn small" href="https://www.google.com/maps/reserve/v/dine/c/d2eosVQaoB0?hl=en-US">Reserve <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a>
-    
     <button class="hamb" aria-controls="drop" aria-expanded="false" aria-label="Open navigation" hidden><span></span><span></span></button>
   </div>
-  <nav class="drop wrap" id="drop" aria-label="Mobile" hidden><a href="menu.html" aria-current="page">Menu</a><a href="guest.html#happy-hour">Happy hour</a><a href="guest.html#groups">Groups</a><a href="guest.html#visit">Hours &amp; directions</a><a href="https://order.toasttab.com/online/teatro-karma-kocktails-120-s-main-st-suite-50">Order pickup on Toast <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a></nav>
+  <nav class="drop wrap" id="drop" aria-label="Mobile" hidden><a href="menu.html" aria-current="page">Menu</a><a href="guest.html#happy-hour">Happy hour</a><a href="guest.html#groups">Groups</a><a href="guest.html#visit">Hours &amp; directions</a><a href="https://www.google.com/maps/reserve/v/dine/c/d2eosVQaoB0?hl=en-US">Reserve a table <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a><a href="https://order.toasttab.com/online/teatro-karma-kocktails-120-s-main-st-suite-50">Order pickup on Toast <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a></nav>
 </header>
 <main id="main">
 <section class="wine menu-intro">
   <div class="wrap">
-    <div><p class="kicker">Main Street · Grapevine</p><h1>The <em>menu.</em></h1><p class="menu-lede">Dine in on Main Street or pick up at 120 S Main, Suite 50.</p>
-    <div class="actions"><a class="btn small" href="https://order.toasttab.com/online/teatro-karma-kocktails-120-s-main-st-suite-50">Order pickup on Toast <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a><a class="text-link" href="https://www.google.com/maps/reserve/v/dine/c/d2eosVQaoB0?hl=en-US">Reserve a table <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a></div></div>
+    <div><p class="kicker">Grapevine · Dine-in</p><h1>The <em>menu.</em></h1></div>
+    <a class="menu-feature" href="#sekuwa-set"><span>Sekuwa Set <svg class="ico right" aria-hidden="true"><use href="#right"/></svg></span><small>Chicken $22 &nbsp; · &nbsp; Lamb $24</small></a>
     <div class="frame"><img class="dish sekuwa" src="assets/sekuwa-set.webp" width="780" height="584" alt="Flame-grilled sekuwa, beaten rice and Nepali sides"></div>
   </div>
 </section>
-<section class="finder wrap" id="browse" aria-label="Menu search">
+<nav class="quick" aria-label="Dining shortcuts">
+  <div class="wrap"><a href="#browse"><svg class="ico search" aria-hidden="true"><use href="#search"/></svg> Search</a><a href="https://www.google.com/maps/reserve/v/dine/c/d2eosVQaoB0?hl=en-US">Reserve <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a><a href="https://order.toasttab.com/online/teatro-karma-kocktails-120-s-main-st-suite-50">Order pickup <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a></div>
+</nav>
+<section class="finder wrap" id="browse" aria-label="Menu search" tabindex="-1">
   <div class="tools" hidden>
     <div class="fields"><label class="lookup"><svg class="ico search" aria-hidden="true"><use href="#search"/></svg> <span class="sr">Search menu</span><input type="search" id="searchbox" placeholder="Try momos, paneer or $9"></label>
     <label><span class="sr">Browse by category</span><select id="category"><option value="">All categories</option><option value="veg-appetizers">Vegetarian Appetizers</option><option value="nonveg-appetizers">Non-Vegetarian Appetizers</option><option value="chaat">Chaat &amp; Munchies</option><option value="himalayan">Himalayan Delights</option><option value="momo">Momo (Dumplings)</option><option value="specials">Karma's Specials</option><option value="tandoori">Tandoori &amp; Sekuwa</option><option value="veg-entrees">Vegetarian Entrées</option><option value="nonveg-entrees">Non-Vegetarian Entrées</option><option value="biryani">Biryani</option><option value="rice-noodles">Fried Rice &amp; Noodles</option><option value="wings">Wings (5 pcs)</option><option value="breads">Naan &amp; Breads</option><option value="kids">Kids</option><option value="desserts">Desserts</option><option value="drinks">Non-Alcoholic Drinks</option><option value="happy-hour">Happy Hour</option><option value="cocktails">Cocktails</option><option value="wine">Wine</option><option value="beer-shots">Beer &amp; Shots</option><option value="bar-snacks">Bar Snacks</option></select></label></div>
-    <div class="filters" role="group" aria-label="Quick filters"><button data-type="all" aria-pressed="true">All</button><button data-type="hour" aria-pressed="false">Happy hour</button><button data-type="veg" aria-pressed="false">Vegetarian options</button><button data-type="bar" aria-pressed="false">Bar</button><button data-type="soft" aria-pressed="false">Alcohol-free drinks</button></div>
+    <div class="filters" role="group" aria-label="Quick filters"><button data-type="all" aria-pressed="true">All</button><button data-type="hour" aria-pressed="false">Happy hour</button><button data-type="veg" aria-pressed="false">Vegetarian</button><button data-type="bar" aria-pressed="false">Bar</button><button data-type="soft" aria-pressed="false">Alcohol-free</button></div>
     <div class="result-row"><span id="count" role="status"></span><button id="clear">Reset menu</button></div>
   </div>
-  <p class="fine">Dine-in prices can change. Some dishes offer both meat and vegetable options. Check the <a href="https://www.karmmankocktails.com/menu/grapevine/">current restaurant menu</a> and tell your server about allergies. Toast shows pickup prices.</p>
+  <p class="fine"><a href="https://www.karmmankocktails.com/menu/grapevine/">Check current prices</a> or see <a href="https://order.toasttab.com/online/teatro-karma-kocktails-120-s-main-st-suite-50">pickup on Toast</a>. Tell your server about allergies.</p>
   <div id="menu-empty" hidden><h2>Looking for something else?</h2><p>Try a different spelling, clear the filters or check the <a href="https://www.karmmankocktails.com/menu/grapevine/">restaurant’s full menu</a>.</p></div>
+  <div id="selection" hidden><strong></strong><button type="button">See full menu <svg class="ico right" aria-hidden="true"><use href="#right"/></svg></button></div>
   <div id="sections">
     <section class="category" id="veg-appetizers">
       <h2>Vegetarian Appetizers</h2>
@@ -112,15 +115,15 @@
     <section class="category" id="himalayan">
       <h2>Himalayan Delights</h2>
       <ul>
-        <li data-veg><div>Himalayan Thakali Set<span class="veg">Vegetable option</span><small>Chicken $23 · Lamb $26 · Goat $26 · Vegetable $23 · Shrimp $26.99</small></div><strong>from $23</strong></li>
-        <li><div>Sekuwa Set<small>Chicken $22 · Lamb $24</small></div><strong>from $22</strong></li>
+        <li id="thakali-set" data-veg><div>Himalayan Thakali Set<span class="veg">Vegetable option</span><small>Chicken $23 · Lamb $26 · Goat $26 · Vegetable $23 · Shrimp $26.99</small></div><strong>from $23</strong></li>
+        <li id="sekuwa-set"><div>Sekuwa Set<small>Chicken $22 · Lamb $24</small></div><strong>from $22</strong></li>
         <li><div>Choila Set<small>Chicken $22 · Lamb $24</small></div><strong>from $22</strong></li>
       </ul>
     </section>
     <section class="category" id="momo">
       <h2>Momo (Dumplings)</h2><p class="note">Chicken or vegetable filling.</p>
       <ul>
-        <li data-veg><div>Steam Momo<span class="veg">Vegetable option</span><small>Chicken or vegetable</small></div><strong>$14</strong></li>
+        <li id="steamed-momo" data-veg><div>Steam Momo<span class="veg">Vegetable option</span><small>Chicken or vegetable</small></div><strong>$14</strong></li>
         <li data-veg><div>Jhol Momo<span class="veg">Vegetable option</span><small>Chicken or vegetable</small></div><strong>$15</strong></li>
         <li data-veg><div>Fried Momo<span class="veg">Vegetable option</span><small>Chicken or vegetable</small></div><strong>$14</strong></li>
         <li data-veg><div>Chilli Momo<span class="veg">Vegetable option</span><small>Chicken or vegetable</small></div><strong>$15</strong></li>
@@ -168,7 +171,7 @@
     <section class="category" id="nonveg-entrees">
       <h2>Non-Vegetarian Entrées</h2><p class="note">Served with basmati rice.</p>
       <ul>
-        <li><div>Butter Chicken</div><strong>$21</strong></li>
+        <li id="butter-chicken"><div>Butter Chicken</div><strong>$21</strong></li>
         <li><div>Chicken Tikka Masala</div><strong>$21</strong></li>
         <li><div>Rogan Josh</div><strong>$23</strong></li>
         <li><div>Egg Masala</div><strong>$18.99</strong></li>
@@ -346,10 +349,9 @@
     </section>
   </div>
   <div class="actions"><a class="btn dark" href="https://order.toasttab.com/online/teatro-karma-kocktails-120-s-main-st-suite-50">Order Grapevine pickup <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a><a class="under" href="guest.html#groups">Plan a group dinner <svg class="ico right" aria-hidden="true"><use href="#right"/></svg></a></div>
-  <a id="top" href="#browse" hidden aria-label="Back to menu search"><svg class="ico down" aria-hidden="true"><use href="#down"/></svg></a>
 </section>
 </main>
-<footer><div class="wrap"><div class="foot-top"><a class="wordmark" href="guest.html"><img src="assets/mark.svg" alt="" width="50" height="48"><span>Karmma <i>&amp;</i> Kocktails<small>Grapevine &nbsp; · &nbsp; Texas</small></span></a>
+<footer><div class="wrap"><div class="foot-top"><a class="wordmark" href="guest.html"><img src="assets/mark.svg" alt="" width="50" height="48"><span>Karmma <i>&amp;</i> Kocktails<small>By Teatro <span>·</span> Grapevine, TX</small></span></a>
 <div class="flinks"><a href="guest.html">Grapevine home</a><a href="https://www.karmmankocktails.com/catering/">Catering</a><a href="https://www.karmmankocktails.com/grapevine/">Official site <svg class="ico out" aria-hidden="true"><use href="#out"/></svg></a></div></div>
 <div class="credits"><span>Independent concept by Chris McNosky · Cleargrain</span><span>Photography and menu information from <a href="https://www.karmmankocktails.com/menu/grapevine/">Karmma &amp; Kocktails</a>.</span></div></div></footer>
 </body></html>

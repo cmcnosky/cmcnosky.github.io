@@ -2,85 +2,120 @@
 const controls = one(".tools");
 const query = one("#searchbox");
 const category = one("#category");
-const filters = [...document.querySelectorAll("[data-type]")];
-const fold = text => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-  .replace(/momos/g,"momo").replace(/steamed/g,"steam").replace(/chili\b/g,"chilli")
-  .replace(/martinis?\b/g,"tini").replace(/\s+/g," ").trim();
-const groups = [...document.querySelectorAll(".category")].map(el => ({
-  el, id: el.id, rows: [...el.querySelectorAll("li")].map(li => ({
-    li, text: fold(li.textContent + " " + el.querySelector("h2").textContent.replace("Non-Vegetarian", "nonveg") + (el.id==="momo" ? " dumplings chicken vegetable" : ""))
-  }))
-}));
-let mode = "all";
-// A shared category link should work with HTML anchors even without JS.
-function readCategory() {
-  const id = location.hash.slice(1);
-  const matched = groups.some(group => group.id === id);
-  if (!matched) return;
-  mode = id === "happy-hour" ? "hour" : "all";
-  category.value = mode === "hour" ? "" : id;
-  query.value = "";
+const filters = [...controls.querySelectorAll("[data-type]")];
+const selection = one("#selection");
+const fold = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/\bmomos\b/g,"momo").replace(/\bsteamed\b/g,"steam").replace(/\bchili\b/g,"chilli")
+  .replace(/\bmartinis?\b/g,"tini").replace(/\bveggies?\b/g,"veg").replace(/\s+/g," ").trim();
+
+// Index the priced options separately. Add-ons are never the dish price.
+function indexItem(li, group) {
+  const name = fold(li.querySelector("div").firstChild.textContent + " " + group);
+  const note = fold(li.querySelector("small")?.textContent || "");
+  const label = li.querySelector("strong").textContent;
+  const veg = li.hasAttribute("data-veg");
+  const variants = label.startsWith("from ") ? note.split(" · ").map(part => {
+    const option = part.split("$")[0].trim();
+    return {text:name+" "+option, price:Number(part.split("$")[1]), veg:veg && (!note.includes("veg") || /\bveg(etable)?\b/.test(option))};
+  }) : [{text:name+" "+note,price:Number(label.slice(1)),veg}];
+  return {li, variants};
 }
-readCategory();
-window.addEventListener("hashchange", () => {
-  if (location.hash === "#browse") return;
-  readCategory();
-  showMenu();
+const groups = [...document.querySelectorAll(".category")].map(el => {
+  const heading = el.querySelector("h2").textContent.replace("Non-Vegetarian","nonveg");
+  return {el, id:el.id, rows:[...el.querySelectorAll("li")].map(li=>indexItem(li,heading))};
 });
+let mode = "all";
+let linked = false;
+
+function matches(item, terms, prices, veg) {
+  return (!veg || item.veg) && prices.every(price => item.price === price) &&
+    terms.every(term => term === "glass" ? /\bglass\b/.test(item.text) : item.text.includes(term));
+}
 function showMenu() {
   const request = fold(query.value);
-  const wantsVeg = /\b(veg|vegetarian|vegetable)\b/.test(request) && !/\bnon[ -]?veg/.test(request);
-  const prices = request.match(/\$\d+(?:\.\d{1,2})?/g) || [];
-  const terms = request.replace(/\$\d+(?:\.\d{1,2})?/g, "").replace(/\bnon[ -]?veg(etarian)?\b/g, "nonveg")
-    .replace(/\b(veg|vegetarian|vegetable)( options?)?\b/g, "").trim().split(" ");
+  const veg = mode === "veg" || (/\b(veg|vegetarian|vegetable)\b/.test(request) && !/\bnon[ -]?veg/.test(request));
+  const prices = [...request.matchAll(/\$\s*(\d+(?:\.\d+)?)/g)].map(m=>Number(m[1]));
+  const terms = request.replace(/\$\s*\d+(?:\.\d+)?/g," ").replace(/\bnon[ -]?veg(etarian)?\b/g,"nonveg")
+    .replace(/\b(veg|vegetarian|vegetable)( options?)?\b/g,"").trim().split(/\s+/);
   let total = 0;
-  filters.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.type === mode)));
+  filters.forEach(b => b.setAttribute("aria-pressed",String(b.dataset.type === mode)));
   for (const {el,id,rows} of groups) {
-    const matchesGroup = (!category.value || id === category.value) && (
+    const visible = (!category.value || id === category.value) && (
       mode === "all" || mode === "veg" ||
       (mode === "hour" && id === "happy-hour") ||
       (mode === "bar" && ["wine","cocktails","beer-shots","bar-snacks"].includes(id)) ||
       (mode === "soft" && id === "drinks")
     );
     let shown = 0;
-    for (const {li,text} of rows) {
-      li.hidden = !matchesGroup || ((mode === "veg" || wantsVeg) && !li.hasAttribute("data-veg")) || !terms.every(item => text.includes(item)) ||
-        !prices.every(p => (text.match(/\$\d+(?:\.\d{1,2})?/g)||[]).some(v => Number(v.slice(1)) === Number(p.slice(1))));
+    for (const {li,variants} of rows) {
+      li.hidden = !visible || !variants.some(v=>matches(v,terms,prices,veg));
       if (!li.hidden) shown++;
     }
     el.hidden = !shown;
     total += shown;
   }
+  selection.hidden = !linked;
   one("#menu-empty").hidden = total > 0;
-  one("#count").textContent = total ? total + (total===1 ? " listing" : " listings") : "No matches. Try a different word or reset the menu.";
+  one("#count").textContent = total ? total + (total===1 ? " listing" : " listings") : "No matches";
+}
+function changeAnchor(id="") {
+  history.replaceState(null,"",location.href.split("#")[0]+(id ? "#"+id : ""));
+}
+function resetScope() {
+  category.value="";
+  linked=false;
+  mode="all";
+}
+function resetMenu(event) {
+  resetScope();
+  query.value="";
+  changeAnchor();
+  showMenu();
+  const focusTarget = event.currentTarget.id==="clear" ? query : one("#browse");
+  focusTarget.focus({preventScroll:true});
+  one("#browse").scrollIntoView();
+}
+function openLink() {
+  const target = document.getElementById(location.hash.slice(1));
+  const group = target?.closest(".category");
+  if (!group) return;
+  resetScope();
+  query.value="";
+  linked=true;
+  if (group.id==="happy-hour") mode="hour";
+  else category.value=group.id;
+  selection.querySelector("strong").textContent="Dine-in prices";
+  showMenu();
+  // Position the category controls above the price on direct links.
+  requestAnimationFrame(()=>selection.scrollIntoView({behavior:"instant"}));
 }
 controls.hidden = false;
-query.addEventListener("input", showMenu);
-function cancelAnchor() {
-  if (location.hash) history.replaceState(null, "", location.href.split("#")[0]);
-}
+query.addEventListener("input", () => {
+  if (linked) {
+    resetScope();
+    changeAnchor();
+  }
+  showMenu();
+});
 filters.forEach(btn => btn.addEventListener("click", () => {
-  cancelAnchor();
-  category.value = "";
-  mode = btn.dataset.type;
-  if (mode === "hour") history.replaceState(null, "", "#happy-hour");
+  resetScope();
+  mode=btn.dataset.type;
+  changeAnchor(mode==="hour" ? "happy-hour" : "");
   showMenu();
 }));
 category.addEventListener("change", () => {
-  cancelAnchor();
-  mode = "all";
-  if (category.value) history.replaceState(null, "", "#" + category.value);
+  linked=false;
+  mode="all";
+  changeAnchor(category.value);
   showMenu();
 });
-one("#clear").addEventListener("click", () => {
-  cancelAnchor();
-  query.value = category.value = "";
-  mode = "all";
-  showMenu();
-  query.focus();
+one("#clear").addEventListener("click", resetMenu);
+selection.querySelector("button").addEventListener("click",resetMenu);
+one(".quick a").addEventListener("click",e=>{
+  e.preventDefault();
+  query.focus({preventScroll:true});
+  one("#browse").scrollIntoView();
 });
-const backTop = one("#top");
-function scrollButton() { backTop.hidden = window.scrollY < 530; }
-window.addEventListener("scroll", scrollButton, {passive:true});
 showMenu();
-scrollButton();
+window.addEventListener("hashchange",openLink);
+window.addEventListener("load",openLink,{once:true});

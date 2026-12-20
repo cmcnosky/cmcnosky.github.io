@@ -21,22 +21,26 @@ function schedule(value) {
   const n = date.getUTCDay();
   return { label: longDate.format(date), late: n === 5 || n === 6, deal: n >= 1 && n <= 4, open: n === 0 ? "Noon" : "11 AM" };
 }
+function say(node, text) {
+  if (node.textContent !== text) node.textContent = text;
+}
 function streetHours() {
   const now = grapevineNow();
   const s = schedule(now.date);
   const n = new Date(now.date + "T12:00:00Z").getUTCDay();
   // Only Saturday and Sunday inherit service from the preceding night.
   const overnight = (n === 6 || n === 0) && now.minute < 120;
-  one("#today").textContent = overnight ? "Late hours to 2 AM · Today from " + s.open :
-    "Today · " + s.open + " – " + (s.late ? "2 AM next day" : "midnight");
+  say(one("#today"), overnight ? "Late hours to 2 AM · Today from " + s.open :
+    "Today · " + s.open + " – " + (s.late ? "2 AM next day" : "midnight"));
 }
 function visit() {
   streetHours();
   const out = one("#answer");
   const heading = one("#occasion-day");
-  heading.textContent = "Happy hour picks";
+
   if (!calendar.value || !calendar.validity.valid) {
-    out.textContent = "Choose today or a future date.";
+    say(heading, "Happy hour picks");
+    say(out, "Choose today or a future date.");
     return;
   }
   const s = schedule(calendar.value);
@@ -48,9 +52,9 @@ function visit() {
     offer.setUTCDate(offer.getUTCDate() + (8 - offer.getUTCDay()) % 7);
   }
   const when = offer.toLocaleDateString("en-US", {weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});
-  heading.textContent = (s.deal && !passed ? "Happy hour · " : "Next happy hour · ") + when;
-  out.textContent = s.label + " · " + s.open + (s.late ? " to 2 AM the next day." : " to midnight.") +
-    (passed ? " Happy hour ended at 7 PM." : s.deal ? " Happy hour runs 4–7 PM." : " No regular happy hour.");
+  say(heading, (s.deal && !passed ? "Happy hour · " : "Next happy hour · ") + when);
+  say(out, s.label + " · " + s.open + (s.late ? " to 2 AM the next day." : " to midnight.") +
+    (passed ? " Happy hour ended at 7 PM." : s.deal ? " Happy hour runs 4–7 PM." : " No regular happy hour."));
 }
 function populate() {
   const current = grapevineNow();
@@ -123,6 +127,7 @@ calendar.addEventListener("change", visit);
 populate();
 visit();
 planner.hidden = one("#calendar").hidden = false;
+one("#event-backup").hidden = true;
 let lastDay = grapevineNow().date;
 function refresh() {
   const now = grapevineNow();
