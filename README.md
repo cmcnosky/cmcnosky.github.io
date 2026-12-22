@@ -10,7 +10,7 @@ source code, tests, and evidence records.
 
 - **Read Shruti:** a released author website using Next.js, TypeScript, Cloudflare Workers, and D1.
 - **Stinger:** a Python CLI and reusable GitHub Actions workflow for evaluating AI coding-agent behavior against explicit integrity and safety criteria.
-- **Tokio contribution:** a Rust feature approved and merged upstream on October 21, 2026, resolving a five-year-old E-hard request. Conditional `select!` branches are filtered before storage and polling generation, with regression coverage and measured responses to maintainer review. [PR #8374](https://github.com/tokio-rs/tokio/pull/8374) records the implementation, tests, approval, and merge.
+- **Tokio contribution** · [Tokio 1.55.0](https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0) shipped on December 20, 2026 with support for conditional `select!` branches. The Rust library now omits disabled branches before it generates storage and polling code. [PR #8374](https://github.com/tokio-rs/tokio/pull/8374), submitted August 20 and merged October 21, 2026, resolved [a request from July 20, 2021](https://github.com/tokio-rs/tokio/issues/3974). The review includes regression tests and compiler measurements.
 - **Grafana contribution:** a merged ShortURL compatibility fix that uses the authenticated organization ID for non-Cloud response links, omits `orgId` in Grafana Cloud, and preserves configured application subpaths.
 - **WASP 2.0:** Rust/Python trading-system research with documented order-safety and readiness controls.
 
@@ -37,7 +37,7 @@ Review the rendered pages as well.
 | Path | Purpose |
 |---|---|
 | `index.html`, `style.css` | Main portfolio and its styles |
-| `why-hire/` | Career profile, three-page résumé with contribution evidence, and social-preview image |
+| `why-hire/` | Career profile, two one-page résumés, a two-page case study collection, a combined three-page PDF, and social-preview image |
 | `cleargrain/` | Cleargrain technical evidence briefs, methods, corrections, and supporting assets |
 | `scripts/check_site.py` | Static page-integrity checks |
 
