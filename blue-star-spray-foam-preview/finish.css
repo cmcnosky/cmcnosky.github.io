@@ -405,36 +405,60 @@ main .faq-list summary {
 main .faq-list details > div {padding-bottom: 16px}
 main .faq-section > div:first-child > .eyebrow {margin-bottom: 12px}
 main .closing p:not(.eyebrow) {margin-bottom: 16px}
-.site-footer {padding-top: clamp(24px, 2.55vw, 36px)}
-.site-footer .footer-top {padding-bottom: 22px}
-.site-footer .footer-top .eyebrow {margin: 0 0 9px}
-.site-footer .footer-top > div:first-child p {margin: 12px 0 0}
-.site-footer .footer-bottom {padding-block: 14px;align-items: center}
+/* Footer rows share one rhythm. Keep larger tap areas for touch devices. */
+.site-footer {padding-top: clamp(18px, 1.8vw, 26px)}
+.site-footer .footer-top {gap: 14px clamp(18px, 2vw, 32px);padding-bottom: 15px}
+.site-footer .footer-top .eyebrow {margin: 0 0 4px}
+.site-footer .footer-top > div:first-child p {margin: 9px 0 0;line-height: 1.45}
+.site-footer .footer-top > div > a:not(.brand) {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  line-height: 1.32;
+  margin: 0;
+  padding-block: 3px;
+  width: fit-content;
+  max-width: 100%;
+}
+.site-footer .footer-bottom {padding-block: 10px;align-items: center}
 .site-footer .footer-bottom a {white-space: nowrap}
 .site-footer .site-credit {margin-bottom: 0}
-@media (max-width: 960px) {
-  .site-footer .footer-top {gap: 20px 26px}
-  .site-footer .footer-top > div > a:not(.brand) {
-    display: flex;align-items: center;min-height: 44px;line-height: 1.36;margin: 0;padding-block: 6px;
-  }
+@media (min-width: 701px) and (max-width: 1050px) {
+  .site-footer .footer-top {grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr)}
+}
+@media (max-width: 700px), (any-pointer: coarse) {
+  .site-footer .footer-top > div > a:not(.brand) {min-height: 36px}
 }
 @media (max-width: 700px) {
   main .faq-section .faq-list {margin-top: 18px}
   main .faq-section {row-gap: 0}
   main .faq-list summary {min-height: 54px;padding-block: 12px}
-  .site-footer .footer-top {grid-template-columns: repeat(2, minmax(0, 1fr));gap: 14px 18px;padding-bottom: 14px}
-  .site-footer .footer-top > div:first-child,
-  .site-footer .footer-top > div:nth-child(2) {grid-column: 1/-1}
-  .site-footer .footer-top > div + div {border-top: 1px solid #45616b;padding-top: 14px}
-  .site-footer .footer-top .eyebrow {margin-bottom: 4px;display: block}
-  .site-footer .footer-top > div:nth-child(n+3) {display: grid;align-content: start}
-  .site-footer .footer-bottom {display: grid;grid-template-columns: 1fr auto;gap: 6px 10px;padding-block: 12px}
+  .site-footer .footer-top {grid-template-columns: repeat(2, minmax(0, 1fr));gap: 10px 14px;padding-bottom: 10px}
+  .site-footer .footer-top > div + div {margin-top: 0}
+  .site-footer .footer-bottom {display: grid;grid-template-columns: 1fr auto;gap: 4px 10px;padding-block: 8px}
   .site-footer .footer-bottom > span:nth-child(2) {grid-column: 1/-1;max-width: none}
   .site-footer .footer-bottom > a {display: flex;align-items: center;min-height: 44px}
 }
 
-@media (max-width: 365px) {
-  .site-footer .footer-top > div:nth-child(n+3) .eyebrow {min-height: 2.9em}
+@media (max-width: 620px) {
+  .site-footer .footer-top > div:first-child,
+  .site-footer .footer-top > div:nth-child(2) {grid-column: 1/-1}
+  .site-footer .footer-top > div + div {border-top: 1px solid #45616b;padding-top: 10px}
+  .site-footer .footer-top .eyebrow {margin-bottom: 2px}
+  .site-footer .footer-top > div:nth-child(n+3) {display: grid;align-content: start}
+  /* Keep corresponding links aligned if a label wraps on a narrow screen. */
+  @supports (grid-template-rows: subgrid) {
+    .site-footer .footer-top > div:nth-child(n+3) {
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}
+@supports not (grid-template-rows: subgrid) {
+  @media (max-width: 365px) {
+    .site-footer .footer-top > div:nth-child(n+3) .eyebrow {min-height: 2.9em}
+  }
 }
 
 /* A fine drafting grid and a rim for the project photographs. */
