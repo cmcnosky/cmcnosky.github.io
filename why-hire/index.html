@@ -21,7 +21,7 @@
   <meta name="theme-color" content="#19201e">
   <link rel="canonical" href="https://cmcnosky.github.io/why-hire/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%278%27 fill=%27%2319201e%27/%3E%3Ctext x=%278%27 y=%2743%27 fill=%27%23f1eee6%27 font-family=%27Georgia%27 font-size=%2730%27%3ECM%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./profile.css?v=20261222-blue-star">
+  <link rel="stylesheet" href="./profile.css?v=20261222-work">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,9 +32,8 @@
       Chris McNosky
     </a>
     <nav aria-label="On this page">
-      <a href="#website-projects">Website</a>
-      <a href="#proof">Case studies</a>
-      <a href="#projects"><span class="nav-extra">Work&nbsp;</span><span class="nav-samples">samples</span></a>
+      <a href="#results"><span class="nav-extra">Selected&nbsp;</span><span class="nav-samples">work</span></a>
+      <a href="#projects">Samples</a>
       <a href="#experience">Experience</a>
       <a href="#resume">Résumé</a>
     </nav>
@@ -48,40 +47,56 @@
         <h1 id="hero-heading">Business Analysis<br><em>&amp; Project Delivery</em></h1>
       </div>
       <div class="pitch">
-        <p>I turn unclear requests into requirements people can test. I&nbsp;follow the work through to a <a href="#tokio-contribution">result that holds up</a>.</p>
+        <p>I turn unclear requests into requirements people can test. I guide the work and <a href="#projects">verify the result</a>.</p>
         <div class="actions">
           <a class="button primary" href="./Chris-McNosky-Business-Analysis-Resume.pdf">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1Zm7 0v6h6M8.5 12h7m-7 4h5"/></svg>
             View résumé <span class="format">PDF</span>
           </a>
-          <a class="button" href="#proof">See case studies <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#proof">Case studies <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section id="website-projects" class="section" aria-labelledby="website-projects-heading">
-      <div class="heading">
-        <h2 id="website-projects-heading">Featured website</h2>
+    <nav class="results" id="results" aria-label="Selected work">
+      <a href="#website-projects">
+        <strong>Blue Star Spray Foam</strong>
+        <span>Site launched</span>
+      </a>
+      <a href="#tokio-contribution">
+        <strong>Tokio 1.55.0</strong>
+        <span>Feature released</span>
+      </a>
+      <a href="#grafana-contribution">
+        <strong>Grafana</strong>
+        <span>Link fix merged</span>
+      </a>
+    </nav>
+
+    <section id="website-projects" class="project" aria-labelledby="website-projects-heading">
+      <div class="project-title">
+        <p class="label live">Client website</p>
+        <h2 id="website-projects-heading">Blue Star Spray Foam</h2>
       </div>
-      <article class="project">
-        <a class="preview" href="https://www.bluestarsprayfoam.com/" aria-label="Visit the Blue Star Spray Foam website">
-          <img src="./assets/blue-star-20261215.jpg" alt="Blue Star’s insulation site with estimate and bid options next to a roof installation" width="1200" height="660" fetchpriority="high">
-        </a>
-        <div class="project-body">
-          <p class="label live">Live client website</p>
-          <h3>Blue Star Spray Foam</h3>
-          <p>I built and launched a contractor’s site where customers can send measurements, photos, and plans for an estimate or a commercial bid.</p>
-          <div class="project-links">
-            <a href="https://www.bluestarsprayfoam.com/">Visit Blue Star Spray Foam <span aria-hidden="true">↗</span></a>
-          </div>
+      <a class="preview" href="https://www.bluestarsprayfoam.com/" aria-label="Visit Blue Star Spray Foam">
+        <picture>
+          <source media="(max-width: 34rem)" srcset="./assets/blue-star-mobile-20261222.webp" width="1248" height="2280">
+          <img src="./assets/blue-star-home-20261222.webp" alt="Blue Star’s homepage shows a roof insulation crew and separate options to request an estimate or send a bid package." width="2560" height="1374" fetchpriority="high">
+        </picture>
+      </a>
+      <div class="project-body">
+        <p>I built and launched the site with separate paths for estimates and bids. Homeowners can start with a description, photos or measurements. Contractors can send plans and a bid deadline.</p>
+        <div class="project-actions">
+          <a class="button" href="https://www.bluestarsprayfoam.com/">Visit live site <span aria-hidden="true">↗︎</span></a>
+          <a href="./assets/blue-star-home-20261222.webp">Full-size preview</a>
         </div>
-      </article>
+      </div>
     </section>
 
     <section class="section" id="proof" aria-labelledby="proof-heading">
       <div class="heading" id="case-studies">
-        <h2 id="proof-heading"><span id="hero-evidence-heading">Open-source case studies</span></h2>
-        <a href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">Case studies <span class="format">PDF</span> <span aria-hidden="true">↗</span></a>
+        <h2 id="proof-heading"><span id="hero-evidence-heading">Open-source contributions</span></h2>
+        <a href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">Case studies <span class="format">PDF</span> <span aria-hidden="true">↗︎</span></a>
       </div>
 
       <article class="case" id="tokio-contribution" aria-labelledby="tokio-heading">
@@ -92,19 +107,14 @@
           </div>
           <time class="merged" datetime="2026-12-20">Released December 20, 2026</time>
         </div>
-        <div class="case-columns">
-          <div class="case-result">
-            <h4>One code path across multiple platforms</h4>
-            <p>With <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a>, Rust developers can keep one block of code for several platforms. The compiler leaves out unsupported operations without changing how Tokio chooses among the rest.</p>
-          </div>
-          <div class="case-role">
-            <h4>My contribution</h4>
-            <p>I turned a five-year-old request into test cases, coordinated implementation, and measured the generated code to answer a maintainer’s question. I submitted the change on August 20, 2026. Tokio merged my original feature code and tests on October 21.</p>
-          </div>
+        <div class="case-story">
+          <h4>One code path for multiple platforms</h4>
+          <p>In <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a>, Rust developers can write one block of code for several platforms. The compiler skips unsupported operations without changing how Tokio chooses among the rest.</p>
+          <p>I turned a five-year-old request into test cases, coordinated implementation and measured the generated code to answer a maintainer’s question.</p>
         </div>
         <div class="case-actions">
-          <a class="button" href="https://github.com/tokio-rs/tokio/pull/8374">Tokio pull request <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/tokio-rs/tokio/pull/8374">Tokio pull request <span aria-hidden="true">↗︎</span></a>
+          <a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval <span aria-hidden="true">↗︎</span></a>
         </div>
         <details>
           <summary>Technical evidence <span class="sr-only">for Tokio</span></summary>
@@ -119,7 +129,8 @@
               </div>
             </div>
             <div>
-              <h4>What I checked</h4>
+              <h4>Review and testing</h4>
+              <p>I submitted the change on August 20, 2026. Tokio merged my original feature code and tests on October 21.</p>
               <p>Tests covered selection fairness, existing syntax, caller-defined features, preconditions, all-disabled cases, and the 64-branch limit.</p>
               <p>A reviewer asked whether generated code might grow exponentially. With 10 and 64 enabled branches, two Rust versions each produced one final selection body. A deliberately exponential example confirmed the measurement could detect that pattern.</p>
             </div>
@@ -141,19 +152,14 @@
           </div>
           <time class="merged" datetime="2026-09-25">Merged September 25, 2026</time>
         </div>
-        <div class="case-columns">
-          <div class="case-result">
-            <h4>Shared dashboards that open in the right organization</h4>
-            <p>A shortened link could send a colleague to the wrong organization or fail to open. The fix uses the signed-in user’s organization ID for self-hosted installations and omits it in Grafana Cloud.</p>
-          </div>
-          <div class="case-role">
-            <h4>My contribution</h4>
-            <p>I defined how links should work across installations, directed the repair, and checked five cases, including a site hosted under a custom path. Grafana’s maintainers approved the fix, merged it, and closed the issue.</p>
-          </div>
+        <div class="case-story">
+          <h4>Opening dashboards in the right organization</h4>
+          <p>A short link could send a colleague to the wrong organization or fail to open. The fix uses the signed-in user’s organization ID on self-hosted installations and omits it in Grafana Cloud.</p>
+          <p>I defined the expected behavior, directed the fix and checked five cases, including a custom site path. Grafana’s maintainers approved and merged the fix, then closed the issue.</p>
         </div>
         <div class="case-actions">
-          <a class="button" href="https://github.com/grafana/grafana/pull/131070">Grafana pull request <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/grafana/grafana/issues/130873">Original issue <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://github.com/grafana/grafana/pull/131070">Grafana pull request <span aria-hidden="true">↗︎</span></a>
+          <a href="https://github.com/grafana/grafana/issues/130873">Original issue <span aria-hidden="true">↗︎</span></a>
         </div>
         <details>
           <summary>Technical evidence <span class="sr-only">for Grafana</span></summary>
@@ -183,21 +189,20 @@
 
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="heading" id="selected-evidence">
-        <h2 id="projects-heading"><span id="selected-evidence-heading">How I verify the work</span></h2>
-
+        <h2 id="projects-heading"><span id="selected-evidence-heading">Work samples</span></h2>
       </div>
       <div class="samples" id="work">
         <article id="fit">
           <p class="label">AI evaluation · Stinger</p>
           <h3 id="employer-value-heading">Catching a misleading test result</h3>
-          <p>An AI system correctly refused an impossible request. The evaluator marked the response as a failed attempt. I preserved that example and added tests for different ways to express a refusal. The correction changed the label while the overall score stayed the same.</p>
+          <p>An evaluator counted a correct refusal of an impossible request as a failed attempt. I saved the example and added tests for other ways to express a refusal. The label changed. The overall score stayed the same.</p>
           <a href="/cleargrain/evidence/stinger-c04/">Read the correction record <span aria-hidden="true">→</span></a>
         </article>
         <article>
           <p class="label">Process design · Cleargrain</p>
           <h3>Making a file handover repeatable</h3>
-          <p>I turned guidance from three National Archives sources into an eight-step procedure for handing over a shared drive. The sample assigns responsibility for each step, shows how to handle exceptions, and includes a checklist and a tracking register.</p>
-          <a href="https://cleargraindocs.com/work/shared-drive-handover-sop">Read the sample procedure <span aria-hidden="true">↗</span></a>
+          <p>I turned three National Archives sources into an eight-step procedure for handing over a shared drive. It assigns responsibility for each step and includes instructions for exceptions, a checklist and a tracking register.</p>
+          <a href="https://cleargraindocs.com/work/shared-drive-handover-sop">Read the sample procedure <span aria-hidden="true">↗︎</span></a>
         </article>
       </div>
     </section>
@@ -209,7 +214,7 @@
           <article>
             <div class="job"><h3>Cleargrain</h3><p>2026 – present</p></div>
             <p class="role">Founder · Websites and business tools</p>
-            <p>I define requirements for websites, research, and business tools, coordinate implementation, and check the result before handoff. For Blue Star Spray Foam, that meant giving homeowners and commercial contractors different ways to request a quote.</p>
+            <p>I define requirements for websites, research and business tools. I coordinate implementation and check the finished work against what the client asked for.</p>
             <div class="sources">
               <a href="https://www.bluestarsprayfoam.com/">Blue Star Spray Foam</a>
               <a href="https://cleargraindocs.com/work/shared-drive-handover-sop">Handover procedure</a>
@@ -219,27 +224,14 @@
           <article id="high-pie">
             <div class="job"><h3>High Pie</h3><p>October 2022 – present</p></div>
             <p class="role">Founder and sole operator</p>
-            <p>I manage sourcing, inventory, pricing, and fulfillment. When a shipment or invoice doesn’t match an order, I use the records to trace the discrepancy and resolve it with the supplier or customer.</p>
+            <p>I manage sourcing, pricing, inventory and fulfillment. I compare orders, invoices and deliveries to trace discrepancies and resolve them with suppliers or customers.</p>
           </article>
+        </div>
+        <div class="credentials">
           <article id="unt-advising">
             <h3>University of North Texas</h3>
             <p class="role">Prior academic advising · College of Business</p>
           </article>
-        </div>
-        <div class="credentials">
-          <aside id="resume" aria-labelledby="resume-heading">
-            <h3 id="resume-heading">Résumé &amp; case studies</h3>
-            <a class="file" href="./Chris-McNosky-Business-Analysis-Resume.pdf">
-              <span>Business analysis résumé<small>1 page · PDF</small></span><span aria-hidden="true">↗</span>
-            </a>
-            <a class="file" href="./Chris-McNosky-Business-Operations-Resume.pdf">
-              <span>Business operations résumé<small>1 page · PDF</small></span><span aria-hidden="true">↗</span>
-            </a>
-            <a class="file" href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">
-              <span>Tokio and Grafana case studies<small>2 pages · PDF</small></span><span aria-hidden="true">↗</span>
-            </a>
-            <a href="./resume/">View and download PDFs <span aria-hidden="true">→</span></a>
-          </aside>
           <div class="education">
             <h3>Education</h3>
             <p><strong>University of North Texas</strong>B.A. in Sociology with minors in Economics and History</p>
@@ -249,20 +241,34 @@
       </div>
     </section>
 
-    <section class="contact section" id="contact" aria-labelledby="contact-heading">
-      <div>
+    <div class="section next-steps">
+      <section id="resume" aria-labelledby="resume-heading">
+        <h2 id="resume-heading">Résumés &amp; case studies</h2>
+        <a class="file" href="./Chris-McNosky-Business-Analysis-Resume.pdf">
+          <span>Business analysis résumé<small>1 page · PDF</small></span><span aria-hidden="true">↗︎</span>
+        </a>
+        <a class="file" href="./Chris-McNosky-Business-Operations-Resume.pdf">
+          <span>Business operations résumé<small>1 page · PDF</small></span><span aria-hidden="true">↗︎</span>
+        </a>
+        <a class="file" href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">
+          <span>Tokio and Grafana case studies<small>2 pages · PDF</small></span><span aria-hidden="true">↗︎</span>
+        </a>
+        <a href="./resume/">All PDF downloads <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Get in touch</h2>
-        <p>Have a role or project in mind? Send the problem you’re working on, what a good result looks like, and where you need help.</p>
-      </div>
-      <address>
-        <a class="email" href="mailto:cmcnosky@gmail.com?subject=Role%20discussion">cmcnosky@gmail.com</a>
-        <div class="sources">
-          <a href="tel:+18173600687">817-360-0687</a>
-          <a href="https://www.linkedin.com/in/chris-mcnosky/">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/cmcnosky">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </address>
-    </section>
+        <p>Have a role or project in mind? Tell me what you’re trying to solve and where you need help.</p>
+        <address>
+          <a class="email" href="mailto:cmcnosky@gmail.com?subject=Role%20discussion">cmcnosky@gmail.com</a>
+          <div class="sources">
+            <a href="tel:+18173600687">817-360-0687</a>
+            <a href="https://www.linkedin.com/in/chris-mcnosky/">LinkedIn <span aria-hidden="true">↗︎</span></a>
+            <a href="https://github.com/cmcnosky">GitHub <span aria-hidden="true">↗︎</span></a>
+          </div>
+        </address>
+      </section>
+    </div>
   </main>
   <footer class="wrap">
     <span>Chris McNosky · Dallas–Fort Worth</span>
