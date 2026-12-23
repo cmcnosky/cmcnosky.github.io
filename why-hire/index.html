@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chris McNosky | Business Analysis and Project Delivery</title>
-  <meta name="description" content="Explore Chris McNosky’s product operations and business analysis work, from a client website and supplier reconciliation to contributions to Tokio and Grafana.">
+  <meta name="description" content="Chris McNosky • Business analysis and project delivery. See how Firelink used my Tokio feature within 19 hours and shipped it in under two days.">
   <meta property="og:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta property="og:description" content="Explore Chris McNosky’s product operations and business analysis work, from a client website and supplier reconciliation to contributions to Tokio and Grafana.">
+  <meta property="og:description" content="Chris McNosky • Business analysis and project delivery. See how Firelink used my Tokio feature within 19 hours and shipped it in under two days.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cmcnosky.github.io/why-hire/">
   <meta property="og:image" content="https://cmcnosky.github.io/why-hire/career-preview-20261215.png">
@@ -15,13 +15,13 @@
   <meta property="og:image:alt" content="Chris McNosky: Business Analysis and Project Delivery, requirements, testing, and AI evaluation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta name="twitter:description" content="Explore Chris McNosky’s product operations and business analysis work, from a client website and supplier reconciliation to contributions to Tokio and Grafana.">
+  <meta name="twitter:description" content="Chris McNosky • Business analysis and project delivery. See how Firelink used my Tokio feature within 19 hours and shipped it in under two days.">
   <meta name="twitter:image" content="https://cmcnosky.github.io/why-hire/career-preview-20261215.png">
   <meta name="twitter:image:alt" content="Chris McNosky: Business Analysis and Project Delivery, requirements, testing, and AI evaluation.">
   <meta name="theme-color" content="#19201e">
   <link rel="canonical" href="https://cmcnosky.github.io/why-hire/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%278%27 fill=%27%2319201e%27/%3E%3Ctext x=%278%27 y=%2743%27 fill=%27%23f1eee6%27 font-family=%27Georgia%27 font-size=%2730%27%3ECM%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./profile.css?v=20261222-delivery">
+  <link rel="stylesheet" href="./profile.css?v=20261223-adoption">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -69,7 +69,7 @@
       </a>
       <a href="#tokio-contribution">
         <strong>Tokio 1.55.0</strong>
-        <span>Feature released</span>
+        <span>Used within 19 hours</span>
       </a>
       <a href="#grafana-contribution">
         <strong>Grafana</strong>
@@ -139,9 +139,9 @@
           <time class="merged" datetime="2026-12-20">Released December 20, 2026</time>
         </div>
         <div class="case-story">
-          <h4>One code path for different platforms</h4>
-          <p>In <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a>, Rust developers can write one block of code for several platforms. The compiler skips unsupported operations without changing how Tokio chooses among the rest.</p>
-          <p>I turned a five-year-old request into test cases and coordinated implementation. When a maintainer asked whether the change would generate too much code, I measured it on two Rust versions.</p>
+          <h4>One code path for Linux, macOS, and Windows</h4>
+          <p>I turned a five-year-old request into test cases and coordinated the work through review. <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> lets developers keep one block of code and leave out operations a platform doesn’t support.</p>
+          <p>The Firelink desktop app <a href="#firelink">used the feature within 19 hours</a> to simplify how it handles a Linux window event.</p>
         </div>
         <div class="case-actions">
           <a class="button" href="https://github.com/tokio-rs/tokio/pull/8374">Tokio pull request <span aria-hidden="true">↗︎</span></a>
@@ -186,7 +186,7 @@
         <div class="case-story">
           <h4>Opening dashboards in the right organization</h4>
           <p>A shared dashboard link could open in the wrong organization or fail entirely. A self-hosted installation needs an organization ID in the link. Grafana Cloud leaves it out.</p>
-          <p>I defined the rules for both environments, coordinated the fix and checked five cases, including a custom site path. Grafana’s maintainers approved the change and closed the issue.</p>
+          <p>I defined the rules for both environments, coordinated the fix, and checked five cases, including a custom site path. Grafana’s maintainers approved the change and closed the issue.</p>
         </div>
         <div class="case-actions">
           <a class="button" href="https://github.com/grafana/grafana/pull/131070">Grafana pull request <span aria-hidden="true">↗︎</span></a>
@@ -213,6 +213,48 @@
             <a href="https://github.com/grafana/grafana/pull/131070/files">Implementation and tests</a>
             <a href="https://github.com/grafana/grafana/pull/131070/checks">Automated checks</a>
             <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">Merged code</a>
+          </div>
+        </details>
+      </article>
+
+      <article class="adoption" id="firelink" aria-labelledby="firelink-heading">
+        <p class="label">Tokio · Independent adoption</p>
+        <h3 id="firelink-heading">Firelink shipped the feature in under two days</h3>
+        <p>Firelink, a desktop download manager, used to handle Linux and other systems <a href="https://github.com/nimbold/Firelink/blob/v1.6.2/src-tauri/src/renderer.rs#L315-L327">in separate blocks</a>. Now it waits on the same timer everywhere. Only the Linux build listens for an extra signal when a window opens or returns to view.</p>
+        <ol class="milestones">
+          <li><strong>December 20, 2026</strong><a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio released 1.55.0</a> with my change to the way Rust programs wait for events.</li>
+          <li><strong>Within 19 hours</strong>Firelink <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">changed its application code</a> and added a <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L806-L835">test for the new behavior</a> in the same commit.</li>
+          <li><strong>Within 47 hours</strong>Firelink shipped <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L398-L407">the new code</a> in <a href="https://github.com/nimbold/Firelink/releases/tag/v1.6.3">version 1.6.3</a> for Linux, macOS, and Windows.</li>
+        </ol>
+        <details>
+          <summary>How fast was that? Timing and evidence</summary>
+          <div class="timing">
+            <div>
+              <h4>Faster than six of eight previous updates</h4>
+              <p>Firelink’s previous eight Tokio upgrades took a median of <strong>28 hours</strong>. Two were faster. This upgrade also changed the app itself. Firelink simplified existing code and added a test that would fail if an excluded operation were still compiled.</p>
+              <p>I compared each Tokio version’s publication time on crates.io with the first Firelink commit that recorded that version in <code>Cargo.lock</code>. This measures one project’s update history. It doesn’t establish an industry average or how quickly other teams used a new feature.</p>
+              <p>Tokio published the <a href="https://crates.io/api/v1/crates/tokio/1.55.0">package on December 20</a> at 19:49:09 UTC. Firelink’s <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">commit on December 21</a> was at 14:39:41 UTC. Its <a href="https://api.github.com/repos/nimbold/Firelink/releases/tags/v1.6.3">release on December 22</a> was at 18:17:56 UTC. Elapsed times are rounded to the nearest minute.</p>
+              <div class="sources">
+                <a href="https://github.com/nimbold/Firelink/actions/runs/51113020696/job/157940156571">Linux checks</a>
+                <a href="https://github.com/nimbold/Firelink/actions/runs/51113020696/job/157940153916">macOS checks</a>
+                <a href="https://github.com/nimbold/Firelink/blob/v1.6.4/src-tauri/src/renderer.rs#L398-L407">Also in 1.6.4</a>
+              </div>
+            </div>
+            <table>
+              <caption>Firelink’s Tokio updates in 2026</caption>
+              <thead><tr><th scope="col">Tokio</th><th scope="col">Commit <small>(UTC)</small></th><th scope="col">Elapsed</th></tr></thead>
+              <tbody>
+                  <tr><th scope="row"><a href="https://crates.io/api/v1/crates/tokio/1.52.4" aria-label="Tokio 1.52.4 publication record">1.52.4</a></th><td><a href="https://github.com/nimbold/Firelink/commit/5144ecd39e074375a63a7094d71742c2098a86ad" aria-label="Jul 16, Firelink commit for Tokio 1.52.4">Jul 16</a></td><td>7 h 08 min</td></tr>
+                  <tr><th scope="row"><a href="https://crates.io/api/v1/crates/tokio/1.53.0" aria-label="Tokio 1.53.0 publication record">1.53.0</a></th><td><a href="https://github.com/nimbold/Firelink/commit/f423d9bee3bf429d0834ca8a3022632d2292a8e6" aria-label="Jul 20, Firelink commit for Tokio 1.53.0">Jul 20</a></td><td>67 h 10 min</td></tr>
+                  <tr><th scope="row"><a href="https://crates.io/api/v1/crates/tokio/1.53.1" aria-label="Tokio 1.53.1 publication record">1.53.1</a></th><td><a href="https://github.com/nimbold/Firelink/commit/20a136cd1f0ea5ee86d838c4d367adcc18ff3a99" aria-label="Jul 22, Firelink commit for Tokio 1.53.1">Jul 22</a></td><td>37 h 12 min</td></tr>
+                  <tr><th scope="row"><a href="https://crates.io/api/v1/crates/tokio/1.53.2" aria-label="Tokio 1.53.2 publication record">1.53.2</a></th><td><a href="https://github.com/nimbold/Firelink/commit/31720954e89ac2d53115189ee3038c09ba3d075f" aria-label="Oct 3, Firelink commit for Tokio 1.53.2">Oct 3</a></td><td>4 h 12 min</td></tr>
+                  <tr><th scope="row"><a href="https://crates.io/api/v1/crates/tokio/1.53.3" aria-label="Tokio 1.53.3 publication record">1.53.3</a></th><td><a href="https://github.com/nimbold/Firelink/commit/25d7f7817ae5f35a46758643cdb14ddf6179aad9" aria-label="Oct 14, Firelink commit for Tokio 1.53.3">Oct 14</a></td><td>19 h 17 min</td></tr>
+                  <tr><th scope="row"><a href="https://crates.io/api/v1/crates/tokio/1.54.0" aria-label="Tokio 1.54.0 publication record">1.54.0</a></th><td><a href="https://github.com/nimbold/Firelink/commit/05c8849370e6cef9d6ff6dcd70368276e9d99bd3" aria-label="Oct 20, Firelink commit for Tokio 1.54.0">Oct 20</a></td><td>22 h 34 min</td></tr>
+                  <tr><th scope="row"><a href="https://crates.io/api/v1/crates/tokio/1.54.1" aria-label="Tokio 1.54.1 publication record">1.54.1</a></th><td><a href="https://github.com/nimbold/Firelink/commit/056ecebcc079573e2c88993825baebb3df6b005d" aria-label="Oct 23, Firelink commit for Tokio 1.54.1">Oct 23</a></td><td>35 h 44 min</td></tr>
+                  <tr><th scope="row"><a href="https://crates.io/api/v1/crates/tokio/1.54.2" aria-label="Tokio 1.54.2 publication record">1.54.2</a></th><td><a href="https://github.com/nimbold/Firelink/commit/861c4c504a58513d8c283f7bee164975437777c4" aria-label="Dec 13, Firelink commit for Tokio 1.54.2">Dec 13</a></td><td>33 h 23 min</td></tr>
+                  <tr><th scope="row"><a href="https://crates.io/api/v1/crates/tokio/1.55.0" aria-label="Tokio 1.55.0 publication record">1.55.0</a></th><td><a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb" aria-label="Dec 21, Firelink commit for Tokio 1.55.0">Dec 21</a></td><td>18 h 51 min</td></tr>
+              </tbody>
+            </table>
           </div>
         </details>
       </article>

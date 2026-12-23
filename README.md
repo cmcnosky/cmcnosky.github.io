@@ -10,7 +10,7 @@ source code, tests, and evidence records.
 
 - **Read Shruti:** a released author website using Next.js, TypeScript, Cloudflare Workers, and D1.
 - **Stinger:** a Python CLI and reusable GitHub Actions workflow for evaluating AI coding-agent behavior against explicit integrity and safety criteria.
-- **Tokio contribution** · [Tokio 1.55.0](https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0) shipped on December 20, 2026 with support for conditional `select!` branches. The Rust library now omits disabled branches before it generates storage and polling code. [PR #8374](https://github.com/tokio-rs/tokio/pull/8374), submitted August 20 and merged October 21, 2026, resolved [a request from July 20, 2021](https://github.com/tokio-rs/tokio/issues/3974). The review includes regression tests and compiler measurements.
+- **Tokio contribution** · [Tokio 1.55.0](https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0) shipped on December 20, 2026 with support for conditional `select!` branches. The Rust library now omits disabled branches before it generates storage and polling code. [PR #8374](https://github.com/tokio-rs/tokio/pull/8374), submitted August 20 and merged October 21, 2026, resolved [a request from July 20, 2021](https://github.com/tokio-rs/tokio/issues/3974). The review includes regression tests and compiler measurements. Within 19 hours of publication, [Firelink used the feature and added a regression test](https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb). Its developers [shipped the change](https://github.com/nimbold/Firelink/releases/tag/v1.6.3) within 47 hours. [Timeline, comparison, and evidence](https://cmcnosky.github.io/why-hire/#firelink).
 - **Grafana contribution:** a merged ShortURL compatibility fix that uses the authenticated organization ID for non-Cloud response links, omits `orgId` in Grafana Cloud, and preserves configured application subpaths.
 - **WASP 2.0:** Rust/Python trading-system research with documented order-safety and readiness controls.
 
@@ -37,7 +37,7 @@ Review the rendered pages as well.
 | Path | Purpose |
 |---|---|
 | `index.html`, `style.css` | Main portfolio and its styles |
-| `why-hire/` | Career profile, two one-page résumés, a two-page case study collection, a combined three-page PDF, and social-preview image |
+| `why-hire/` | Career profile, three one-page résumés, a two-page case study collection, a combined three-page PDF, and social-preview image |
 | `cleargrain/` | Cleargrain technical evidence briefs, methods, corrections, and supporting assets |
 | `scripts/check_site.py` | Static page-integrity checks |
 
