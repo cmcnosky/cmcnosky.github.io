@@ -2,6 +2,11 @@ Project artwork credits
 
 The project marks identify the software, services, and businesses discussed in Chris McNosky’s portfolio. Their use does not imply sponsorship or endorsement.
 
+Grafana and the Grafana logo are trademarks of Grafana Labs.
+These independent open-source contributions do not imply affiliation with, sponsorship by, or endorsement by Grafana Labs.
+https://grafana.com/
+https://github.com/grafana/grafana/blob/main/public/img/grafana_text_logo_light.svg
+
 Rust logo © Rust Foundation. Unmodified white-outline version.
 https://github.com/rust-lang/rust-artwork/blob/main/logo/README.md
 Creative Commons Attribution 4.0 International

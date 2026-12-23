@@ -127,10 +127,17 @@ footer{gap:.9rem 1.5rem;justify-content:space-between;flex-wrap:wrap;border-top:
 #proof-heading{gap:.64em}
 #proof-heading .tokio-word{width:clamp(8.75rem,12vw,10.5rem)}
 .tech-label,.org{gap:.7rem}
-.language-icon{width:2rem}
+.language-icon{width:2.65rem}
+#proof-heading #hero-evidence-heading{display:inline-flex;gap:1rem;align-items:center}
+#proof-heading .language-icon{width:clamp(2.7rem,3.8vw,3.25rem)}
+.grafana-word{height:auto;width:10.25rem}
+.project-line .grafana-word{width:9.5rem}
+.project-line .label{white-space:nowrap}
+.case-pair .grafana-word{width:5.25em}
+.case-join{font-size:.72em;letter-spacing:0;font-weight:520;color:var(--muted)}
 .app-icon{width:2.22rem}
 .tech-label{min-height:2.25rem}
-.case-pair{display:inline-flex;gap:.54em;vertical-align:middle;line-height:1.3;flex-wrap:wrap}
+.case-pair{display:inline-flex;gap:.47em;vertical-align:middle;line-height:1.3}
 .case-pair .tokio-word{width:4.4em;min-width:5rem}
 a.file .case-pair{gap:.55rem}
 .file:has(.case-pair) small{display:block;margin:.1rem 0 0}
@@ -167,8 +174,13 @@ a.profile-link:hover{border-color:var(--link);background:#253b4d}
  .case-actions{gap:.62rem}.case-actions a:not(.button){font-size:.87rem}
  a.profile-link{min-width:3.1rem;padding:.34rem .42rem}
 }
+@media(max-width:25rem){
+ .project-line .grafana-word,#grafana-heading .grafana-word{width:clamp(7.25rem,36vw,9rem)}
+ .case-id,.project-line{gap:.65rem}
+ .project-line .label,.case-id .label{font-size:.7rem}
+}
 @media print{
- .tokio-word,.gh-word,.social-icon{background:#142432;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .grafana-word,.tokio-word,.gh-word,.social-icon{background:#142432;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
 @media(max-width:68rem){
