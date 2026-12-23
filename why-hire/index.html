@@ -21,13 +21,13 @@
   <meta name="theme-color" content="#0c1622">
   <link rel="canonical" href="https://cmcnosky.github.io/why-hire/">
   <link rel="icon" href="/why-hire/assets/cm-dec23.svg">
-  <link rel="stylesheet" href="./profile.css?v=1223-profile2">
+  <link rel="stylesheet" href="./profile.css?v=1223-marks1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header id="top" class="masthead wrap">
   <a class="signature" href="#top"><span class="monogram" aria-hidden="true">CM</span> Chris McNosky</a>
-  <nav aria-label="Portfolio"><a href="#proof">Tokio</a><a href="#results">More work</a><a href="#experience">Experience</a><a href="#resume">Résumés</a></nav>
+  <nav aria-label="Portfolio"><a href="#proof" class="nav-tokio"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"></a><a href="#results">More work</a><a href="#experience">Experience</a><a href="#resume">Résumés</a></nav>
   <a class="contact-link" href="#contact">Contact <span aria-hidden="true">↘</span></a>
 </header>
 <main class="wrap" id="main" tabindex="-1">
@@ -46,19 +46,19 @@
   </section>
   <section id="proof" aria-labelledby="proof-heading">
     <div class="heading" id="case-studies">
-      <h2 id="proof-heading"><span id="hero-evidence-heading">Tokio</span> <span class="subhead">From request to real use</span></h2>
+      <h2 id="proof-heading"><span id="hero-evidence-heading"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"></span> <span class="subhead">From request to real use</span></h2>
       <a href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">Case studies <span class="format">PDF</span> <span aria-hidden="true">↗</span></a>
     </div>
     <article id="tokio-contribution" class="lead" aria-labelledby="tokio-heading">
       <div class="story">
-        <p class="label live">Released in <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a></p>
+        <p class="label tech-label"><img src="./assets/marks/rust.svg" alt="Rust" class="language-icon" width="33" height="33"><span>Released in <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a></span></p>
         <h3 id="tokio-heading">One code path for three operating systems</h3>
         <p>Imagine an app that needs a timer everywhere but listens for a window signal only on Linux. Developers can now write that logic once and leave out the Linux part when building for macOS or Windows.</p>
         <p>I defined what should work and how to test it. When a maintainer asked whether the generated code could grow exponentially, I answered with <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">compiler measurements</a>. Tokio merged the original feature code and tests.</p>
-        <div class="sources"><a href="https://github.com/tokio-rs/tokio/pull/8374">Review on GitHub ↗</a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
+        <div class="sources"><a class="review" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
       </div>
       <div id="firelink" aria-labelledby="firelink-heading">
-        <p class="label">Independent adoption</p>
+        <p class="label tech-label"><img src="./assets/marks/firelink.png" alt="Firelink" class="app-icon" width="36" height="36" aria-hidden="true"><span>Independent adoption</span></p>
         <h3 id="firelink-heading">How Firelink used it</h3>
         <ol class="milestones">
           <li><strong>Dec 20, 2026</strong><p>Tokio <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">released the feature</a>. The clock starts at publication on crates.io.</p></li>
@@ -131,7 +131,7 @@
         <div class="case-summary">
           <div class="case-id">
             <h3 id="grafana-heading">Grafana</h3>
-            <p class="label">Go · #131070</p>
+            <p class="label">Go · PR #131070</p>
           </div>
           <time class="merged" datetime="2026-09-25">Merged September 25, 2026</time>
         </div>
@@ -141,7 +141,7 @@
           <p>I defined the rules for both environments, coordinated the fix, and checked five cases, including a custom site path. Grafana’s maintainers approved the change and closed the issue.</p>
         </div>
         <div class="case-actions">
-          <a class="button" href="https://github.com/grafana/grafana/pull/131070">Grafana pull request <span aria-hidden="true">↗︎</span></a>
+          <a class="button review" aria-label="Review on GitHub — Grafana pull request" href="https://github.com/grafana/grafana/pull/131070">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/grafana/grafana/issues/130873">Original issue <span aria-hidden="true">↗︎</span></a>
         </div>
         <details>
@@ -171,7 +171,7 @@
     <section id="website-projects" class="project" aria-labelledby="website-projects-heading">
       <div class="project-title">
         <p class="label live">Website design &amp; operations</p>
-        <h3 id="website-projects-heading">Blue Star Spray Foam</h3>
+        <h3 id="website-projects-heading" class="org"><img src="./assets/marks/blue-star.png" alt="Blue Star Spray Foam" class="org-icon" width="36" height="36" aria-hidden="true">Blue Star Spray Foam</h3>
       </div>
       <a class="preview" href="https://www.bluestarsprayfoam.com/" aria-label="Visit Blue Star Spray Foam">
         <picture>
@@ -219,7 +219,7 @@
       <div class="background-grid">
         <div class="history">
           <article>
-            <div class="job"><h3>Cleargrain Docs</h3><p>2026 – present</p></div>
+            <div class="job"><h3 class="org"><img src="./assets/marks/cleargrain-mark.png" alt="Cleargrain Docs" class="org-icon" width="36" height="36" aria-hidden="true">Cleargrain Docs</h3><p>2026 – present</p></div>
             <p class="role">Founder · Websites and business tools</p>
             <p>I work with clients to define what people need to do, what information they have, and what a usable result looks like. I launched Blue Star’s website and published eight work samples, including spreadsheets and written procedures.</p>
             <div class="sources">
@@ -229,7 +229,7 @@
             </div>
           </article>
           <article id="blue-star" aria-labelledby="blue-star-heading">
-            <div class="job"><h3 id="blue-star-heading">Blue Star Spray Foam</h3><p>2026 – present</p></div>
+            <div class="job"><h3 id="blue-star-heading" class="org"><img src="./assets/marks/blue-star.png" alt="Blue Star Spray Foam" class="org-icon" width="36" height="36" aria-hidden="true">Blue Star Spray Foam</h3><p>2026 – present</p></div>
             <p class="role">Customer Service &amp; Outreach</p>
             <p>I run the website and help homeowners request estimates. I pass commercial plans and bid deadlines to the owner for review. If a customer raises a concern about a finished job, I bring it to the owner for follow-up.</p>
             <p>I read commercial bid notices to see whether the job calls for spray foam. I check who can bid, when contractors must qualify, and when pricing is due. If the scope is unclear, I draft questions for the general contractor.</p>
@@ -241,7 +241,7 @@
         </div>
         <div class="credentials">
           <article id="high-pie">
-            <div class="job"><h3>High Pie</h3><p>October 2022 – present</p></div>
+            <div class="job"><h3 class="org"><img src="./assets/marks/high-pie.svg" alt="High Pie" class="org-icon pie" width="36" height="36" aria-hidden="true">High Pie</h3><p>October 2022 – present</p></div>
             <p class="role">Founder and sole operator</p>
             <p>I manage sourcing, pricing, inventory, and fulfillment. I trace discrepancies across orders, invoices, and deliveries and resolve them with suppliers or customers.</p>
             <p>I reviewed a vendor’s online store design. Checkout and payments had to work at launch. Final product photos could wait.</p>
@@ -271,7 +271,7 @@
           <span>Business operations résumé<small>1 page · PDF</small></span><span aria-hidden="true">↗︎</span>
         </a>
         <a class="file" href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">
-          <span>Tokio and Grafana case studies<small>2 pages · PDF</small></span><span aria-hidden="true">↗︎</span>
+          <span><span class="case-pair"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span>and Grafana</span></span><small>Case studies · 2 pages · PDF</small></span><span aria-hidden="true">↗︎</span>
         </a>
         <a href="./resume/">All PDF downloads <span aria-hidden="true">→</span></a>
       </section>
@@ -283,8 +283,8 @@
           <a class="email" href="mailto:cmcnosky@gmail.com?subject=Role%20discussion">cmcnosky@gmail.com</a>
           <div class="sources">
             <a href="tel:+18173600687">817-360-0687</a>
-            <a href="https://www.linkedin.com/in/chris-mcnosky/">LinkedIn <span aria-hidden="true">↗︎</span></a>
-            <a href="https://github.com/cmcnosky">GitHub <span aria-hidden="true">↗︎</span></a>
+            <a class="profile-link" href="https://www.linkedin.com/in/chris-mcnosky/" aria-label="Chris McNosky on LinkedIn" title="Chris McNosky on LinkedIn"><img src="./assets/marks/linkedin.png" alt="LinkedIn" class="social-icon" width="27" height="25"> <span aria-hidden="true">↗</span></a>
+            <a class="profile-link" href="https://github.com/cmcnosky" aria-label="Chris McNosky on GitHub" title="Chris McNosky on GitHub"><img src="./assets/marks/github.svg" alt="GitHub" class="social-icon" width="26" height="25"> <span aria-hidden="true">↗</span></a>
           </div>
         </address>
       </section>
@@ -292,8 +292,9 @@
 <footer class="wrap">
     <span>Chris McNosky · Dallas–Fort Worth</span>
     <a class="credit" href="https://cleargraindocs.com/built/why-hire">
-      <img src="https://cleargraindocs.com/assets/brand/cleargrain-favicon-v79-64.png" alt="" width="20" height="20">Built by Cleargrain
+      <img src="./assets/marks/cleargrain-mark.png" alt="Cleargrain" aria-hidden="true" width="20" height="20">Built by Cleargrain
     </a>
+    <a href="./assets/marks/credits.txt">Artwork credits</a>
     <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
 </body>
