@@ -175,6 +175,8 @@ html[data-theme] .coverage-strip {background:var(--service);color:var(--on-orang
 .coverage-inner :is(strong,ul,a) {color:var(--on-orange)}
 .coverage-strip .coverage-inner>strong {font-size:clamp(1.125rem,1.58vw,1.4rem);font-weight:850;letter-spacing:-.024em;line-height:1.25}
 .coverage-strip .coverage-inner ul,.coverage-strip .coverage-inner a {font-size:clamp(1rem,1.24vw,1.125rem)}
+.coverage-strip .coverage-inner {padding-block:4px}
+.coverage-strip .coverage-inner ul {line-height:1.3}
 .coverage-inner .line-icon {flex:none}
 .coverage-inner ul li {font-weight:700}
 .coverage-inner li+li {border-color:#622a0b80}
@@ -246,7 +248,7 @@ html[data-theme] .project-story:is(:hover,:focus-visible) .round-arrow {backgrou
   .front-stage .front-photo .field-image {aspect-ratio:1.03}
 }
 @media(max-width:1130px) {
-  .coverage-strip .coverage-inner {display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:center;padding-block:9px}
+  .coverage-strip .coverage-inner {display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;align-items:center;padding-block:3px}
   .coverage-strip .coverage-inner>strong {font-size:1.25rem}
   .coverage-strip .coverage-inner>ul {display:flex;flex:0 0 100%;order:3;gap:4px 10px}
   .coverage-inner li+li {padding-left:10px}
@@ -281,7 +283,7 @@ html[data-theme] .project-story:is(:hover,:focus-visible) .round-arrow {backgrou
   .front-photo figcaption {gap:0}
   html[data-theme] main .page-intro h1 {font-size:clamp(2.12rem,9.5vw,3.25rem)}
   .request-head {padding-bottom:16px}
-  .coverage-strip .coverage-inner {display:grid;grid-template-columns:1fr;gap:8px;justify-items:start;padding:16px 0 7px}
+  .coverage-strip .coverage-inner {display:grid;grid-template-columns:1fr;gap:4px;justify-items:start;padding:9px 0 4px}
   .coverage-strip .coverage-inner>strong {font-size:clamp(1.04rem,5.05vw,1.3rem)}
   .coverage-strip .coverage-inner>ul {display:grid;width:100%;grid-template-columns:1fr 1fr;gap:3px 12px;grid-column:1;grid-row:2;order:initial}
   .coverage-strip .coverage-inner>a {grid-column:1;grid-row:3;min-height:44px}
