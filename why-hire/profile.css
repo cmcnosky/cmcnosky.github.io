@@ -265,3 +265,19 @@ a.profile-link:hover{border-color:var(--link);background:#253b4d}
  body{font-size:10.5pt}.hero{display:block}nav,.monogram,.contact-link,.skip,.actions{display:none!important}
  .heading,article,#resume,#contact{break-inside:avoid}summary:after{content:none}h1,.headline h1{font-size:32pt}.intro{padding:0;margin-top:1rem}
 }
+
+/* Public dependency records and links to the corresponding released code. */
+#reach{scroll-margin-top:.5rem}
+#reach .record-note,.guideSection .record-link{max-width:88ch}
+.record-note{margin-bottom:1.2rem}
+.record-link{margin-top:1.15rem;font-size:.97rem;color:var(--muted)}
+.records{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--edge);border-radius:var(--curve);padding:var(--pad) var(--pad) .55rem}
+.records h3{color:var(--mint)}
+.records p{margin:.6rem 0 1rem;font-size:.97em}
+.records ul{margin:auto 0 0;padding:0;list-style:none}
+.records li{display:flex;gap:1rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--edge);line-height:1.4;padding:.77rem 0;font-size:1rem}
+.records li>:last-child{text-align:right}
+.records li a[aria-label]{white-space:nowrap;font-variant-numeric:tabular-nums}
+.records li strong{flex-shrink:0;font-weight:620}
+@media(max-width:62rem){#reach .pair{grid-template-columns:1fr}}
+@media(max-width:24rem){.records li{gap:.6rem}.records li strong{flex-shrink:1}}

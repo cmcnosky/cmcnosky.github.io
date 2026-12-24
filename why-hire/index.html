@@ -21,7 +21,7 @@
   <meta name="theme-color" content="#0c1622">
   <link rel="canonical" href="https://cmcnosky.github.io/why-hire/">
   <link rel="icon" href="/why-hire/assets/cm-dec23.svg">
-  <link rel="stylesheet" href="./profile.css?v=1223-grafana-release">
+  <link rel="stylesheet" href="./profile.css?v=1223-project-records">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@
   <section id="proof" aria-labelledby="proof-heading">
     <div class="heading" id="case-studies">
       <h2 id="proof-heading"><span id="hero-evidence-heading"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><img src="./assets/marks/rust.svg" alt="Rust" class="language-icon" width="33" height="33"></span> <span class="subhead">From request to real use</span></h2>
-      <a href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">Case studies <span class="format">PDF</span> <span aria-hidden="true">↗</span></a>
+      <div class="sources"><a href="#reach">Project records <span aria-hidden="true">↓</span></a><a href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">Case studies <span class="format">PDF</span> <span aria-hidden="true">↗</span></a></div>
     </div>
     <article id="tokio-contribution" class="lead" aria-labelledby="tokio-heading">
       <div class="story">
@@ -140,8 +140,8 @@
           <p>Shared links could open the wrong organization or fail to load. I defined when to include the organization ID and checked five cases across self-hosted Grafana and Grafana Cloud. Maintainers merged the fix.</p>
         </div>
         <div class="release-record">
-          <h4>Where the fix shipped</h4>
-          <p><a href="https://p1.dso.mil/about">Platform One</a>, part of the U.S. Department of the Air Force, lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">Grafana 13.3.1</a> in its <a href="https://docs-bigbang.dso.mil/4.2.0/release-notes/">Big Bang 4.2.0 release notes</a>. That version contains my fix.</p>
+          <h4>Where the fix appears</h4>
+          <p><a href="https://p1.dso.mil/about">Platform One</a>, part of the U.S. Department of the Air Force, lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">Grafana 13.3.1</a> in its <a href="https://docs-bigbang.dso.mil/4.2.0/release-notes/">Big Bang 4.2.0 release notes</a>. That version contains my fix. <a href="#reach">Compare Microsoft and AWS project records</a>.</p>
         </div>
         <div class="case-actions">
           <a class="button review" aria-label="Review on GitHub — Grafana pull request" href="https://github.com/grafana/grafana/pull/131070">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
@@ -196,6 +196,39 @@
         </div>
       </div>
     </section>
+  </div>
+</section>
+<section class="section" id="reach" aria-labelledby="reach-title">
+  <div class="heading">
+    <h2 id="reach-title">Where the releases appear</h2>
+    <a href="#firelink">See how Firelink used the feature <span aria-hidden="true">↑</span></a>
+  </div>
+  <p class="record-note"><a href="https://github.com/nimbold/Firelink/blob/v1.6.4/src-tauri/src/renderer.rs#L398-L407">Firelink’s code</a> shows my Tokio feature in use. The records below show which versions other projects list. They don’t establish whether anyone ran either change in production.</p>
+  <div class="pair">
+    <div class="records">
+      <h3>Tokio 1.55.0</h3>
+      <p>Each project’s dependency file lists the release that <a href="https://github.com/tokio-rs/tokio/blob/tokio-1.55.0/tokio/CHANGELOG.md#L11">introduced my feature</a>.</p>
+      <ul>
+          <li><strong>Google</strong><a href="https://github.com/google/ippusb/blob/1c70a2cffa5f827b4b98e26433e2ca9f1d88a11e/Cargo.lock#L282-L285">IPP-USB</a></li>
+          <li><strong>NVIDIA NeMo</strong><a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/718e0ef1efcce6eeec84948c45bd72705d3bf3a0/Cargo.lock#L3956-L3959">Switchyard</a></li>
+          <li><strong>Meta</strong><a href="https://github.com/meta/flow/blob/b9d5e64697d75c5882539973824b483f68c10335/Cargo.lock#L4953-L4956">Flow</a></li>
+          <li><strong>Intel</strong><a href="https://github.com/intel/confidential-computing.tee.dcap.k8s.qgs/blob/2842ad2d8856ea6888bf7241a3c40569e3050bab/Cargo.lock#L2549-L2552">TDX QGS tools</a></li>
+          <li><strong>Cloudflare</strong><a href="https://github.com/cloudflare/flagship/blob/cd9f2525ee389d029d0ca3d3a8656971a6ba0a83/sdks/rust/Cargo.lock#L1405-L1408">Flagship Rust SDK</a></li>
+          <li><strong>WhatsApp</strong><a href="https://github.com/WhatsApp/erlang-language-platform/blob/9905b6953c4a39dc2e2c2943fe203fba82e540f6/Cargo.lock#L2884-L2887">Erlang Language Platform</a></li>
+      </ul>
+    </div>
+    <div class="records">
+      <h3>Grafana releases with the fix</h3>
+      <p>Open a project record to see its version. Select the version number to inspect the fix.</p>
+      <ul>
+          <li><a href="https://github.com/microsoft/junco/blob/7f83c5dbcf829d19a11454ce65046d92f31d14b6/docker-compose.yml#L49-L67">Microsoft Junco settings</a><a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.0 short-link code">13.3.0</a></li>
+          <li><a href="https://github.com/aws-solutions-library-samples/global-capacity-orchestrator-on-aws/blob/a78f72c84d2f67ded99eec17ce3be8775e17fbc1/docs/UPGRADING.md#L1813-L1818">AWS sample upgrade guide</a><a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.2 short-link code">13.3.2</a></li>
+          <li><a href="https://docs-bigbang.dso.mil/4.2.0/release-notes/">Air Force Platform One release notes</a><a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.1 short-link code">13.3.1</a></li>
+          <li><a href="https://github.com/linux-on-ibm-z/dockerfile-examples/blob/c6c948b174bdf69cd08182d53f22e406707dced2/Grafana/Dockerfile#L1-L20">Linux on IBM Z example</a><a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.0 short-link code">13.4.0</a></li>
+          <li><a href="https://github.com/apache/devlake/blob/v1.0.3/grafana/Dockerfile#L16-L18">Apache DevLake build</a><a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.1 short-link code">13.3.1</a></li>
+          <li><a href="https://github.com/VictoriaMetrics/helm-charts/blob/7af661dc17109d457504bac6d028f593dd5f9592/charts/victoria-metrics-k8s-stack/CHANGELOG.md#L48-L55">VictoriaMetrics changelog</a><a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.2 short-link code">13.3.2</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 <section class="section" id="projects" aria-labelledby="projects-heading">
