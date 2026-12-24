@@ -281,3 +281,8 @@ a.profile-link:hover{border-color:var(--link);background:#253b4d}
 .records li strong{flex-shrink:0;font-weight:620}
 @media(max-width:62rem){#reach .pair{grid-template-columns:1fr}}
 @media(max-width:24rem){.records li{gap:.6rem}.records li strong{flex-shrink:1}}
+
+.doc-intro{margin-top:1.05rem;font-size:clamp(1.05rem,1.6vw,1.28rem);line-height:1.54;max-width:70ch}
+#reach .records h3{letter-spacing:-.024em}
+#reach .records li{padding:.69rem 0}
+.headline h1{letter-spacing:-.042em}

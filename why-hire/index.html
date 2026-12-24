@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chris McNosky | Business Analysis and Project Delivery</title>
-  <meta name="description" content="Chris McNosky • Business analysis and project delivery. Explore the work Tokio and Grafana accepted, see how Firelink used the Tokio feature, and view my résumé.">
+  <meta name="description" content="Within 19 hours of release, Firelink used Chris McNosky’s Tokio feature to replace two code paths with one. See the code, tests, and release records.">
   <meta property="og:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta property="og:description" content="Chris McNosky • Business analysis and project delivery. Explore the work Tokio and Grafana accepted, see how Firelink used the Tokio feature, and view my résumé.">
+  <meta property="og:description" content="Within 19 hours of release, Firelink used Chris McNosky’s Tokio feature to replace two code paths with one. See the code, tests, and release records.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cmcnosky.github.io/why-hire/">
-  <meta property="og:image" content="https://cmcnosky.github.io/why-hire/career-preview-20261223-v2.png">
+  <meta property="og:image" content="https://cmcnosky.github.io/why-hire/hire-firelink-20261224.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Chris McNosky — See the problem. Verify the fix. Business analysis and project delivery.">
+  <meta property="og:image:alt" content="Chris McNosky. Firelink used my Tokio feature within 19 hours of release and shipped the change within 47 hours.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta name="twitter:description" content="Chris McNosky • Business analysis and project delivery. Explore the work Tokio and Grafana accepted, see how Firelink used the Tokio feature, and view my résumé.">
-  <meta name="twitter:image" content="https://cmcnosky.github.io/why-hire/career-preview-20261223-v2.png">
-  <meta name="twitter:image:alt" content="Chris McNosky — See the problem. Verify the fix. Business analysis and project delivery.">
+  <meta name="twitter:description" content="Within 19 hours of release, Firelink used Chris McNosky’s Tokio feature to replace two code paths with one. See the code, tests, and release records.">
+  <meta name="twitter:image" content="https://cmcnosky.github.io/why-hire/hire-firelink-20261224.png">
+  <meta name="twitter:image:alt" content="Chris McNosky. Firelink used my Tokio feature within 19 hours of release and shipped the change within 47 hours.">
   <meta name="theme-color" content="#0c1622">
   <link rel="canonical" href="https://cmcnosky.github.io/why-hire/">
   <link rel="icon" href="/why-hire/assets/cm-dec23.svg">
-  <link rel="stylesheet" href="./profile.css?v=1223-project-records">
+  <link rel="stylesheet" href="./profile.css?v=1224-firelink">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,10 +34,10 @@
   <section class="hero" aria-labelledby="hero-heading">
     <div class="headline">
       <p class="label field">Business analysis <b>/</b> Project delivery</p>
-      <h1 id="hero-heading">See the problem.<br><em>Verify the fix.</em></h1>
+      <h1 id="hero-heading">Firelink used my<br><em>Tokio feature.</em></h1>
     </div>
     <div class="intro">
-      <p class="pitch">I turned a five-year-old request for <a href="#tokio-contribution">Tokio</a>, a Rust software library, into test cases and guided the work through review. <strong>Firelink used the feature to replace two code paths with one.</strong></p>
+      <p class="pitch"><strong>Within <a href="#firelink">19 hours of Tokio’s release</a>, Firelink replaced two versions of the same code with one.</strong> The desktop app <a href="https://github.com/nimbold/Firelink/releases/tag/v1.6.3">shipped the change within 47 hours</a>. I took a five-year-old request through testing and review to make that possible.</p>
       <div class="actions">
         <a class="button primary" href="./Chris-McNosky-General-Resume.pdf">View résumé <span class="format">PDF</span> <span aria-hidden="true">↗</span></a>
         <a class="button" href="#firelink">See the evidence <span aria-hidden="true">↓</span></a>
@@ -46,20 +46,20 @@
   </section>
   <section id="proof" aria-labelledby="proof-heading">
     <div class="heading" id="case-studies">
-      <h2 id="proof-heading"><span id="hero-evidence-heading"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><img src="./assets/marks/rust.svg" alt="Rust" class="language-icon" width="33" height="33"></span> <span class="subhead">From request to real use</span></h2>
-      <div class="sources"><a href="#reach">Project records <span aria-hidden="true">↓</span></a><a href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">Case studies <span class="format">PDF</span> <span aria-hidden="true">↗</span></a></div>
+      <h2 id="proof-heading"><span id="hero-evidence-heading"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><img src="./assets/marks/rust.svg" alt="Rust" class="language-icon" width="33" height="33"></span> <span class="subhead">What changed for Firelink</span></h2>
+      <div class="sources"><a href="#reach">20 project records <span aria-hidden="true">↓</span></a><a href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">Case studies <span class="format">PDF</span> <span aria-hidden="true">↗</span></a></div>
     </div>
     <article id="tokio-contribution" class="lead" aria-labelledby="tokio-heading">
       <div class="story">
         <p class="label tech-label"><span>Released in <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a></span></p>
         <h3 id="tokio-heading">One code path for three operating systems</h3>
-        <p>Imagine an app that needs a timer everywhere but listens for a window signal only on Linux. Developers can now write that logic once and leave out the Linux part when building for macOS or Windows.</p>
-        <p>I defined what should work and how to test it. When a maintainer asked whether the generated code could grow exponentially, I answered with <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">compiler measurements</a>. Tokio merged the original feature code and tests.</p>
+        <p>Firelink, a download manager, waits for a timer on every operating system. On Linux, it also waits for a window signal. Developers can now change the shared logic in one place without losing the Linux behavior.</p>
+        <p>I turned the request into test cases for Tokio, a software library for Rust. When a maintainer asked whether the generated code could grow exponentially, I answered with <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">compiler measurements</a>. Tokio merged the original feature code and tests.</p>
         <div class="sources"><a class="review" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
       </div>
       <div id="firelink" aria-labelledby="firelink-heading">
         <p class="label tech-label"><img src="./assets/marks/firelink.png" alt="Firelink" class="app-icon" width="36" height="36" aria-hidden="true"><span>Independent adoption</span></p>
-        <h3 id="firelink-heading">How Firelink used it</h3>
+        <h3 id="firelink-heading">Release timeline</h3>
         <ol class="milestones">
           <li><strong>Dec 20, 2026</strong><p>Tokio <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">released the feature</a>. The clock starts at publication on crates.io.</p></li>
           <li><strong>Within 19 hours</strong><p>Firelink, a desktop download manager, replaced <a href="https://github.com/nimbold/Firelink/blob/v1.6.2/src-tauri/src/renderer.rs#L315-L327">two code paths</a> with <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">one shared block</a> and added a <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
@@ -203,7 +203,7 @@
     <h2 id="reach-title">Where the releases appear</h2>
     <a href="#firelink">See how Firelink used the feature <span aria-hidden="true">↑</span></a>
   </div>
-  <p class="record-note"><a href="https://github.com/nimbold/Firelink/blob/v1.6.4/src-tauri/src/renderer.rs#L398-L407">Firelink’s code</a> shows my Tokio feature in use. The records below show which versions other projects list. They don’t establish whether anyone ran either change in production.</p>
+  <p class="record-note"><a href="https://github.com/nimbold/Firelink/blob/v1.6.4/src-tauri/src/renderer.rs#L398-L407">Firelink’s code</a> shows the feature in use. These 20 records show which releases other projects list. They don’t establish whether those projects ran the specific changes in production.</p>
   <div class="pair">
     <div class="records">
       <h3>Tokio 1.55.0</h3>
@@ -215,6 +215,10 @@
           <li><strong>Intel</strong><a href="https://github.com/intel/confidential-computing.tee.dcap.k8s.qgs/blob/2842ad2d8856ea6888bf7241a3c40569e3050bab/Cargo.lock#L2549-L2552">TDX QGS tools</a></li>
           <li><strong>Cloudflare</strong><a href="https://github.com/cloudflare/flagship/blob/cd9f2525ee389d029d0ca3d3a8656971a6ba0a83/sdks/rust/Cargo.lock#L1405-L1408">Flagship Rust SDK</a></li>
           <li><strong>WhatsApp</strong><a href="https://github.com/WhatsApp/erlang-language-platform/blob/9905b6953c4a39dc2e2c2943fe203fba82e540f6/Cargo.lock#L2884-L2887">Erlang Language Platform</a></li>
+          <li><strong>Rust</strong><a href="https://github.com/rust-lang/docs.rs/blob/0fad20372dd718555a6753057fa9a5d25aad240c/Cargo.lock#L8270-L8273">docs.rs</a></li>
+          <li><strong>ClickHouse</strong><a href="https://github.com/ClickHouse/clickhousectl/blob/542728d291fb43cbaf17750776e7983c69c5450f/Cargo.lock#L3584-L3587">clickhousectl</a></li>
+          <li><strong>New Relic</strong><a href="https://github.com/newrelic/newrelic-agent-control/blob/ec59bc5b0712db0f1452e2d60707de430f6a9e4f/Cargo.lock#L5058-L5061">Agent Control</a></li>
+          <li><strong>vLLM</strong><a href="https://github.com/vllm-project/vllm/blob/a660e3be75cf5678ab31781bc33a6c146d022678/rust/Cargo.lock#L4794-L4797">Rust dependencies</a></li>
       </ul>
     </div>
     <div class="records">
@@ -227,6 +231,10 @@
           <li><a href="https://github.com/linux-on-ibm-z/dockerfile-examples/blob/c6c948b174bdf69cd08182d53f22e406707dced2/Grafana/Dockerfile#L1-L20">Linux on IBM Z example</a><a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.0 short-link code">13.4.0</a></li>
           <li><a href="https://github.com/apache/devlake/blob/v1.0.3/grafana/Dockerfile#L16-L18">Apache DevLake build</a><a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.1 short-link code">13.3.1</a></li>
           <li><a href="https://github.com/VictoriaMetrics/helm-charts/blob/7af661dc17109d457504bac6d028f593dd5f9592/charts/victoria-metrics-k8s-stack/CHANGELOG.md#L48-L55">VictoriaMetrics changelog</a><a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.2 short-link code">13.3.2</a></li>
+          <li><a href="https://github.com/Homebrew/homebrew-core/blob/f5df2618bf0d1ee5867fe9ac1785ee9ada2a32a6/Formula/g/grafana.rb#L1-L20">Homebrew formula</a><a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.1 short-link code">13.4.1</a></li>
+          <li><a href="https://github.com/archlinux/state/blob/fda0b5e48d2c57c36b2715847192dcac2b03f75d/extra-x86_64/grafana#L1-L1">Arch Linux package</a><a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.1 short-link code">13.4.1</a></li>
+          <li><a href="https://github.com/getumbrel/umbrel-apps/blob/c3260d92daf420cc63e5af09adc577bb9e3fb0e6/grafana/docker-compose.yml#L3-L20">Umbrel App Store</a><a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.1 short-link code">13.4.1</a></li>
+          <li><a href="https://github.com/teslamate-org/teslamate/blob/v4.6.0/grafana/Dockerfile#L10-L12">TeslaMate dashboard build</a><a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.1 short-link code">13.4.1</a></li>
       </ul>
     </div>
   </div>
