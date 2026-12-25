@@ -18,7 +18,7 @@ jobs:
           CHECK_TOKEN: ${{ secrets.BLUESTAR_HEALTH_TOKEN }}
         run: |
           python3 - <<'PY'
-          import os, sys, time, urllib.request
+          import os, sys, time, urllib.error, urllib.request
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, *args):
                   return None
@@ -63,8 +63,12 @@ jobs:
                       if verify(*check):
                           print(check[0] + ': OK')
                           continue
-                  except Exception:
-                      pass
+                      reason = 'unexpected response'
+                  except urllib.error.HTTPError as error:
+                      reason = 'HTTP ' + str(error.code)
+                  except Exception as error:
+                      reason = type(error).__name__
+                  print(check[0] + ': ' + reason)
                   missed.append(check)
               pending = missed
               if not missed:
