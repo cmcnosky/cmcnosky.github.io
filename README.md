@@ -38,6 +38,19 @@ The check inspects HTML titles, language attributes, duplicate IDs, local links,
 image alternative text, résumé-link naming, and byte-identical résumé aliases.
 Review the rendered pages as well.
 
+## GitHub links
+
+Any link offered as a way to open GitHub uses one button: an outlined button
+reading “Review on”, the GitHub mark and wordmark, and an up-right arrow.
+
+```html
+<a class="button review" aria-label="Review on GitHub — WHAT IT OPENS" href="https://github.com/…">Review on <img src="/why-hire/assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
+```
+
+The styles are `.button` and `.review` in `why-hire/profile.css`. Links inside a
+sentence, and evidence links named for what they show (an approval, an issue, a
+test run), stay text links.
+
 ## Repository map
 
 | Path | Purpose |

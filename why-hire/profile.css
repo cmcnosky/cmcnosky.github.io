@@ -48,7 +48,7 @@ img{max-width:100%;display:block}
 #proof,#results,.section,.guideSection{border-top:1px solid var(--edge);padding-block:clamp(24px,2.5vw,37px)}
 .heading{justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.22rem}
 .heading a,.sources,.samples a,.project-actions,.case-actions,.textLink{font-size:.96rem;font-weight:620}
-.heading a,.sources a{padding:.38rem 0}
+.heading a,.sources a:not(.button){padding:.38rem 0}
 #hero-evidence-heading{color:var(--orange)}
 .lead,.pair,.samples,.background-grid,.next-steps,.timing,.technical,.proofPair{display:grid;gap:1.18rem;grid-template-columns:repeat(2,minmax(0,1fr))}
 .lead,.case,.project,.sampleList,.samples,.background-grid,.feature,#resume-document{background:var(--panel);border:1px solid var(--edge);border-radius:var(--curve)}
@@ -173,6 +173,7 @@ footer{gap:.9rem 1.5rem;justify-content:space-between;flex-wrap:wrap;border-top:
  .project-context.with-mark{flex-direction:column;align-items:flex-end;flex-wrap:nowrap}
  .with-mark .pr-number{width:auto;border:0;padding:0;margin:0;text-align:right}
 }
+/* Standard GitHub link: <a class="button review">Review on [github-full.svg] ↗</a>. See README, "GitHub links". */
 .review{display:inline-flex;gap:.39em;white-space:nowrap}
 .review .gh-word{width:5.24em}
 a.profile-link{display:inline-flex;min-width:3.85rem;min-height:2.875rem;gap:.5rem;justify-content:center;padding:.42rem .68rem;line-height:1;background:var(--panel);border:1px solid #7794a8;border-radius:8px;text-decoration:none}
