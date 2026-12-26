@@ -159,6 +159,20 @@ footer{gap:.9rem 1.5rem;justify-content:space-between;flex-wrap:wrap;border-top:
  .project-context .pr-number{width:100%;border:0;padding:0;margin:0;text-align:right}
  .project-context .language-icon{width:1.1rem}
 }
+/* Rust sits beside Tokio at the same visual size. The review number drops below it when the header is narrow. */
+.project-line{container-type:inline-size}
+.project-context.with-mark{flex-wrap:wrap;justify-content:flex-end;gap:.3rem .5rem;width:auto;min-width:0}
+.language-name{display:flex;align-items:center;gap:.48rem;color:var(--ink);font-size:1.6rem;font-weight:660;letter-spacing:-.038em;line-height:1}
+.with-mark .language-name .language-icon{width:2.75rem}
+.with-mark .pr-number{margin-left:.2rem}
+@media(max-width:56rem){
+ .language-name{font-size:1.38rem;gap:.4rem}
+ .with-mark .language-name .language-icon{width:2.3rem}
+}
+@container (max-width:25rem){
+ .project-context.with-mark{flex-direction:column;align-items:flex-end;flex-wrap:nowrap}
+ .with-mark .pr-number{width:auto;border:0;padding:0;margin:0;text-align:right}
+}
 .review{display:inline-flex;gap:.39em;white-space:nowrap}
 .review .gh-word{width:5.24em}
 a.profile-link{display:inline-flex;min-width:3.85rem;min-height:2.875rem;gap:.5rem;justify-content:center;padding:.42rem .68rem;line-height:1;background:var(--panel);border:1px solid #7794a8;border-radius:8px;text-decoration:none}
@@ -177,7 +191,7 @@ a.profile-link:hover{border-color:var(--link);background:#253b4d}
 @media(max-width:25rem){
 }
 @media print{
- .grafana-word,.tokio-word,.gh-word,.social-icon{background:#142432;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .grafana-word,.tokio-word,.gh-word,.social-icon,.with-mark .language-icon{background:#142432;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
 @media(max-width:68rem){
