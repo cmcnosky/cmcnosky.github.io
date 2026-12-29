@@ -178,6 +178,13 @@ footer{gap:.9rem 1.5rem;justify-content:space-between;flex-wrap:wrap;border-top:
 /* Standard GitHub link: <a class="button review">Review on [github-full.svg] ↗</a>. See README, "GitHub links". */
 .review{display:inline-flex;gap:.39em;white-space:nowrap}
 .review .gh-word{width:5.24em}
+@media screen and (forced-colors:none){
+ .button.review{background:#39ff14;border-color:#39ff14;color:#071507}
+ .button.review .gh-word{filter:brightness(0)}
+ .button.review:hover{background:#7eff5e;border-color:#7eff5e}
+ .button.review:active{background:#29df0b;border-color:#29df0b}
+ .button.review:focus{outline:3px solid var(--ink);outline-offset:4px}
+}
 a.profile-link{display:inline-flex;min-width:3.85rem;min-height:2.875rem;gap:.5rem;justify-content:center;padding:.42rem .68rem;line-height:1;background:var(--panel);border:1px solid #7794a8;border-radius:8px;text-decoration:none}
 a.profile-link:hover{border-color:var(--link);background:#253b4d}
 .social-icon{width:auto;height:1.53rem}
