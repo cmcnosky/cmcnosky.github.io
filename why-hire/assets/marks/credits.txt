@@ -7,7 +7,7 @@ These independent open-source contributions do not imply affiliation with, spons
 https://grafana.com/
 https://github.com/grafana/grafana/blob/main/public/img/grafana_text_logo_light.svg
 
-Rust logo © Rust Foundation. Unmodified white-outline version.
+Rust logo © Rust Foundation. White-outline original, displayed in orange using CSS.
 https://github.com/rust-lang/rust-artwork/blob/main/logo/README.md
 Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
@@ -27,7 +27,7 @@ https://cleargraindocs.com/
 High Pie
 High Pie website artwork
 
-Tokio horizontal logo
+Tokio horizontal logo, displayed in blue using CSS
 https://github.com/tokio-rs/website/blob/master/public/img/tokio-horizontal.svg
 
 Copyright (c) 2020 Carl Lerche
