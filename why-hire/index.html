@@ -37,7 +37,7 @@
       <h1 id="hero-heading">I turn unfamiliar problems into<br><em>tested results.</em></h1>
     </div>
     <div class="intro">
-      <p class="pitch"><strong>Firelink, a download manager, used my <a href="#firelink">Tokio feature</a> to replace two versions of the same code with one.</strong> I took a five-year-old request through testing and review. Firelink <a href="https://github.com/nimbold/Firelink/releases/tag/v1.6.3">shipped the result</a> in its desktop app.</p>
+      <p class="pitch"><strong>Firelink, a download manager, used my <a href="#firelink">Tokio feature</a> to replace two versions of the same code with one.</strong> I took a five-year-old request through testing and review. Firelink has shipped the change in <a href="#firelink">four consecutive releases</a>.</p>
       <p class="seeking">I’m looking for product operations, business analysis, or project delivery work. I’m based in Dallas–Fort Worth and open to relocation.</p>
       <div class="actions">
         <a class="button primary" href="./Chris-McNosky-General-Resume.pdf">View résumé <span class="format">PDF</span> <span aria-hidden="true">↗</span></a>
@@ -65,6 +65,7 @@
           <li><strong>Dec 20, 2026</strong><p><a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> shipped with the new feature.</p></li>
           <li><strong>Dec 21, 2026</strong><p>Firelink replaced <a href="https://github.com/nimbold/Firelink/blob/v1.6.2/src-tauri/src/renderer.rs#L315-L327">two code paths</a> with <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">one shared block</a> and added a <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
           <li><strong>Dec 22, 2026</strong><p>Firelink shipped <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L398-L407">the change</a> in <a href="https://github.com/nimbold/Firelink/releases/tag/v1.6.3">version 1.6.3</a> for Linux, macOS, and Windows.</p></li>
+          <li><strong>Dec 23–29, 2026</strong><p>The same routine remains in <a href="https://github.com/nimbold/Firelink/blob/v1.6.4/src-tauri/src/renderer.rs#L398-L407">1.6.4</a>, <a href="https://github.com/nimbold/Firelink/blob/v1.6.5/src-tauri/src/renderer.rs#L398-L407">1.6.5</a>, and <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">1.6.6</a>, alongside its <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
         </ol>
       </div>
       <div class="detailrow"><details>
@@ -79,7 +80,7 @@
               <div class="sources">
                 <a href="https://github.com/nimbold/Firelink/actions/runs/51113020696/job/157940156571">Linux checks</a>
                 <a href="https://github.com/nimbold/Firelink/actions/runs/51113020696/job/157940153916">macOS checks</a>
-                <a href="https://github.com/nimbold/Firelink/blob/v1.6.4/src-tauri/src/renderer.rs#L398-L407">Also in 1.6.4</a>
+                <a href="https://github.com/nimbold/Firelink/releases/tag/v1.6.6">Firelink 1.6.6 release</a>
               </div>
             </div>
             <table>
@@ -112,7 +113,7 @@
             </div>
             <div>
               <h4>Review and testing</h4>
-              <p>I submitted the change on August 20, 2026. Tokio merged my original feature code and tests on October 21.</p>
+              <p>I submitted the change on August 20, 2026. Tokio merged my original feature code and tests on October 21. The feature shipped in 1.55.0 and remains in <a href="https://github.com/tokio-rs/tokio/blob/tokio-1.55.1/tokio/src/macros/select.rs#L33-L40">Tokio 1.55.1</a>.</p>
               <p>Tests covered selection fairness, existing syntax, caller-defined features, preconditions, all-disabled cases, and the 64-branch limit.</p>
               <p>A reviewer asked whether generated code might grow exponentially. With 10 and 64 enabled branches, two Rust versions each produced one final selection body. A deliberately exponential example confirmed the measurement could detect that pattern.</p>
             </div>
@@ -136,7 +137,7 @@
         </div>
         <div class="case-story">
           <h4>Opening dashboards in the right organization</h4>
-          <p>Shared links could open the wrong organization or fail to load. I defined when to include the organization ID and checked five cases across self-hosted Grafana and Grafana Cloud. Maintainers merged the fix.</p>
+          <p>A dashboard link could open the wrong organization or fail to load. I defined when to include the organization ID. <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">Grafana 13.4.1</a> includes my fix and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five regression tests</a> for self-hosted and cloud installations.</p>
         </div>
         <div class="release-record">
           <h4>Where the fix appears</h4>
@@ -165,7 +166,7 @@
           </div>
           <div class="technical">
             <h4>How to check the release notes</h4>
-            <p>Find Grafana in each Big Bang package list. <a href="https://docs-bigbang.dso.mil/4.0.0/release-notes/">Big Bang 4.0.0</a> lists <a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/api/short_url.go#L230-L235">Grafana 13.3.0</a>. <a href="https://docs-bigbang.dso.mil/4.2.0/release-notes/">Big Bang 4.2.0</a> lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">Grafana 13.3.1</a>. Both contain the fix. The lists identify software versions. They don’t show which teams deployed them or opened a shared link.</p>
+            <p>Find Grafana in each Big Bang package list. <a href="https://docs-bigbang.dso.mil/4.0.0/release-notes/">Big Bang 4.0.0</a> lists <a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/api/short_url.go#L230-L235">Grafana 13.3.0</a>. <a href="https://docs-bigbang.dso.mil/4.2.0/release-notes/">Big Bang 4.2.0</a> lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">Grafana 13.3.1</a>. I also checked the repair in <a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/api/short_url.go#L230-L235">13.3.2</a>, <a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/api/short_url.go#L230-L235">13.4.0</a>, and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a>. All five versions contain the fix. The lists identify software versions. They don’t show which teams deployed them or opened a shared link.</p>
           </div>
           <div class="sources">
             <a href="https://github.com/grafana/grafana/pull/131070/files">Implementation and tests</a>
@@ -271,7 +272,7 @@
     <h2 id="reach-title">Where the releases appear</h2>
     <a href="#firelink">See how Firelink used the feature <span aria-hidden="true">↑</span></a>
   </div>
-  <p class="record-note"><a href="https://github.com/nimbold/Firelink/blob/v1.6.4/src-tauri/src/renderer.rs#L398-L407">Firelink’s code</a> shows the feature in use. These 20 records show which releases other projects list. They don’t establish whether those projects ran the specific changes in production.</p>
+  <p class="record-note"><a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">Firelink’s code</a> shows the feature in use. These 20 records show which releases other projects list. They don’t establish whether those projects ran the specific changes in production.</p>
   <div class="pair">
     <div class="records">
       <h3>Tokio 1.55.0</h3>
