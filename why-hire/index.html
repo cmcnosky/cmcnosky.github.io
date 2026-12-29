@@ -21,7 +21,7 @@
   <meta name="theme-color" content="#0c1622">
   <link rel="canonical" href="https://cmcnosky.github.io/why-hire/">
   <link rel="icon" href="/why-hire/assets/cm-dec23.svg">
-  <link rel="stylesheet" href="./profile.css?v=1226-github">
+  <link rel="stylesheet" href="./profile.css?v=1229-career">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
       <h1 id="hero-heading">I turn unfamiliar problems into<br><em>tested results.</em></h1>
     </div>
     <div class="intro">
-      <p class="pitch"><strong>Firelink, a download manager, used my <a href="#firelink">Tokio feature</a> to replace two versions of the same code with one.</strong> I took a five-year-old request through testing and review. Firelink has shipped the change in <a href="#firelink">four consecutive releases</a>.</p>
+      <p class="pitch"><strong>Firelink, a download manager, used my <a href="#firelink">Tokio feature</a> to replace two versions of the same code with one.</strong> I turned a five-year-old request into test cases and took the change through review. Firelink has used it in <a href="#firelink">four consecutive releases</a>.</p>
       <p class="seeking">I’m looking for product operations, business analysis, or project delivery work. I’m based in Dallas–Fort Worth and open to relocation.</p>
       <div class="actions">
         <a class="button primary" href="./Chris-McNosky-General-Resume.pdf">View résumé <span class="format">PDF</span> <span aria-hidden="true">↗</span></a>
@@ -54,8 +54,8 @@
       <div class="story">
         <div class="project-line"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="project-context with-mark"><span class="language-name"><img src="./assets/marks/rust.svg" alt="Rust" aria-hidden="true" class="language-icon" width="44" height="44">Rust</span><span class="pr-number">PR #8374</span></span></div>
         <h3 id="tokio-heading">One place to update shared code</h3>
-        <p>Firelink, a download manager, waits for a timer on every operating system. On Linux, it also waits for a window signal. Developers can now change the shared logic in one place without losing the Linux behavior.</p>
-        <p>I turned the request into test cases for Tokio, a software library for Rust. When a maintainer asked whether the generated code could grow exponentially, I answered with <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">compiler measurements</a>. Tokio merged the original feature code and tests.</p>
+        <p>Firelink used to maintain two versions of the same routine because Linux needed an extra step when a window reopened. Now developers can change the timer logic once for Linux, macOS, and Windows.</p>
+        <p>A Tokio reviewer asked whether my change could make the generated code grow exponentially. I tested 10 and 64 branches on two versions of the Rust compiler. The <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">compiler measurements</a> showed a single selection block in every case. Tokio merged the original feature code and tests.</p>
         <div class="sources"><a class="button review" aria-label="Review on GitHub — Tokio pull request" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
       </div>
       <div id="firelink" aria-labelledby="firelink-heading">
@@ -137,11 +137,11 @@
         </div>
         <div class="case-story">
           <h4>Opening dashboards in the right organization</h4>
-          <p>A dashboard link could open the wrong organization or fail to load. I defined when to include the organization ID. <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">Grafana 13.4.1</a> includes my fix and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five regression tests</a> for self-hosted and cloud installations.</p>
+          <p>A shared dashboard link could open the wrong organization. One test pairs the label <code>org-999</code> with active organization 5. My fix uses 5, even when the label disagrees. <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">Grafana 13.4.1</a> includes my fix and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five regression tests</a> for self-hosted and cloud installations.</p>
         </div>
-        <div class="release-record">
-          <h4>Where the fix appears</h4>
-          <p><a href="https://p1.dso.mil/about">Platform One</a>, part of the U.S. Department of the Air Force, lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">Grafana 13.3.1</a> in its <a href="https://docs-bigbang.dso.mil/4.2.0/release-notes/">Big Bang 4.2.0 release notes</a>. That version contains my fix. <a href="#reach">Compare Microsoft and AWS project records</a>.</p>
+        <div class="release-record" id="platform-one">
+          <h4>Which release does Platform One list?</h4>
+          <p><a href="https://p1.dso.mil/about">Platform One</a>, part of the U.S. Department of the Air Force, lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">Grafana 13.3.1</a> in its <a href="https://docs-bigbang.dso.mil/4.2.0/release-notes/">Big Bang 4.2.0 release notes</a>. That version contains the fix. The listing establishes the version only. <a href="#reach">Compare the Microsoft and AWS records</a>.</p>
         </div>
         <div class="case-actions">
           <a class="button review" aria-label="Review on GitHub — Grafana pull request" href="https://github.com/grafana/grafana/pull/131070">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
@@ -188,7 +188,7 @@
         </picture>
       </a>
       <div class="project-body">
-        <p>I built Blue Star’s website from the ground up through Cleargrain Docs. I now operate the site and help customers use it.</p>
+        <p>I built and launched this website through Cleargrain Docs. I now operate it and help customers send the information needed for an estimate.</p>
         <p>Homeowners can request an estimate with a photo or a short description. Contractors can send plans, scope, and a bid deadline for the owner to review.</p>
         <div class="project-actions">
           <a class="button" href="https://www.bluestarsprayfoam.com/">Visit live site <span aria-hidden="true">↗︎</span></a>
@@ -206,7 +206,7 @@
         <article id="supplier-review">
           <p class="label">Data reconciliation</p>
           <h3>Three files, one supplier report</h3>
-          <p>In three public spending files, 82 supplier names varied only in capitalization or spacing. I grouped the variants, preserved all 7,787 rows, and checked each monthly total against the source.</p>
+          <p>I reconciled three public spending files. Across 82 supplier groups, names differed only in spacing or capitalization. I matched the variants, kept all 7,787 rows, and checked every monthly total against the original.</p>
           <a href="https://cleargraindocs.com/work/procurement">Inspect the workbook and checks <span aria-hidden="true">↗︎</span></a>
         </article>
         <article>
@@ -225,11 +225,10 @@
     </section><section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="heading"><h2 id="experience-heading">Experience &amp; education</h2></div>
       <div class="background-grid">
-        <div class="history">
           <article>
             <div class="job"><h3 class="org"><img src="./assets/marks/cleargrain-mark.png" alt="Cleargrain Docs" class="org-icon" width="36" height="36" aria-hidden="true">Cleargrain Docs</h3><p>2026 – present</p></div>
             <p class="role">Founder · Websites and business tools</p>
-            <p>I work with clients to define what people need to do, what information they have, and what a usable result looks like. I launched Blue Star’s website and published eight work samples, including spreadsheets and written procedures.</p>
+            <p>I design websites and business tools around the decisions people need to make. I built and launched Blue Star’s website and published work samples that include supplier analysis and a file handover procedure.</p>
             <div class="sources">
               <a href="#website-projects">Blue Star website</a>
               <a href="https://cleargraindocs.com/work/shared-drive-handover-sop">Handover procedure</a>
@@ -239,20 +238,24 @@
           <article id="blue-star" aria-labelledby="blue-star-heading">
             <div class="job"><h3 id="blue-star-heading" class="org"><img src="./assets/marks/blue-star.png" alt="Blue Star Spray Foam" class="org-icon" width="36" height="36" aria-hidden="true">Blue Star Spray Foam</h3><p>2026 – present</p></div>
             <p class="role">Customer Service &amp; Outreach</p>
-            <p>I run the website and help homeowners request estimates. I pass commercial plans and bid deadlines to the owner for review. If a customer raises a concern about a finished job, I bring it to the owner for follow-up.</p>
+            <p>I operate the website and help homeowners request estimates. I pass commercial plans and bid deadlines to the owner for review. If a customer raises a concern about a finished job, I bring it to the owner for follow-up.</p>
             <p>I read commercial bid notices to see whether the job calls for spray foam. I check who can bid, when contractors must qualify, and when pricing is due. If the scope is unclear, I draft questions for the general contractor.</p>
             <div class="sources">
               <a href="https://www.bluestarsprayfoam.com/project.html">Homeowner estimate form ↗</a>
               <a href="https://www.bluestarsprayfoam.com/project.html?type=bid">Commercial bid form ↗</a>
             </div>
           </article>
-        </div>
-        <div class="credentials">
+
           <article id="high-pie">
             <div class="job"><h3 class="org"><img src="./assets/marks/high-pie.svg" alt="High Pie" class="org-icon pie" width="36" height="36" aria-hidden="true">High Pie</h3><p>October 2022 – present</p></div>
             <p class="role">Founder and sole operator</p>
             <p>I manage sourcing, pricing, inventory, and fulfillment. I trace discrepancies across orders, invoices, and deliveries and resolve them with suppliers or customers.</p>
-            <p>I reviewed a vendor’s online store design. Checkout and payments had to work at launch. Final product photos could wait.</p>
+            <p>In a vendor’s store proposal, I prioritized checkout and payments over final product photography.</p>
+          </article>
+          <article id="lennar">
+            <div class="job"><h3>Lennar</h3><p>2018 – 2022</p></div>
+            <p class="role">Purchasing Coordinator</p>
+            <p>I matched vendor bids to contracts and budgets, resolved cost discrepancies, and coordinated purchasing to meet construction deadlines.</p>
           </article>
           <article id="unt-advising">
             <div class="job"><h3>University of North Texas</h3><p>2008 – 2009</p></div>
@@ -264,7 +267,6 @@
             <p><strong>University of North Texas</strong>B.A. in Sociology with minors in Economics and History</p>
             <p><strong>Brooklyn Law School</strong>Coursework toward a J.D., 2014–2017. Degree not conferred.</p>
           </div>
-        </div>
       </div>
     </section>
 <section class="section" id="reach" aria-labelledby="reach-title">
@@ -322,6 +324,9 @@
         </a>
         <a class="file" href="./Chris-McNosky-Tokio-Grafana-Case-Studies.pdf">
           <span><span class="case-pair"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="case-join">and</span><img src="./assets/marks/grafana-light.svg" alt="Grafana" class="grafana-word" width="153" height="36"></span><small>Case studies · 2 pages · PDF</small></span><span aria-hidden="true">↗︎</span>
+        </a>
+        <a class="file" href="./Chris%20McNosky%20Resume.pdf">
+          <span>Résumé with both case studies<small>3 pages · PDF</small></span><span aria-hidden="true">↗</span>
         </a>
         <a href="./resume/">All PDF downloads <span aria-hidden="true">→</span></a>
       </section>

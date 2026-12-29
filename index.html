@@ -21,7 +21,7 @@
   <meta name="theme-color" content="#0c1622">
   <link rel="canonical" href="https://cmcnosky.github.io/">
   <link rel="icon" href="/why-hire/assets/cm-dec23.svg">
-  <link rel="stylesheet" href="/why-hire/profile.css?v=1226-github">
+  <link rel="stylesheet" href="/why-hire/profile.css?v=1229-career">
 </head>
 <body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,12 +33,12 @@
   <main id="main" class="wrap" tabindex="-1">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="headline">
-        <p class="label field">Chris McNosky <b>/</b> Work samples</p>
+        <p class="label field">Product operations <b>/</b> Business analysis</p>
         <h1 id="hero-heading">Firelink used my<br><em>Tokio feature.</em></h1>
       </div>
       <div class="intro">
-        <p class="pitch"><strong>Firelink’s developers can now <a href="/why-hire/#firelink">update shared code in one place</a> across Linux, macOS, and Windows.</strong> I helped turn a five-year-old request into a tested feature that the download manager <a href="https://github.com/nimbold/Firelink/releases/tag/v1.6.3">shipped in version 1.6.3</a>.</p>
-        <div class="actions"><a class="button primary" href="/why-hire/">Why Hire Me <span aria-hidden="true">→</span></a><a class="button" href="#projects">Work samples <span aria-hidden="true">↓</span></a></div>
+        <p class="pitch"><strong>Firelink’s developers can now <a href="/why-hire/#firelink">update shared code in one place</a> across Linux, macOS, and Windows.</strong> I helped deliver a five-year-old request for Tokio, a Rust software library. Firelink, a download manager, first <a href="https://github.com/nimbold/Firelink/releases/tag/v1.6.3">shipped it in version 1.6.3</a>.</p>
+        <div class="actions"><a class="button primary" href="/why-hire/">Why Hire Me <span aria-hidden="true">→</span></a><a class="button" href="/why-hire/Chris-McNosky-General-Resume.pdf">Résumé <span class="format">PDF</span> <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
@@ -48,8 +48,8 @@
         <article class="feature" id="tokio">
           <div class="project-line"><img src="/why-hire/assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="project-context with-mark"><span class="language-name"><img src="/why-hire/assets/marks/rust.svg" alt="Rust" aria-hidden="true" class="language-icon" width="44" height="44">Rust</span><span class="pr-number">PR #8374</span></span></div>
           <time class="mergeDate merged" datetime="2026-12-20">Released December 20, 2026</time>
-          <h3>How Firelink simplified its code</h3>
-          <p>Firelink had two versions of the same code because Linux needed one extra step. I helped add a feature to <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> that let Firelink <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">combine both versions</a> while keeping that step on Linux. Firelink kept that single routine in <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">four releases, from 1.6.3 through 1.6.6</a>.</p>
+          <h3>One routine across three operating systems</h3>
+          <p>Linux needed one extra step, so Firelink maintained two versions of the same routine. I defined tests for a feature in <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> that let Firelink <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">combine both versions</a> while keeping that step on Linux. The shared routine appears in <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">four releases, from 1.6.3 through 1.6.6</a>.</p>
           <p>Projects from <a href="https://github.com/google/ippusb/blob/1c70a2cffa5f827b4b98e26433e2ca9f1d88a11e/Cargo.lock#L282-L285">Google</a>, <a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/718e0ef1efcce6eeec84948c45bd72705d3bf3a0/Cargo.lock#L3956-L3959">NVIDIA</a>, <a href="https://github.com/meta/flow/blob/b9d5e64697d75c5882539973824b483f68c10335/Cargo.lock#L4953-L4956">Meta</a>, <a href="https://github.com/intel/confidential-computing.tee.dcap.k8s.qgs/blob/2842ad2d8856ea6888bf7241a3c40569e3050bab/Cargo.lock#L2549-L2552">Intel</a>, <a href="https://github.com/cloudflare/flagship/blob/cd9f2525ee389d029d0ca3d3a8656971a6ba0a83/sdks/rust/Cargo.lock#L1405-L1408">Cloudflare</a>, and <a href="https://github.com/WhatsApp/erlang-language-platform/blob/9905b6953c4a39dc2e2c2943fe203fba82e540f6/Cargo.lock#L2884-L2887">WhatsApp</a> list Tokio 1.55.0 in their dependency files.</p>
           <div class="evidenceLinks caseActions">
             <a class="button primary" href="/why-hire/#tokio-contribution">Tokio case study <span aria-hidden="true">→</span></a>
@@ -59,8 +59,8 @@
         <article class="feature" id="grafana">
           <div class="project-line"><img src="/why-hire/assets/marks/grafana-light.svg" alt="Grafana" class="grafana-word" width="153" height="36"><span class="project-context">Go<span class="pr-number">PR #131070</span></span></div>
           <time class="mergeDate merged" datetime="2026-09-25">Merged September 25, 2026</time>
-          <h3>How I helped fix shared dashboard links</h3>
-          <p>I helped fix dashboard links that could open the wrong organization. <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">Grafana 13.4.1</a> includes the fix and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five tests</a> for cloud and self-hosted setups. <a href="https://p1.dso.mil/about">Platform One</a>, part of the U.S. Department of the Air Force, lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">a version with the fix</a> in its <a href="https://docs-bigbang.dso.mil/4.2.0/release-notes/">Big Bang 4.2.0 release notes</a>.</p>
+          <h3>Keeping dashboard links in the right organization</h3>
+          <p>When a stored label said <code>org-999</code> and the active organization was 5, the link needed to use 5. I made that conflict a test case. <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">Grafana 13.4.1</a> includes the fix and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five tests</a> for cloud and self-hosted setups. <a href="/why-hire/#platform-one">Platform One</a>, part of the U.S. Department of the Air Force, lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">a version with the fix</a> in its <a href="https://docs-bigbang.dso.mil/4.2.0/release-notes/">Big Bang 4.2.0 release notes</a>.</p>
           <p>Records for <a href="https://github.com/microsoft/junco/blob/7f83c5dbcf829d19a11454ce65046d92f31d14b6/docker-compose.yml#L49-L67">Microsoft Junco</a>, <a href="https://github.com/aws-solutions-library-samples/global-capacity-orchestrator-on-aws/blob/a78f72c84d2f67ded99eec17ce3be8775e17fbc1/docs/UPGRADING.md#L1813-L1818">an AWS sample guide</a>, <a href="https://github.com/linux-on-ibm-z/dockerfile-examples/blob/c6c948b174bdf69cd08182d53f22e406707dced2/Grafana/Dockerfile#L1-L20">a Linux on IBM Z example</a>, and <a href="https://github.com/apache/devlake/blob/v1.0.3/grafana/Dockerfile#L16-L18">Apache DevLake</a> also list versions containing the fix.</p>
           <div class="evidenceLinks caseActions">
             <a class="button primary" href="/why-hire/#grafana-contribution">Grafana case study <span aria-hidden="true">→</span></a>
