@@ -6,6 +6,8 @@
 
 I work in product operations, business analysis, and project delivery. This portfolio includes released software changes, business workflows, and the tests behind them.
 
+**Tools** · SAP S/4HANA (4 years), Excel, Power Query, Power Pivot, Git, and GitHub
+
 ## Featured work
 
 - <img src="why-hire/assets/marks/tokio-github.png" alt="Tokio" height="36" align="absmiddle"> <img src="why-hire/assets/marks/rust.svg" alt="Rust" height="26" align="absmiddle"> **Contribution** · [Tokio 1.55.0](https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0) shipped on December 20, 2026 with support for conditional `select!` branches. The Rust library now omits disabled branches before it generates storage and polling code. [PR #8374](https://github.com/tokio-rs/tokio/pull/8374), submitted August 20 and merged October 21, 2026, resolved [a request from July 20, 2021](https://github.com/tokio-rs/tokio/issues/3974). The review includes regression tests and compiler measurements. The feature remains in [Tokio 1.55.1](https://github.com/tokio-rs/tokio/blob/tokio-1.55.1/tokio/src/macros/select.rs#L33-L40). [Firelink used the feature and added a regression test](https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb). Its developers [shipped the change](https://github.com/nimbold/Firelink/releases/tag/v1.6.3) in version 1.6.3. [Timeline, comparison, and evidence](https://cmcnosky.github.io/why-hire/#firelink).
