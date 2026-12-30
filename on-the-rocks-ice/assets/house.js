@@ -312,7 +312,13 @@
     $("#pour-caption").textContent = p.label;
     $(".shot-tag").href = local(p.link);
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-      image.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 300 });
+      image.animate(
+        [
+          { opacity: 0.65, transform: "scale(1.032)" },
+          { opacity: 1, transform: "scale(1)" },
+        ],
+        { duration: 480, easing: "ease-out" },
+      );
   }
   function step(i) {
     active = (i + photos.length) % photos.length;
@@ -380,6 +386,25 @@
     });
     buttonWith($("#enlarge"), () => view(selected));
     buttonWith($("#pour-shot"), () => view(selected));
+    const sheen = document.createElement("span");
+    sheen.className = "specular";
+    hero.append(sheen);
+    hero.addEventListener("pointermove", (e) => {
+      if (
+        e.pointerType === "touch" ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        return;
+      const b = hero.getBoundingClientRect();
+      sheen.style.setProperty(
+        "--light",
+        ((e.clientX - b.left) / b.width) * 100 + "%",
+      );
+      sheen.style.setProperty(
+        "--height",
+        ((e.clientY - b.top) / b.height) * 100 + "%",
+      );
+    });
     swipe(hero, (delta) => select(selected + delta));
     select(0);
   }

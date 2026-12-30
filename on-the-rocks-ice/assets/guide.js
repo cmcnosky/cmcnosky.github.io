@@ -7,6 +7,11 @@
     reset = document.querySelector("#reset-fit");
   const cards = Array.from(document.querySelectorAll(".cut-card"));
   let metric = false;
+  for (const card of cards) {
+    const info = document.createElement("span");
+    info.className = "clearance";
+    card.querySelector(".verdict").append(info);
+  }
   const measures = [widthInput, depthInput];
   function inInches(input) {
     return input.valueAsNumber / (metric ? 25.4 : 1);
@@ -34,6 +39,7 @@
     handoff();
     cards.forEach((card) => {
       card.removeAttribute("data-fit");
+      card.querySelector(".clearance").textContent = "";
       card.querySelector(".verdict b").textContent = "Suggested glass size";
     });
     summary.textContent = "Compare all three cuts or try a sample glass.";
@@ -47,6 +53,26 @@
       const tooNarrow = w + 1e-8 < Number(card.dataset.width),
         tooShort = d + 1e-8 < Number(card.dataset.depth);
       const fits = !(tooNarrow || tooShort);
+      const gap = (x) => {
+        const mm = metric ? 25.4 : 1;
+        const margin = Math.abs(x) * mm;
+        const step = metric ? 0.1 : 0.01;
+        return (
+          (margin > 1e-6 && margin < step
+            ? "<" + step
+            : String(+margin.toFixed(metric ? 1 : 2))) + (metric ? " mm" : "″")
+        );
+      };
+      const dx = w - Number(card.dataset.width),
+        dy = d - Number(card.dataset.depth);
+      const label = (x, dimension) =>
+        dimension +
+        " " +
+        (Math.abs(x) < 1e-6
+          ? "at minimum"
+          : gap(x) + (x < 0 ? " short" : " to spare"));
+      card.querySelector(".clearance").textContent =
+        label(dx, "Width") + " · " + label(dy, "Depth");
       if (fits) matches.push(card.dataset.name);
       card.dataset.fit = fits ? "yes" : "no";
       card.querySelector(".verdict b").textContent = fits

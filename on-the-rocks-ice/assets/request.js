@@ -588,6 +588,8 @@
   });
   const exportPayload = () => ({
     id: review.id,
+    format: "otr-2",
+    mix: activeMix() ? [...mix] : null,
     name: mode === "reorder" ? value("reorder_name") : value("contact_name"),
     email: mode === "reorder" ? value("reorder_email") : value("reply_email"),
     phone: mode === "reorder" ? "" : value("phone"),
@@ -622,6 +624,11 @@
       id: globalThis.crypto?.randomUUID?.() || String(Date.now()),
       ...built,
     };
+    built.body = built.body.replace(
+      "Hi On The Rocks Ice,",
+      "Hi On The Rocks Ice,\n\nRequest ID: " + review.id,
+    );
+    review.body = built.body;
     draftText.value = built.body;
     const subjectOnly =
       "mailto:info@ontherocksicellc.com?subject=" +
