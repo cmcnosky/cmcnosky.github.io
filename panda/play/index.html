@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Platform 150 • Panda Panda Runner web demo</title>
+    <meta
+      name="description"
+      content="One tap to jump. Can your panda clear the luggage and catch all ten tickets before the train arrives? Play a free 150-metre web demo."
+    />
+    <meta name="theme-color" content="#0d3127" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta property="og:title" content="Can you catch the train? • Panda Panda Runner" />
+    <meta
+      property="og:description"
+      content="Tap to jump the suitcases in a free 150-metre web demo. Can you get all 10 tickets?"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cmcnosky.github.io/panda/play/" />
+    <meta property="og:image" content="https://cmcnosky.github.io/panda/media/train-share.jpg" />
+    <meta property="og:image:width" content="1254" />
+    <meta property="og:image:height" content="1254" />
+    <meta
+      property="og:image:alt"
+      content="A red-scarfed panda races an express train in the mountains."
+    />
+    <link rel="apple-touch-icon" href="../media/touch.png" />
+    <link rel="icon" href="../media/icon.png" />
+    <link rel="preload" href="../media/lilita-one.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="valley.webp" as="image" />
+    <link rel="stylesheet" href="play.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../" aria-label="Back to Panda Panda Runner" class="home"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M12 4l-8 8 8 8" /></svg>Panda
+          Panda Runner</a
+        >
+        <div class="tools">
+          <button type="button" id="sound" aria-label="Sound effects" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              <path class="off" d="m16 10 5 5m0-5-5 5" />
+              <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+            </svg>
+          </button>
+          <button type="button" id="pause" aria-label="Pause run" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="bars" d="M8 5v14m8-14v14" />
+              <path class="triangle" d="m7 5 11 7-11 7z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section id="game" aria-labelledby="title" data-state="ready">
+        <div id="field">
+          <div class="brand">
+            <h1 id="title">Platform 150<span>.</span></h1>
+            <span class="tag">Web demo</span>
+          </div>
+          <div class="scene">
+            <canvas
+              id="platform"
+              width="800"
+              height="720"
+              aria-label="Running panda on a station platform. Tap or press Space to jump."
+              role="img"
+            ></canvas>
+            <div class="scoreboard">
+              <div class="readout">
+                <span><b id="metres">0</b> / 150 m</span
+                ><span class="ticket"
+                  ><svg aria-hidden="true" viewBox="0 0 30 22">
+                    <path
+                      d="M2 2h26v6a3 3 0 0 0 0 6v6H2v-6a3 3 0 0 0 0-6Z"
+                      fill="#ffb83e"
+                      stroke="#593913"
+                    />
+                    <path d="M20 3v16" stroke-dasharray="2 2" />
+                    <path
+                      d="m11 5 1.7 3.7 4 .5-3 3 .7 4-3.4-2-3.5 2 .7-4-3-3 4-.5z"
+                      fill="#8e380b"
+                      stroke="none"
+                    /></svg
+                  ><b id="tickets">0</b> / 10</span
+                >
+              </div>
+              <progress max="150" value="0" id="progress" aria-label="Metres run">0</progress>
+            </div>
+            <div id="outcome" role="status" hidden>
+              <span class="tag" id="eyebrow"></span>
+              <h2 id="headline"></h2>
+              <p id="details"></p>
+            </div>
+          </div>
+        </div>
+        <div class="stub">
+          <div class="copy">
+            <p id="instruction">Jump the suitcases. Grab the tickets.</p>
+            <p id="record">Make it 150 m to catch the train.</p>
+          </div>
+          <div class="controls">
+            <button type="button" id="jump" aria-describedby="instruction">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 8-8 8 8" /></svg
+              ><span>Tap to start</span>
+            </button>
+            <button type="button" id="share" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 14V2M7 7l5-5 5 5M5 10H3v11h18V10h-2" /></svg
+              ><span>Challenge</span>
+            </button>
+          </div>
+          <input id="manual" aria-label="Challenge link" readonly hidden />
+          <div id="status" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+      <footer>
+        <a class="store" href="https://apps.apple.com/us/app/panda-panda-runner/id6814941338"
+          >Full game for Apple&nbsp;Watch · US $1.99
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></svg
+        ></a>
+        <p>Original web course &nbsp;·&nbsp; <a href="../#game">See the Apple&nbsp;Watch game</a></p>
+      </footer>
+      <noscript>Enable JavaScript to play this course.</noscript>
+    </main>
+    <script type="module" src="run.js"></script>
+  </body>
+</html>

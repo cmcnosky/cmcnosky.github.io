@@ -1,14 +1,20 @@
 // This worker only controls the Panda preview. Bump the version when any
-// offline asset changes. The previous worker keeps its tabs until closed.
+// offline asset changes. This additive update also serves open tabs.
 const prefix = 'cmcnosky-panda-preview-'
 const format = new URL(self.location.href).searchParams.get('clip') === 'webm' ? 'webm' : 'mp4'
-const version = prefix + 'v2-' + format
+const version = prefix + 'v3-' + format
 const base = self.registration.scope
 const files = [
   './',
   'site.css',
   'site.js',
   'qr.js',
+  'play/',
+  'play/play.css',
+  'play/course.js',
+  'play/scene.js',
+  'play/run.js',
+  'play/valley.webp',
   'media/coffee.webp',
   'media/train.webp',
   'media/run.' + format,
@@ -26,7 +32,8 @@ self.addEventListener('install', (ev) => {
   ev.waitUntil(
     caches
       .open(version)
-      .then((cache) => cache.addAll(urls.map((url) => new Request(url, { cache: 'no-cache' })))),
+      .then((cache) => cache.addAll(urls.map((url) => new Request(url, { cache: 'no-cache' }))))
+      .then(() => self.skipWaiting()),
   )
 })
 self.addEventListener('activate', (ev) => {
@@ -73,5 +80,10 @@ self.addEventListener('fetch', (ev) => {
     (url.pathname === new URL(base).pathname || url.href.split('?')[0] === base + 'index.html')
   )
     url.href = base
+  if (
+    request.mode === 'navigate' &&
+    [base + 'play/', base + 'play/index.html'].includes(url.href.split('?')[0])
+  )
+    url.href = base + 'play/'
   if (urls.includes(url.href)) ev.respondWith(respond(request, url.href))
 })

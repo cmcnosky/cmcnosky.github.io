@@ -1109,6 +1109,7 @@ header {
   border-bottom: 1px solid #16352330;
 }
 .hero .scene {
+  pointer-events: none;
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
@@ -1294,5 +1295,37 @@ header {
   .send .pill {
     padding: 0.8em;
     font-size: 13px;
+  }
+}
+
+.intro .play-demo {
+  background: #bf360d;
+  color: white;
+  box-shadow: 0 4px 0 #812709;
+  padding: 0.94em 1.55em;
+  font-size: clamp(16px, 1.25vw, 22px);
+  gap: 0.48em;
+}
+.play-demo svg {
+  width: 1.14em;
+  height: 1.14em;
+  fill: currentColor;
+}
+.intro .play-demo:hover {
+  background: #a72e0a;
+}
+.intro .play-demo:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #812709;
+}
+@media (max-width: 870px) {
+  .intro .play-demo {
+    padding: 0.86em 1.25em;
+  }
+}
+@media (max-width: 360px) {
+  .intro .play-demo {
+    font-size: 15px;
+    padding: 0.86em 1em;
   }
 }

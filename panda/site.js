@@ -275,6 +275,12 @@ const offlineAssets = [
   'site.js',
   'site.css',
   'qr.js',
+  'play/',
+  'play/play.css',
+  'play/course.js',
+  'play/scene.js',
+  'play/run.js',
+  'play/valley.webp',
   'media/coffee.webp',
   'media/train.webp',
   'media/run.' + format,
@@ -331,7 +337,7 @@ async function diagnostics() {
       ? 'Preparing…'
       : 'Not saved'
   $('cacheHint').textContent = ok
-    ? 'Try airplane mode and reload this tab. Switch scenes, make a card or replay the clip.'
+    ? 'Try airplane mode and reload this tab. Play the demo, make a card or replay the clip.'
     : installing
       ? 'This browser is preparing the offline copy.'
       : 'Use this preview online. Offline storage may be unavailable or disabled.'
@@ -375,6 +381,10 @@ function route() {
     $('scene').alt = scenes[name].alt
     $('hook').textContent =
       'Can your panda run ' + distance + (distance === 1 ? ' metre ' : ' metres ') + scenes[name].ending
+    if ($('tagline'))
+      $('tagline').textContent = match
+        ? 'A challenge for Apple Watch.'
+        : 'Try the free one-tap web demo.'
     if (match) window.scrollTo({ top: 0, behavior: 'instant' })
     renderCard()
   }
