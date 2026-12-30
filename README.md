@@ -4,7 +4,7 @@
 
 [Live portfolio](https://cmcnosky.github.io/) · [Career profile and résumé](https://cmcnosky.github.io/why-hire/) · [GitHub profile](https://github.com/cmcnosky)
 
-I work in product operations, business analysis, and project delivery. This portfolio includes released software changes, business workflows, and the tests behind them.
+I work in product operations, business analysis, and project delivery. At [Blue Star Spray Foam](https://cmcnosky.github.io/why-hire/#blue-star), my Operations & Communications work includes running the website, screening bid notices, and helping customers request estimates.
 
 **Tools** · SAP S/4HANA (4 years), Excel, Power Query, Power Pivot, Git, and GitHub
 
