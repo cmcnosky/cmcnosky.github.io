@@ -292,3 +292,14 @@ a.profile-link:hover{border-color:var(--link);background:#253b4d}
 /* The career page says what Chris is looking for on the first screen. */
 .seeking{margin-top:1rem;padding-left:.9rem;border-left:3px solid var(--mint);max-width:53ch;font-size:clamp(.98rem,1.25vw,1.1rem);line-height:1.46}
 @media print{.seeking{border-left-color:#095946}}
+
+/* Release records are also direct destinations from the PDFs. */
+.release-checks{margin-bottom:1.18rem}
+.release-checks article{display:flex;flex-direction:column;min-width:0;padding:var(--pad);border:1px solid var(--edge);border-top:3px solid var(--mint);border-radius:var(--curve);background:var(--panel)}
+.release-checks h3{margin-bottom:.68rem}
+.release-checks article:target{outline:2px solid var(--orange);outline-offset:2px}
+.release-checks ul{margin:auto 0 0;list-style:none;padding:.9rem 0 0}
+.release-checks li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem .8rem;padding:.55rem 0;border-top:1px solid var(--edge);font-variant-numeric:tabular-nums}
+.release-checks li:last-child{padding-bottom:0}
+.release-checks .versions{line-height:1.85}
+.release-checks .versions a,.release-checks li a{white-space:nowrap}

@@ -22,7 +22,7 @@
   <meta name="theme-color" content="#0c1622">
   <link rel="canonical" href="https://cmcnosky.github.io/why-hire/">
   <link rel="icon" href="/why-hire/assets/cm-dec23.svg">
-  <link rel="stylesheet" href="./profile.css?v=1229-marks">
+  <link rel="stylesheet" href="./profile.css?v=1230-evidence">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +56,7 @@
         <div class="project-line"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="project-context with-mark"><span class="language-name"><img src="./assets/marks/rust.svg" alt="Rust" aria-hidden="true" class="language-icon" width="44" height="44">Rust</span><span class="pr-number">PR #8374</span></span></div>
         <h3 id="tokio-heading">One place to update shared code</h3>
         <p>Firelink used to maintain two versions of the same routine because Linux needed an extra step when a window reopened. Now developers can change the timer logic once for Linux, macOS, and Windows.</p>
-        <p>A Tokio reviewer asked whether my change could make the generated code grow exponentially. I tested 10 and 64 branches on two versions of the Rust compiler. The <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">compiler measurements</a> showed a single selection block in every case. Tokio merged the original feature code and tests.</p>
+        <p>A Tokio reviewer asked whether my change could make the generated code grow exponentially. I tested 10 and 64 branches on two versions of the Rust compiler. The <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">compiler measurements</a> showed a single selection block in every case. Tokio kept my <a href="#tokio-releases">original feature and tests</a> intact.</p>
         <div class="sources"><a class="button review" aria-label="Review on GitHub — Tokio pull request" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
       </div>
       <div id="firelink" aria-labelledby="firelink-heading">
@@ -114,7 +114,7 @@
             </div>
             <div>
               <h4>Review and testing</h4>
-              <p>I submitted the change on August 20, 2026. Tokio merged my original feature code and tests on October 21. The feature shipped in 1.55.0 and remains in <a href="https://github.com/tokio-rs/tokio/blob/tokio-1.55.1/tokio/src/macros/select.rs#L33-L40">Tokio 1.55.1</a>.</p>
+              <p>I submitted the change in August 2026. The <a href="https://github.com/tokio-rs/tokio/commit/47d147d75a588a7f840a13d4ec9c1f80d66562db">first submission</a> and <a href="https://github.com/tokio-rs/tokio/commit/de7a96abd86bd85159ce1161823e7589edb8367c">October 21 merge</a> contain the same additions and deletions across six files. The feature shipped in <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> and remains in <a href="https://github.com/tokio-rs/tokio/blob/tokio-1.55.1/tokio/src/macros/select.rs#L33-L40">1.55.1</a>.</p>
               <p>Tests covered selection fairness, existing syntax, caller-defined features, preconditions, all-disabled cases, and the 64-branch limit.</p>
               <p>A reviewer asked whether generated code might grow exponentially. With 10 and 64 enabled branches, two Rust versions each produced one final selection body. A deliberately exponential example confirmed the measurement could detect that pattern.</p>
             </div>
@@ -138,12 +138,12 @@
         </div>
         <div class="case-story">
           <h4>Opening dashboards in the right organization</h4>
-          <p>A shared dashboard link could open the wrong organization. One test pairs the label <code>org-999</code> with active organization 5. My fix uses 5, even when the label disagrees. <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">Grafana 13.4.1</a> includes my fix and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five regression tests</a> for self-hosted and cloud installations.</p>
+          <p>One way of sharing a dashboard could send a colleague to the wrong organization. I tested a conflicting label, <code>org-999</code>, against active organization 5. The link now uses 5. Grafana merged my <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original fix</a> and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five regression tests</a>. I verified both in <a href="#grafana-releases">seven releases</a>.</p>
         </div>
         <div class="release-record" id="platform-one">
-          <h4>Which release does Platform One list?</h4>
-          <p>The U.S. Air Force’s <a href="https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement">Platform One</a> lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">Grafana 13.3.1</a> in its <a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.2.0">Big Bang 4.2.0 release notes</a>. That version includes the fix. The listing confirms the software version only.</p>
-          <p>In the release notes, go to <strong>Packages</strong>, expand the version table, and find <strong>Grafana</strong>.</p>
+          <h4>Six U.S. Air Force Platform One releases</h4>
+          <p>The Air Force’s <a href="https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement">Platform One</a> lists Grafana versions containing the fix in six consecutive <a href="#grafana-releases">Big Bang releases</a>, from 4.0.0 through 4.4.0.</p>
+          <p>These package lists document version selection. They cannot tell us where the software ran or who used a shared link.</p>
         </div>
         <div class="case-actions">
           <a class="button review" aria-label="Review on GitHub — Grafana pull request" href="https://github.com/grafana/grafana/pull/131070">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
@@ -167,8 +167,8 @@
             </div>
           </div>
           <div class="technical">
-            <h4>How to check the release notes</h4>
-            <p><a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.0.0">Big Bang 4.0.0</a> lists <a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/api/short_url.go#L230-L235">Grafana 13.3.0</a>. <a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.2.0">Big Bang 4.2.0</a> lists <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">Grafana 13.3.1</a>. I also checked the repair in <a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/api/short_url.go#L230-L235">13.3.2</a>, <a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/api/short_url.go#L230-L235">13.4.0</a>, and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a>. All five versions contain the fix. <a href="#reach">Compare the Microsoft and AWS records</a>.</p>
+            <h4>From submission to release</h4>
+            <p>The <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original submission</a> and the <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">September 25 merge</a> contain the same edits across three files. The <a href="#grafana-releases">release records</a> link to the code in each version. In each Big Bang release, look for Grafana under Packages.</p>
           </div>
           <div class="sources">
             <a href="https://github.com/grafana/grafana/pull/131070/files">Implementation and tests</a>
@@ -226,7 +226,7 @@
       </div>
     </section><section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="heading"><h2 id="experience-heading">Experience &amp; education</h2>
-        <p><strong>Tools</strong> &nbsp; Excel, Power Query, Power Pivot, Git, and GitHub</p>
+        <p><strong>Tools</strong> &nbsp; SAP S/4HANA (4 years), Excel, Power Query, Power Pivot, Git, and GitHub</p>
       </div>
       <div class="background-grid">
           <article>
@@ -261,7 +261,12 @@
             <p class="role">Academic Advisor · College of Business</p>
             <p>I helped undergraduates interpret degree requirements and plan which courses to take next.</p>
           </article>
-          <div class="education" style="grid-column: 1 / -1">
+          <article id="lennar">
+            <div class="job"><h3>Lennar</h3><p>2018 – 2022</p></div>
+            <p class="role">Purchasing Coordinator</p>
+            <p>I matched vendor bids to contracts and budgets, resolved cost discrepancies, and coordinated purchasing to meet construction deadlines.</p>
+          </article>
+          <div class="education">
             <h3>Education</h3>
             <p><strong>University of North Texas</strong>B.A. in Sociology with minors in Economics and History</p>
             <p><strong>Brooklyn Law School</strong>Coursework toward a J.D., 2014–2017. Degree not conferred.</p>
@@ -274,6 +279,29 @@
     <a href="#firelink">See how Firelink used the feature <span aria-hidden="true">↑</span></a>
   </div>
   <p class="record-note"><a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">Firelink’s code</a> shows the feature in use. These 20 records show which releases other projects list. They don’t establish whether those projects ran the specific changes in production.</p>
+  <div class="pair release-checks">
+    <article id="tokio-releases">
+      <h3>Tokio from review to use</h3>
+      <p>Compare the <a href="https://github.com/tokio-rs/tokio/commit/47d147d75a588a7f840a13d4ec9c1f80d66562db">first submission</a> with the <a href="https://github.com/tokio-rs/tokio/commit/de7a96abd86bd85159ce1161823e7589edb8367c">merge</a>. All six files have the same added and removed lines. The tests were there from the start.</p>
+      <p>By December 30, 2026, crates.io recorded more than 10 million downloads across two releases. This includes automated builds and repeat downloads. The count cannot tell us how many people used this feature.</p>
+      <ul>
+        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.0">1.55.0</a></span><strong>8,740,317 downloads</strong></li>
+        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.1">1.55.1</a></span><strong>1,958,679 downloads</strong></li>
+        <li><span>Direct use</span><a href="#firelink">Firelink source and test</a></li>
+      </ul>
+    </article>
+    <article id="grafana-releases">
+      <h3>Grafana and Platform One</h3>
+      <p>Compare the <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">first submission</a> and the <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">merge</a>. All three files retain the same edits. I verified the repair and its five tests in these seven releases.</p>
+      <p class="versions"><a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/api/short_url.go#L230-L235">13.3.0</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">13.3.1</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/api/short_url.go#L230-L235">13.3.2</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.3/pkg/api/short_url.go#L230-L235">13.3.3</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.4/pkg/api/short_url.go#L230-L235">13.3.4</a> · <a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/api/short_url.go#L230-L235">13.4.0</a> · <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a></p>
+      <p>The <a href="https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement">U.S. Air Force’s Platform One</a> Big Bang package tables list three of those versions. Each row links to the official release notes.</p>
+      <ul>
+        <li><span>Grafana 13.3.0</span><span><a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.0.0">4.0.0</a> · <a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.1.0">4.1.0</a> · <a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.1.1">4.1.1</a></span></li>
+        <li><span>Grafana 13.3.1</span><span><a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.2.0">4.2.0</a></span></li>
+        <li><span>Grafana 13.4.0</span><span><a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.3.0">4.3.0</a> · <a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.4.0">4.4.0</a></span></li>
+      </ul>
+    </article>
+  </div>
   <div class="pair">
     <div class="records">
       <h3>Tokio 1.55.0</h3>
@@ -297,7 +325,7 @@
       <ul>
           <li><a href="https://github.com/microsoft/junco/blob/7f83c5dbcf829d19a11454ce65046d92f31d14b6/docker-compose.yml#L49-L67">Microsoft Junco settings</a><a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.0 short-link code">13.3.0</a></li>
           <li><a href="https://github.com/aws-solutions-library-samples/global-capacity-orchestrator-on-aws/blob/a78f72c84d2f67ded99eec17ce3be8775e17fbc1/docs/UPGRADING.md#L1813-L1818">AWS sample upgrade guide</a><a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.2 short-link code">13.3.2</a></li>
-          <li><a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.2.0">Air Force Platform One release notes</a><a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.1 short-link code">13.3.1</a></li>
+          <li><a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.4.0">Air Force Platform One release notes</a><a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.0 short-link code">13.4.0</a></li>
           <li><a href="https://github.com/linux-on-ibm-z/dockerfile-examples/blob/c6c948b174bdf69cd08182d53f22e406707dced2/Grafana/Dockerfile#L1-L20">Linux on IBM Z example</a><a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.0 short-link code">13.4.0</a></li>
           <li><a href="https://github.com/apache/devlake/blob/v1.0.3/grafana/Dockerfile#L16-L18">Apache DevLake build</a><a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.1 short-link code">13.3.1</a></li>
           <li><a href="https://github.com/VictoriaMetrics/helm-charts/blob/7af661dc17109d457504bac6d028f593dd5f9592/charts/victoria-metrics-k8s-stack/CHANGELOG.md#L48-L55">VictoriaMetrics changelog</a><a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.2 short-link code">13.3.2</a></li>
@@ -312,7 +340,7 @@
 <div class="section next-steps">
       <section id="resume" aria-labelledby="resume-heading">
         <h2 id="resume-heading">Résumé</h2>
-        <p>My one-page résumé covers supplier reconciliation at High Pie, client work for Blue Star Spray Foam, and contributions to Tokio and Grafana.</p>
+        <p>My one-page résumé covers purchasing at Lennar, operations at High Pie, the Blue Star Spray Foam website, and my contributions to Tokio and Grafana.</p>
         <div class="actions">
           <a class="button" href="./resume/">Résumé details <span aria-hidden="true">→</span></a>
         </div>
