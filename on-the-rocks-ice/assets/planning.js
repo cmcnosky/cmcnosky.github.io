@@ -14,6 +14,7 @@
         Number.isInteger(calculation.pieces) &&
         calculation.pieces >= 1 &&
         calculation.pieces <= 100000;
+      result.classList.toggle("long", valid && calculation.pieces >= 10000);
       if (valid) {
         result.textContent = calculation.pieces.toLocaleString("en-US");
         link.href =
@@ -109,6 +110,7 @@
         (letters || "A&J").length > 2 ? "clamp(3.7rem,7vw,6.2rem)" : "";
       const cutValue = cut.value;
       ice.dataset.shape = cutValue;
+      ice.closest(".monogram-card").dataset.shape = cutValue;
       mark.classList.toggle("vertical", cutValue === "spear");
       request.href =
         "request.html?" +
@@ -129,6 +131,7 @@
         .replace(/[^A-Z0-9&]/g, "")
         .slice(0, 3);
       const url = new URL(request.href);
+      url.searchParams.delete("sketch");
       try {
         sessionStorage.setItem(
           "otr:mark",

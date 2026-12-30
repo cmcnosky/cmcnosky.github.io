@@ -6,6 +6,11 @@
   const summary = document.querySelector("#result"),
     reset = document.querySelector("#reset-fit");
   const cards = Array.from(document.querySelectorAll(".cut-card"));
+  let metric = false;
+  const measures = [widthInput, depthInput];
+  function inInches(input) {
+    return input.valueAsNumber / (metric ? 25.4 : 1);
+  }
   function handoff(w, d) {
     const size = document.getElementById("custom-size");
     size.hidden = !w || cards.some((c) => c.dataset.fit === "yes");
@@ -16,8 +21,8 @@
       .forEach((a) => {
         const url = new URL(a.href);
         if (w) {
-          url.searchParams.set("width", w);
-          url.searchParams.set("depth", d);
+          url.searchParams.set("width", Number(w.toFixed(2)));
+          url.searchParams.set("depth", Number(d.toFixed(2)));
         } else {
           url.searchParams.delete("width");
           url.searchParams.delete("depth");
@@ -32,15 +37,15 @@
       card.querySelector(".verdict b").textContent = "Suggested glass size";
     });
     summary.textContent = "Compare all three cuts or try a sample glass.";
-    reset.textContent = "Try 2.75″ × 3″";
+    reset.textContent = metric ? "Try 70 × 76 mm" : "Try 2.75″ × 3″";
   }
   function compareCuts() {
-    const w = widthInput.valueAsNumber,
-      d = depthInput.valueAsNumber;
+    const w = inInches(widthInput),
+      d = inInches(depthInput);
     const matches = [];
     for (const card of cards) {
-      const tooNarrow = w < Number(card.dataset.width),
-        tooShort = d < Number(card.dataset.depth);
+      const tooNarrow = w + 1e-8 < Number(card.dataset.width),
+        tooShort = d + 1e-8 < Number(card.dataset.depth);
       const fits = !(tooNarrow || tooShort);
       if (fits) matches.push(card.dataset.name);
       card.dataset.fit = fits ? "yes" : "no";
@@ -65,6 +70,56 @@
     handoff(w, d);
     reset.textContent = "Clear measurements";
   }
+  const tips = document.querySelector("#fit-tips");
+  tips.addEventListener("click", () => {
+    const el = document.querySelector("#fit-help");
+    el.hidden = !el.hidden;
+    tips.setAttribute("aria-expanded", String(!el.hidden));
+  });
+  const inchLabels = cards.map(
+    (c) => c.querySelector(".verdict span").textContent,
+  );
+  const units = document.querySelectorAll("[data-unit]");
+  for (const button of units)
+    button.addEventListener("click", () => {
+      const mm = button.dataset.unit === "mm";
+      if (mm === metric) return;
+      const sizes = measures.map(inInches),
+        wasChecked = cards[0].hasAttribute("data-fit");
+      metric = mm;
+      units.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === button)),
+      );
+      document
+        .querySelectorAll("[data-unit-label]")
+        .forEach((el) => (el.textContent = metric ? "(mm)" : "(in)"));
+      measures.forEach((el, i) => {
+        el.min = metric ? "6.35" : "0.25";
+        el.max = String((i ? 18 : 12) * (metric ? 25.4 : 1));
+        el.step = "any";
+        el.placeholder = metric
+          ? i
+            ? "e.g. 76"
+            : "e.g. 70"
+          : i
+            ? "e.g. 3"
+            : "e.g. 2.75";
+        if (Number.isFinite(sizes[i]))
+          el.value = String(+(sizes[i] * (metric ? 25.4 : 1)).toFixed(5));
+      });
+      cards.forEach((card, i) => {
+        const mmSize = (k) =>
+          Math.ceil((Number(card.dataset[k]) * 25.4 - 1e-8) * 10) / 10;
+        card.querySelector(".verdict span").textContent = metric
+          ? mmSize("width") +
+            " mm wide × " +
+            mmSize("depth") +
+            " mm deep or larger"
+          : inchLabels[i];
+      });
+      if (wasChecked) compareCuts();
+      else widthInput.dispatchEvent(new Event("input"));
+    });
   measure.addEventListener("submit", (e) => {
     e.preventDefault();
     compareCuts();
@@ -82,8 +137,8 @@
       clearCheck();
       widthInput.focus({ preventScroll: true });
     } else {
-      widthInput.value = "2.75";
-      depthInput.value = "3";
+      widthInput.value = metric ? "70" : "2.75";
+      depthInput.value = metric ? "76" : "3";
       compareCuts();
     }
   });

@@ -119,6 +119,11 @@
     } catch {}
   };
   const writeSaved = () => {
+    if (activeMix()) {
+      saveResult.textContent =
+        "Save the mix from Ice list. To keep the complete request, choose Review request and save a request file.";
+      return;
+    }
     try {
       const values = Object.fromEntries(
         allowed[mode].map((name) => [name, form.elements[name]?.value || ""]),
@@ -170,6 +175,13 @@
         lastMode,
         shared.map((name) => form.elements[name].value),
       );
+    if (lastMode && !drafts.has(selectedMode) && selectedMode !== "reorder") {
+      for (const name of shared) {
+        const field = form.elements[name];
+        if (field.tagName === "SELECT") field.selectedIndex = 0;
+        else field.value = field.defaultValue;
+      }
+    }
     if (drafts.has(selectedMode))
       shared.forEach(
         (name, i) => (form.elements[name].value = drafts.get(selectedMode)[i]),
@@ -209,7 +221,15 @@
       goal.value === "standing";
   };
   syncSchedule();
-  form.elements.goal.addEventListener("change", syncSchedule);
+  form.elements.goal.addEventListener("change", () => {
+    syncSchedule();
+    if (
+      form.elements.goal.value === "standing" ||
+      form.elements.frequency.value !== "one-time"
+    ) {
+      document.querySelector("#trade-options").open = true;
+    }
+  });
   for (const name of ["count", "weekly", "glass_width", "glass_depth"]) {
     const value = boundedNumber(
       name,
@@ -234,7 +254,11 @@
       ) {
         form.elements.initials.value = item.mark;
         form.elements.letter_style.value =
-          item.style === "modern" ? "Modern" : "Condensed";
+          item.style === "modern"
+            ? "Modern"
+            : item.style === "serif"
+              ? "Serif"
+              : "Condensed";
       }
     } catch {}
   }
@@ -327,7 +351,7 @@
       artImage.src = localArtwork;
       artPreview.hidden = false;
       artworkNote.textContent =
-        "The local preview is not attached to the company email or uploaded.";
+        "Preview ready on this device. The saved email file can include it.";
     } catch (error) {
       artInput.value = "";
       artworkNote.textContent = error.message;
@@ -422,7 +446,8 @@
           value("count") || "Help me estimate",
         );
       }
-      add(lines, "Ice cut", option("cut"));
+      if (activeMix()) add(lines, "Ice mix", mixLine());
+      else add(lines, "Ice cut", option("cut"));
       add(lines, "Fulfillment", option("handoff"));
       if (value("glass_width") || value("glass_depth"))
         add(
@@ -439,7 +464,7 @@
         if (value("initials"))
           add(lines, "Preferred letter style", value("letter_style"));
         add(lines, "Public artwork link", value("art"));
-        if (localArtwork) lines.push("I can supply artwork separately.");
+        if (localArtwork) lines.push("Artwork preview available on request.");
       }
       add(lines, "Additional details", value("notes"));
       lines.push(
@@ -450,6 +475,117 @@
     lines.push("", "Thanks!");
     return { subject, body: lines.join("\n") };
   };
+  form.addEventListener(
+    "invalid",
+    (e) => {
+      const parent = e.target.closest("details");
+      if (parent) parent.open = true;
+    },
+    true,
+  );
+  const mixMode = mode;
+  let mix = null;
+  const activeMix = () => mix && mode === mixMode;
+  const mixLine = () =>
+    mix
+      .map((qty, i) => (qty ? qty + " × " + iceCatalog.products[i].name : ""))
+      .filter(Boolean)
+      .join(", ");
+  const mixTotal = () => mix.reduce((total, n) => total + n, 0);
+  const amount = () =>
+    form.elements[
+      mode === "trade" ? "weekly" : mode === "event" ? "count" : "reorder_count"
+    ];
+  const liveUpdate = () => {
+    const { handoff, zip, event_zip, cut } = form.elements;
+    zip.required = event_zip.required = handoff.value === "delivery";
+    for (const elem of [zip, event_zip]) {
+      const hint = document.querySelector('label[for="' + elem.id + '"] span');
+      if (hint)
+        hint.textContent = elem.required
+          ? "(required for delivery)"
+          : "(optional)";
+    }
+    document.querySelector("#mix").hidden = !activeMix();
+    if (activeMix())
+      document.querySelector("#mix-copy").textContent =
+        "Mix from your ice list · " + mixLine();
+    cut.disabled = mode === "reorder" || !!activeMix();
+    document.querySelector("#summary-title").textContent =
+      mode === "trade"
+        ? "Bar or restaurant"
+        : mode === "event"
+          ? "Event or brand"
+          : "Repeat order";
+    const facts =
+      mode === "reorder"
+        ? [
+            value("reference") ? "Prior order referenced" : "Add a reference",
+            value("wanted"),
+          ]
+        : [
+            mode === "trade"
+              ? option("goal")
+              : value("date") || "Date to discuss",
+            activeMix() ? mixLine() : option("cut"),
+            option("handoff"),
+            mode === "event" ? option("custom") : option("frequency"),
+          ];
+    if (+amount().value > 0)
+      facts.unshift(
+        amount().value + (mode === "trade" ? " pieces / week" : " pieces"),
+      );
+    document.querySelector("#summary-body").replaceChildren(
+      ...facts.filter(Boolean).map((t) => {
+        const row = document.createElement("div");
+        row.textContent = t;
+        return row;
+      }),
+    );
+  };
+  function removeMix() {
+    mix = null;
+    form.elements.cut.value = "unsure";
+    resetReview();
+    liveUpdate();
+  }
+  document.querySelector("#detach").addEventListener("click", removeMix);
+  form.addEventListener("input", (e) => {
+    if (
+      activeMix() &&
+      e.target === amount() &&
+      +amount().value !== mixTotal()
+    ) {
+      removeMix();
+      saveResult.textContent =
+        "The total changed, so the original mix was removed. Choose a cut or describe the new mix in the notes.";
+    }
+    liveUpdate();
+  });
+  form.addEventListener("change", liveUpdate);
+  window.addEventListener("pageshow", liveUpdate);
+  document.addEventListener("DOMContentLoaded", () => {
+    mix = mixMode !== "reorder" ? iceCatalog.readMix(params.get("mix")) : null;
+    if (mix) {
+      amount().value = mixTotal();
+      form.elements.cut.value = "unsure";
+      if (mixMode === "trade") {
+        form.elements.goal.value = "standing";
+        syncSchedule();
+      }
+      form.elements.handoff.value = "pickup";
+    }
+    for (const [name, shouldOpen] of Object.entries({
+      glass: value("glass_width") || value("glass_depth"),
+      event: value("guest_count") || value("specialty_drinks"),
+      trade: value("goal") === "standing" || value("frequency") !== "one-time",
+      art: value("custom") !== "none" || value("initials"),
+    })) {
+      const section = document.getElementById(name + "-options");
+      if (section && shouldOpen) section.open = true;
+    }
+    liveUpdate();
+  });
   const exportPayload = () => ({
     id: review.id,
     name: mode === "reorder" ? value("reorder_name") : value("contact_name"),
@@ -457,7 +593,7 @@
     phone: mode === "reorder" ? "" : value("phone"),
     mode,
     body: review.body,
-    cut: mode === "reorder" ? "unsure" : value("cut"),
+    cut: mode === "reorder" || activeMix() ? "unsure" : value("cut"),
     quantity:
       Number(
         value(
@@ -475,6 +611,12 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
+    if (mode === "event" && artInput.files.length && !localArtwork) {
+      artworkNote.textContent =
+        "The image is still processing. Review again when the preview is ready.";
+      artInput.focus();
+      return;
+    }
     const built = buildRequest();
     review = {
       id: globalThis.crypto?.randomUUID?.() || String(Date.now()),
@@ -489,15 +631,22 @@
     openMail.href = isLong ? subjectOnly : fullMail;
     openMail.textContent = isLong ? "Open blank email" : "Open in email";
     status.textContent = isLong
-      ? "This request is long. Copy the full text and paste it into the email."
+      ? "For a long request, save the full email file or copy the text into a blank email."
       : "";
     draftState.textContent =
       "Send this request from your email app to info@ontherocksicellc.com. Nothing has been sent yet.";
     if (mode === "event" && localArtwork)
-      draftState.textContent += " Attach your artwork in the email app.";
+      draftState.textContent +=
+        " “Save email with artwork” includes the preview. For other options, attach it yourself.";
+    document.querySelector("#save-email").textContent =
+      mode === "event" && localArtwork
+        ? "Save email with artwork"
+        : "Save email file";
     draft.hidden = false;
 
-    document.querySelector("#draft-title").focus();
+    const title = document.querySelector("#draft-title");
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: "start" });
   });
   document.querySelector("#edit-request").addEventListener("click", () => {
     draft.hidden = true;
@@ -512,6 +661,63 @@
       draftText.select();
       status.textContent = "Request selected. Use your device’s Copy command.";
     }
+  });
+  document.querySelector("#save-email").addEventListener("click", () => {
+    if (!review) return;
+    const crlf = "\r\n",
+      separator = "otr_" + review.id.replace(/[^a-zA-Z0-9]/g, "");
+    const wrap = (s) => s.match(/.{1,76}/g).join(crlf);
+    const encode = (t) =>
+      wrap(
+        btoa(
+          Array.from(new TextEncoder().encode(t), (byte) =>
+            String.fromCharCode(byte),
+          ).join(""),
+        ),
+      );
+    const art = mode === "event" && localArtwork;
+    const body = art
+      ? review.body.replace(
+          "Artwork preview available on request.",
+          "I have included a preview of my artwork.",
+        )
+      : review.body;
+    const rows = [
+      "X-Unsent: 1",
+      "To: info@ontherocksicellc.com",
+      "Subject: " + review.subject,
+      "MIME-Version: 1.0",
+      'Content-Type: multipart/mixed; boundary="' + separator + '"',
+      "",
+      "--" + separator,
+      "Content-Type: text/plain; charset=utf-8",
+      "Content-Transfer-Encoding: base64",
+      "",
+      encode(body.replaceAll("\n", crlf)),
+    ];
+    if (art) {
+      const png = art.startsWith("data:image/png"),
+        name = "artwork." + (png ? "png" : "jpg");
+      rows.push(
+        "--" + separator,
+        "Content-Type: image/" +
+          (png ? "png" : "jpeg") +
+          '; name="' +
+          name +
+          '"',
+        'Content-Disposition: attachment; filename="' + name + '"',
+        "Content-Transfer-Encoding: base64",
+        "",
+        wrap(art.split(",")[1]),
+      );
+    }
+    rows.push("--" + separator + "--", "");
+    window.iceDownload(
+      new Blob([rows.join(crlf)], { type: "message/rfc822" }),
+      "On the Rocks Ice - Draft.eml",
+    );
+    status.textContent =
+      "Email file prepared. Open it in a compatible mail app and review before sending. Nothing has been sent.";
   });
   document.querySelector("#download-request").addEventListener("click", () => {
     if (!review) return;
