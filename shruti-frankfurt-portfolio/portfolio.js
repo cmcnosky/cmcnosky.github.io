@@ -79,6 +79,7 @@ const images = [...document.querySelectorAll('a[data-photo]')];
 const filters = [...document.querySelectorAll('[data-filter]')];
 const languageButtons = [...document.querySelectorAll('[data-lang]')];
 const dialog = select('#viewer');
+const stage = select('.viewer-stage');
 const strip = select('.viewer-strip');
 const shareButton = select('#share');
 const requestedLanguage = new URL(location.href).searchParams.get('lang');
@@ -152,14 +153,18 @@ function currentKey() {
 }
 function showPhoto() {
   const item = sequence[position];
-  const large = select('#large');
-  large.src = item.href;
+  const large = new Image();
+  large.id = 'large';
   large.alt = item.querySelector('img').alt;
+  large.src = item.href;
+  stage.replaceChildren(large);
   select('#viewer-title').textContent = photoName(currentKey());
   select('#viewer-count').textContent = (position + 1) + ' / ' + sequence.length;
   for (const [index, button] of [...strip.children].entries()) {
     button.setAttribute('aria-pressed', String(index === position));
   }
+  // Expose the dialog only once the selected photo and localized title are ready.
+  if (!dialog.open) dialog.showModal();
   strip.children[position].scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'instant'});
   clearFeedback();
 }
@@ -185,9 +190,8 @@ function openPhoto(key, trigger) {
     button.addEventListener('click', () => changePhoto(index));
     strip.append(button);
   });
-  dialog.showModal();
-  select('#close').focus({preventScroll:true});
   showPhoto();
+  select('#close').focus({preventScroll:true});
 }
 function closePhoto() {
   if (history.state?.openedPhoto) {
@@ -269,7 +273,6 @@ shareButton.addEventListener('click', async () => {
 });
 
 let touchStart;
-const stage = select('.viewer-stage');
 stage.addEventListener('touchstart', event => {
   touchStart = event.touches.length === 1 ? event.touches[0] : null;
 }, {passive:true});

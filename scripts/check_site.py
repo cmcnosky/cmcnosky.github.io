@@ -45,12 +45,22 @@ CLEARGRAIN_ASSETS = (
 )
 
 
+# Only these decorative marks repeat a brand already named in the same link.
+# Match the actual link text as well as the image, including text after the mark.
+LINK_MARKS = {
+    "https://cleargraindocs.com/assets/brand/cleargrain-favicon-v79-64.png": "Cleargrain",
+    "../feral-and-free-preview/feral-free-marketplace-logo.jpg": "Feral & Free",
+    "assets/mark.svg": "Karmma & Kocktails",
+}
+
+
 class Document(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.links: list[str] = []
         self.anchors: list[tuple[str, bool, str | None]] = []
-        self.images: list[tuple[str, str | None]] = []
+        self.images: list[tuple[str, str | None, list[str] | None]] = []
+        self._link_text: list[str] | None = None
         self.ids: list[str] = []
         self.lang: str | None = None
         self.title_seen = False
@@ -66,22 +76,41 @@ class Document(HTMLParser):
         if tag == "title":
             self._in_title = True
         if tag == "a" and values.get("href"):
+            self._link_text = []
             href = values["href"]
             self.links.append(href)
             self.anchors.append((href, "download" in values, values.get("download")))
         if tag == "link" and values.get("href"):
             self.links.append(values["href"])
         if tag == "img":
-            self.images.append((values.get("src", ""), values.get("alt")))
+            self.images.append(((values.get("src") or "").strip(), values.get("alt"), self._link_text))
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "a":
+            self._link_text = None
         if tag == "title":
             self._in_title = False
             self.title_seen = bool("".join(self._title_text).strip())
 
     def handle_data(self, data: str) -> None:
+        if self._link_text is not None:
+            self._link_text.append(data)
         if self._in_title:
             self._title_text.append(data)
+
+    def image_errors(self) -> list[str]:
+        errors = []
+        for src, alt, link_text in self.images:
+            if not src:
+                errors.append("image missing src")
+            brand = LINK_MARKS.get(src)
+            if alt == "" and brand and link_text:
+                label = " ".join("".join(link_text).split())
+                if brand in label:
+                    continue
+            if alt is None or not alt.strip():
+                errors.append(f"image missing useful alt text: {src}")
+        return errors
 
 
 def local_target(page: Path, href: str) -> Path | None:
@@ -162,13 +191,8 @@ def main() -> int:
             if element_id in seen_ids:
                 errors.append(f"{rel}: duplicate id #{element_id}")
             seen_ids.add(element_id)
-        for src, alt in parser.images:
-            if not src:
-                errors.append(f"{rel}: image missing src")
-            # This mark is decorative: its containing link already supplies the name.
-            footer_mark = "https://cleargraindocs.com/assets/brand/cleargrain-favicon-v79-64.png"
-            if alt is None or (not alt.strip() and src != footer_mark):
-                errors.append(f"{rel}: image missing useful alt text: {src}")
+        for error in parser.image_errors():
+            errors.append(f"{rel}: {error}")
         for href in parser.links:
             parsed = urlparse(href)
             if parsed.fragment and not parsed.scheme and not parsed.netloc:
