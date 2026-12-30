@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Firefly Run • Panda Panda Runner web demo</title>
+    <meta
+      name="description"
+      content="Tap to jump the bamboo and collect fireflies. Can you make it to summer? Play a short web demo inspired by Panda Panda Runner for Apple Watch."
+    />
+    <meta name="theme-color" content="#091413" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta property="og:title" content="Can you make it to summer? • Panda Panda Runner" />
+    <meta
+      property="og:description"
+      content="Tap to jump the bamboo. Collect all 14 fireflies in a free web challenge."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cmcnosky.github.io/panda/play/bamboo/" />
+    <meta property="og:image" content="https://cmcnosky.github.io/panda/media/train-share.jpg" />
+    <meta property="og:image:width" content="1254" />
+    <meta property="og:image:height" content="1254" />
+    <meta
+      property="og:image:alt"
+      content="A red-scarfed panda races an express train in the mountains."
+    />
+    <link rel="apple-touch-icon" href="../../media/touch.png" />
+    <link rel="icon" href="../../media/icon.png" />
+    <link rel="preload" href="../../media/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../" class="back" aria-label="Back to Panda Panda Runner"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M12 4l-8 8 8 8" /></svg>Panda
+          Panda Runner</a
+        >
+        <div class="tools">
+          <button id="sound" aria-label="Sound effects" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              <path class="off" d="m16 10 5 5m0-5-5 5" />
+              <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+            </svg>
+          </button>
+          <button id="pause" aria-label="Pause run" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="bars" d="M8 5v14m8-14v14" />
+              <path class="triangle" d="m7 5 11 7-11 7z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section id="game" data-state="ready" aria-label="Firefly Run web demo">
+        <div class="face">
+          <canvas
+            id="forest"
+            width="840"
+            height="1024"
+            role="img"
+            aria-label="A panda runs through bamboo. Tap or press Space to jump a stalk and catch a glowing firefly."
+          ></canvas>
+          <div class="hud">
+            <span class="season"
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 19C-1 7 10 6 20 3c1 10-2 18-13 16M2 22l12-11" /></svg
+              ><span id="season">Spring</span></span
+            >
+            <span class="distance"><b id="metres">0</b> m</span>
+            <span class="count" aria-label="Fireflies"><i></i><b id="lights">0</b></span>
+          </div>
+          <div id="invite" class="message">
+            <div class="label">Web demo</div>
+            <h1>Firefly Run<span>.</span></h1>
+            <p>Jump the bamboo.<br />Catch the fireflies.</p>
+          </div>
+          <div id="countdown" hidden>
+            <svg aria-hidden="true" viewBox="0 0 124 124">
+              <circle cx="62" cy="62" r="58" />
+              <circle id="sweep" pathLength="100" cx="62" cy="62" r="58" />
+            </svg>
+            <b id="number">3</b>
+          </div>
+          <div id="finish" class="message" role="status" hidden>
+            <div id="caption" class="label"></div>
+            <h2 id="headline"></h2>
+            <p id="detail"></p>
+          </div>
+          <p id="banner" hidden>Summer · 150 m</p>
+          <div class="season-line">
+            <progress
+              id="progress"
+              aria-label="Metres in the current season"
+              max="150"
+              value="0"
+            ></progress>
+            <div><span id="phase">Next season</span><span id="next">Summer at 150 m</span></div>
+          </div>
+        </div>
+        <div class="pad">
+          <div class="controls">
+            <button id="action" aria-describedby="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 15 8-15 8z" /></svg
+              ><span>Run</span>
+            </button>
+            <button id="share" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 14V2M7 7l5-5 5 5M5 10H3v11h18V10h-2" /></svg
+              >Challenge
+            </button>
+          </div>
+          <p id="note">180 m web course · 14 fireflies</p>
+          <input id="manual" aria-label="Challenge link" readonly hidden />
+          <div role="status" id="status"></div>
+        </div>
+      </section>
+      <footer>
+        <div class="options">
+          <button id="watch">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M10 8l6 4-6 4Z" /></svg
+            >Watch footage
+          </button>
+          <button id="help" aria-pressed="false"><span class="switch"></span>Jump cues</button>
+        </div>
+        <a class="store" href="https://apps.apple.com/us/app/panda-panda-runner/id6814941338"
+          >Full game on Apple Watch · US $1.99
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></svg
+        ></a>
+        <p class="small">
+          Original web demo &nbsp;·&nbsp; <a href="../#train">Play the train course</a>
+        </p>
+      </footer>
+      <noscript>Enable JavaScript to play Firefly Run.</noscript>
+    </main>
+    <dialog id="movie" aria-labelledby="filmTitle">
+      <div class="bar">
+        <h2 id="filmTitle">Apple Watch footage</h2>
+        <button id="close" aria-label="Close footage">×</button>
+      </div>
+      <video
+        id="clip"
+        playsinline
+        muted
+        controls
+        preload="none"
+        poster="../../media/view4.webp"
+        width="422"
+        height="514"
+        aria-label="Publisher’s silent recording of the Bamboo Grove countdown and jumps."
+      >
+        <source src="../../media/run.mp4" type='video/mp4; codecs="avc1.640016"' />
+        <source src="../../media/run.webm" type='video/webm; codecs="vp9"' />
+      </video>
+      <p>The publisher’s Bamboo Grove run. Firefly Run is a separate web course.</p>
+    </dialog>
+    <script type="module" src="play.js"></script>
+  </body>
+</html>

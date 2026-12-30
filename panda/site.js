@@ -281,6 +281,12 @@ const offlineAssets = [
   'play/scene.js',
   'play/run.js',
   'play/valley.webp',
+  'play/select.js',
+  'play/bamboo/',
+  'play/bamboo/course.js',
+  'play/bamboo/forest.js',
+  'play/bamboo/play.js',
+  'play/bamboo/screen.css',
   'media/coffee.webp',
   'media/train.webp',
   'media/run.' + format,
@@ -384,7 +390,7 @@ function route() {
     if ($('tagline'))
       $('tagline').textContent = match
         ? 'A challenge for Apple Watch.'
-        : 'Try the free one-tap web demo.'
+        : 'Jump the bamboo. Make it to summer.'
     if (match) window.scrollTo({ top: 0, behavior: 'instant' })
     renderCard()
   }

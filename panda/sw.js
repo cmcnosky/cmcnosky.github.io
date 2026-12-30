@@ -2,7 +2,7 @@
 // offline asset changes. This additive update also serves open tabs.
 const prefix = 'cmcnosky-panda-preview-'
 const format = new URL(self.location.href).searchParams.get('clip') === 'webm' ? 'webm' : 'mp4'
-const version = prefix + 'v3-' + format
+const version = prefix + 'v4-' + format
 const base = self.registration.scope
 const files = [
   './',
@@ -15,6 +15,12 @@ const files = [
   'play/scene.js',
   'play/run.js',
   'play/valley.webp',
+  'play/select.js',
+  'play/bamboo/',
+  'play/bamboo/course.js',
+  'play/bamboo/forest.js',
+  'play/bamboo/play.js',
+  'play/bamboo/screen.css',
   'media/coffee.webp',
   'media/train.webp',
   'media/run.' + format,
@@ -85,5 +91,10 @@ self.addEventListener('fetch', (ev) => {
     [base + 'play/', base + 'play/index.html'].includes(url.href.split('?')[0])
   )
     url.href = base + 'play/'
+  if (
+    request.mode === 'navigate' &&
+    [base + 'play/bamboo/', base + 'play/bamboo/index.html'].includes(url.href.split('?')[0])
+  )
+    url.href = base + 'play/bamboo/'
   if (urls.includes(url.href)) ev.respondWith(respond(request, url.href))
 })
