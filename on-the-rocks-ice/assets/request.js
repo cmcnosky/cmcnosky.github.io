@@ -5,6 +5,7 @@
   if (!form) return;
   form.hidden = false;
 
+  const mixes = new Map();
   const modes = ["trade", "event", "reorder"];
   const params = new URLSearchParams(location.search);
   const draft = document.querySelector("#draft");
@@ -105,6 +106,18 @@
         return;
       }
       expires = saved.expires;
+      const storedMix = iceCatalog.readMix(saved.mix);
+      if (
+        storedMix &&
+        Number(saved.values[selectedMode === "event" ? "count" : "weekly"]) ===
+          storedMix.reduce((n, x) => n + x, 0) &&
+        selectedMode !== "reorder" &&
+        !(
+          params.get("type") === selectedMode &&
+          ["mix", "weekly", "count", "cut", "sketch"].some((k) => params.has(k))
+        )
+      )
+        mixes.set(selectedMode, storedMix);
       for (const name of allowed[selectedMode]) {
         const input = form.elements[name];
         const value = saved.values[name];
@@ -119,11 +132,6 @@
     } catch {}
   };
   const writeSaved = () => {
-    if (activeMix()) {
-      saveResult.textContent =
-        "Save the mix from Ice list. To keep the complete request, choose Review request and save a request file.";
-      return;
-    }
     try {
       const values = Object.fromEntries(
         allowed[mode].map((name) => [name, form.elements[name]?.value || ""]),
@@ -131,7 +139,11 @@
       expires = Date.now() + deadline;
       localStorage.setItem(
         storageKey(mode),
-        JSON.stringify({ expires, values }),
+        JSON.stringify({
+          expires,
+          values,
+          mix: activeMix() ? mixes.get(mode).join("-") : null,
+        }),
       );
       deleteButton.hidden = false;
       saveResult.textContent =
@@ -154,6 +166,7 @@
   };
 
   const resetReview = () => {
+    document.querySelector(".request-steps").removeAttribute("data-reviewed");
     review = null;
     draft.hidden = true;
     status.textContent = "";
@@ -483,15 +496,14 @@
     },
     true,
   );
-  const mixMode = mode;
-  let mix = null;
-  const activeMix = () => mix && mode === mixMode;
+  const activeMix = () => mixes.has(mode);
   const mixLine = () =>
-    mix
+    mixes
+      .get(mode)
       .map((qty, i) => (qty ? qty + " × " + iceCatalog.products[i].name : ""))
       .filter(Boolean)
       .join(", ");
-  const mixTotal = () => mix.reduce((total, n) => total + n, 0);
+  const mixTotal = () => mixes.get(mode).reduce((total, n) => total + n, 0);
   const amount = () =>
     form.elements[
       mode === "trade" ? "weekly" : mode === "event" ? "count" : "reorder_count"
@@ -506,10 +518,25 @@
           ? "(required for delivery)"
           : "(optional)";
     }
+    if (activeMix() || mode === "reorder" || cut.value !== "unsure")
+      document.querySelector("#mix-alert").textContent = "";
     document.querySelector("#mix").hidden = !activeMix();
     if (activeMix())
       document.querySelector("#mix-copy").textContent =
         "Mix from your ice list · " + mixLine();
+    cut.parentElement.hidden = activeMix();
+    document
+      .querySelector("#ice-fields")
+      .classList.toggle("is-mixed", activeMix());
+    document.querySelector("#build-mix").hidden = activeMix();
+    document.querySelector("#apply-list").hidden = mode === "reorder";
+    for (const a of document.querySelectorAll("#bag [data-bulk]"))
+      a.hidden = a.dataset.bulk === mode && mode === "event";
+    document.querySelector("#apply-list").textContent =
+      "Apply to current request";
+    document.querySelector("#ice-hint").textContent = activeMix()
+      ? "Adjust individual counts in your ice list."
+      : "Choose a cut, mix several, or ask for a recommendation.";
     cut.disabled = mode === "reorder" || !!activeMix();
     document.querySelector("#summary-title").textContent =
       mode === "trade"
@@ -544,12 +571,30 @@
     );
   };
   function removeMix() {
-    mix = null;
+    mixes.delete(mode);
     form.elements.cut.value = "unsure";
     resetReview();
     liveUpdate();
   }
-  document.querySelector("#detach").addEventListener("click", removeMix);
+  document.querySelector("#detach").addEventListener("click", () => {
+    removeMix();
+    form.elements.cut.focus();
+  });
+  for (const id of ["edit-mix", "build-mix"])
+    document.getElementById(id).addEventListener("click", () => {
+      document.dispatchEvent(
+        new CustomEvent("ice:edit", { detail: mixes.get(mode) }),
+      );
+    });
+  document.addEventListener("ice:apply", (e) => {
+    if (mode === "reorder") return;
+    mixes.set(mode, e.detail);
+    amount().value = mixTotal();
+    resetReview();
+    liveUpdate();
+    document.getElementById("edit-mix").focus();
+    document.getElementById("mix").scrollIntoView({ block: "center" });
+  });
   form.addEventListener("input", (e) => {
     if (
       activeMix() &&
@@ -557,6 +602,8 @@
       +amount().value !== mixTotal()
     ) {
       removeMix();
+      document.querySelector("#mix-alert").textContent =
+        "New total entered. Choose a cut or rebuild the mix below.";
       saveResult.textContent =
         "The total changed, so the original mix was removed. Choose a cut or describe the new mix in the notes.";
     }
@@ -565,11 +612,13 @@
   form.addEventListener("change", liveUpdate);
   window.addEventListener("pageshow", liveUpdate);
   document.addEventListener("DOMContentLoaded", () => {
-    mix = mixMode !== "reorder" ? iceCatalog.readMix(params.get("mix")) : null;
+    const mix =
+      mode !== "reorder" ? iceCatalog.readMix(params.get("mix")) : null;
     if (mix) {
+      mixes.set(mode, mix);
       amount().value = mixTotal();
       form.elements.cut.value = "unsure";
-      if (mixMode === "trade") {
+      if (mode === "trade") {
         form.elements.goal.value = "standing";
         syncSchedule();
       }
@@ -589,7 +638,7 @@
   const exportPayload = () => ({
     id: review.id,
     format: "otr-2",
-    mix: activeMix() ? [...mix] : null,
+    mix: activeMix() ? [...mixes.get(mode)] : null,
     name: mode === "reorder" ? value("reorder_name") : value("contact_name"),
     email: mode === "reorder" ? value("reorder_email") : value("reply_email"),
     phone: mode === "reorder" ? "" : value("phone"),
@@ -610,6 +659,18 @@
     artwork: mode === "event" ? localArtwork : null,
   });
 
+  form.addEventListener(
+    "invalid",
+    (e) => {
+      const group = e.target.closest("details");
+      if (group) group.open = true;
+      e.target.setAttribute("aria-invalid", "true");
+    },
+    true,
+  );
+  form.addEventListener("input", (e) =>
+    e.target.removeAttribute("aria-invalid"),
+  );
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -620,6 +681,9 @@
       return;
     }
     const built = buildRequest();
+    document
+      .querySelector(".request-steps")
+      .setAttribute("data-reviewed", "true");
     review = {
       id: globalThis.crypto?.randomUUID?.() || String(Date.now()),
       ...built,
@@ -656,7 +720,7 @@
     title.scrollIntoView({ block: "start" });
   });
   document.querySelector("#edit-request").addEventListener("click", () => {
-    draft.hidden = true;
+    resetReview();
     document.querySelector("#review-request").focus();
   });
   document.querySelector("#copy-draft").addEventListener("click", async () => {

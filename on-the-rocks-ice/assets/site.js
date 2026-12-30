@@ -15,6 +15,17 @@
   nav.addEventListener("click", (event) => {
     if (event.target.closest("a")) menuState(false);
   });
+  // Closing the menu must not strand keyboard users behind it.
+  for (const event of ["pointerdown", "focusin"])
+    document.addEventListener(event, (e) => {
+      if (
+        nav.classList.contains("opened") &&
+        !nav.contains(e.target) &&
+        !menu.contains(e.target)
+      )
+        menuState(false);
+    });
+  addEventListener("pageshow", () => menuState(false));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("opened")) {
       menuState(false);

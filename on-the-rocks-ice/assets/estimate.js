@@ -14,6 +14,8 @@
     const invalid = !cta.hasAttribute("href");
     note.textContent = "";
     copy.disabled = print.disabled = invalid;
+    const chart = $("#allocation");
+    chart.hidden = invalid;
     if (invalid) {
       breakdown.textContent =
         "Check the highlighted fields. Enter a quantity that gives 1 to 100,000 pieces.";
@@ -29,6 +31,10 @@
         );
     const pieces = +(params.get("count") || params.get("weekly"));
     const extra = pieces - drinks;
+    chart.querySelector("meter").max = pieces;
+    chart.querySelector("meter").value = drinks;
+    chart.querySelector("b").textContent = number(drinks) + " for service";
+    chart.querySelector("strong").textContent = number(extra) + " extra";
     breakdown.textContent =
       number(drinks) +
       " specialty drinks + " +

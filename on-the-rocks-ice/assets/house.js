@@ -97,7 +97,7 @@
         p.name +
         '</label><a href="https://www.ontherocksicellc.com/shop/p/' +
         p.slug +
-        '" target="_blank" rel="noopener noreferrer">Shop packs ↗</a></div><div class="counter"><button type="button" aria-label="Remove six ' +
+        '" target="_blank" rel="noopener noreferrer">Shop packs</a></div><div class="counter"><button type="button" aria-label="Remove six ' +
         p.key +
         's" data-n="' +
         i +
@@ -113,7 +113,16 @@
     )
     .join("");
   const fields = $$("input", lines);
-  let report = "";
+  let report = "",
+    undo = null;
+  const restore = $("#undo-list");
+  buttonWith(restore, () => {
+    if (!undo) return;
+    counts = undo;
+    undo = null;
+    render();
+    fields.find((el) => Number(el.value))?.focus();
+  });
   function render(sync = true) {
     if (sync) fields.forEach((el, i) => (el.value = counts[i]));
     const valid = fields.every(
@@ -123,7 +132,8 @@
       need = sum(counts);
     for (const btn of $$("[data-add]"))
       btn.disabled =
-        counts[products.findIndex((p) => p.key === btn.dataset.add)] > 9993;
+        counts[products.findIndex((p) => p.key === btn.dataset.add)] >
+        9999 - Number(btn.dataset.qty || 6);
     let text = [
       "ON THE ROCKS ICE • SOUTHLAKE PICKUP",
       "Standard pack estimate • " + iceCatalog.checked,
@@ -165,6 +175,16 @@
       totals[1] += price;
     });
     const [total, cost] = totals;
+    if (need) undo = null;
+    restore.hidden = !undo;
+    for (const el of $$("[data-list-subtotal]"))
+      el.textContent =
+        need && valid
+          ? total + " pieces in packs · " + money(cost)
+          : "Add a pack to see your subtotal";
+    for (const el of $$("[data-total]"))
+      el.parentElement.classList.toggle("has-ice", !!need);
+
     $("#list-result").innerHTML = !valid
       ? "Check the highlighted quantities."
       : !need
@@ -196,6 +216,9 @@
       .join("\n");
     $("#bag-options").hidden = $(".bulk", bag).hidden = !valid || !need;
     $("#bag-status").textContent = "";
+    fields.forEach((f) =>
+      f.setAttribute("aria-invalid", String(!f.validity.valid)),
+    );
     for (const btn of $$("[data-bulk]")) {
       const url = new URL(
         "request.html",
@@ -243,11 +266,41 @@
   for (const btn of $$("[data-add]"))
     buttonWith(btn, () => {
       const i = products.findIndex((p) => p.key === btn.dataset.add);
-      if (counts[i] <= 9993) counts[i] += 6;
+      const delta = Number(btn.dataset.qty || 6);
+      if (counts[i] + delta <= 9999) counts[i] += delta;
       render();
       show(bag);
     });
+  // Edit a list without leaving a partly completed request.
+  document.addEventListener("ice:edit", (e) => {
+    if (e.detail) counts = e.detail.slice();
+    render();
+    show(bag);
+  });
+  const apply = $("#apply-list");
+  if (apply) {
+    buttonWith(apply, () => {
+      if (!sum(counts) || fields.some((f) => !f.validity.valid)) return;
+      bag.close();
+      document.dispatchEvent(
+        new CustomEvent("ice:apply", { detail: counts.slice() }),
+      );
+    });
+    for (const a of $$("[data-bulk]"))
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const mode = $("[name=type][value=" + a.dataset.bulk + "]");
+        if (!mode.checked) mode.click();
+        if (a.dataset.bulk === "trade") {
+          const goal = $("#goal");
+          goal.value = "standing";
+          goal.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        apply.click();
+      });
+  }
   buttonWith($("#empty-list"), () => {
+    undo = counts.slice();
     counts = [0, 0, 0];
     render();
     fields[0].focus();
@@ -455,6 +508,13 @@
     });
   window.addEventListener("hashchange", route);
   route();
+  for (const field of fields)
+    field.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && field.reportValidity()) {
+        e.preventDefault();
+        field.blur();
+      }
+    });
   window.addEventListener("pageshow", (e) => {
     if (e.persisted)
       try {
@@ -474,6 +534,9 @@
     addEventListener("scroll", toggle, { passive: true });
     document.addEventListener("focusin", toggle);
     document.addEventListener("focusout", () => setTimeout(toggle));
+    for (const dialog of [bag, gallery])
+      dialog.addEventListener("close", toggle);
+    window.addEventListener("resize", toggle);
     toggle();
   }
 })();

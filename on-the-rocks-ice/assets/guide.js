@@ -12,6 +12,62 @@
     info.className = "clearance";
     card.querySelector(".verdict").append(info);
   }
+  // Views from above and from the side, drawn to one scale for all three cuts.
+  const profiles = document.querySelector("#profiles");
+  function compareShapes(w, d) {
+    const ns = "http://www.w3.org/2000/svg";
+    const scale = Math.min(58 / Math.max(3, w), 80 / Math.max(5, d));
+    profiles.hidden = false;
+    profiles.replaceChildren(
+      ...cards.map((card, i) => {
+        const n = [2, 2.4, 1.5][i] * scale,
+          h = [2, 2.4, 5][i] * scale;
+        const jump = document.createElement("a");
+        jump.href = "#" + card.id;
+        jump.dataset.match = card.dataset.fit;
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 150 100");
+        svg.setAttribute("aria-hidden", "true");
+        function draw(tag, attrs) {
+          const node = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs))
+            node.setAttribute(k, String(v));
+          svg.append(node);
+        }
+        const W = (scale * w) / 2,
+          H = 90 - d * scale;
+        draw("circle", { cx: 37, cy: 50, r: W });
+        draw("path", {
+          d: "M" + (111 - W) + " " + H + "V90H" + (111 + W) + "V" + H,
+        });
+        draw("path", {
+          class: "rim",
+          d: "M" + (111 - W) + " " + H + "H" + (111 + W),
+        });
+        for (const [x, y, height] of [
+          [37, 50, n],
+          [111, 90 - h / 2, h],
+        ]) {
+          if (i === 1) draw("circle", { class: "ice", cx: x, cy: y, r: n / 2 });
+          else
+            draw("rect", {
+              class: "ice",
+              x: x - n / 2,
+              y: y - height / 2,
+              width: n,
+              height,
+              rx: 1,
+            });
+        }
+        const title = document.createElement("strong"),
+          label = document.createElement("span");
+        title.textContent = card.dataset.name;
+        label.textContent = card.querySelector(".verdict b").textContent;
+        jump.append(svg, title, label);
+        return jump;
+      }),
+    );
+  }
   const measures = [widthInput, depthInput];
   function inInches(input) {
     return input.valueAsNumber / (metric ? 25.4 : 1);
@@ -36,6 +92,7 @@
       });
   }
   function clearCheck() {
+    profiles.hidden = true;
     handoff();
     cards.forEach((card) => {
       card.removeAttribute("data-fit");
@@ -93,6 +150,7 @@
             matches.join(" and ") +
             "."
           : "No standard cut clears both measurements.";
+    compareShapes(w, d);
     handoff(w, d);
     reset.textContent = "Clear measurements";
   }
