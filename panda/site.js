@@ -262,6 +262,13 @@ $('share').onclick = async () => {
 }
 
 // Only report resources visible to this page and a confirmed offline cache.
+// Select from the same sources as the video player. Keep just one offline.
+const format =
+  !$('reel').canPlayType('video/mp4; codecs="avc1.640016"') &&
+  $('reel').canPlayType('video/webm; codecs="vp9"')
+    ? 'webm'
+    : 'mp4'
+$('format').textContent = format === 'webm' ? 'a 0.32 MB WebM' : 'a 0.45 MB MP4'
 const cachePrefix = 'cmcnosky-panda-preview-'
 const offlineAssets = [
   './',
@@ -270,7 +277,7 @@ const offlineAssets = [
   'qr.js',
   'media/coffee.webp',
   'media/train.webp',
-  'media/run.mp4',
+  'media/run.' + format,
   'media/store-badge.svg',
   'media/store.svg',
   'media/view1.webp',
@@ -333,7 +340,10 @@ if ('serviceWorker' in navigator && !navigator.connection?.saveData) {
   installing = true
   window.addEventListener('load', async () => {
     try {
-      await navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+      await navigator.serviceWorker.register('./sw.js?clip=' + format, {
+        scope: './',
+        updateViaCache: 'none',
+      })
       await Promise.race([
         navigator.serviceWorker.ready,
         new Promise((resolve) => setTimeout(resolve, 20000)),

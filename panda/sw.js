@@ -1,7 +1,8 @@
 // This worker only controls the Panda preview. Bump the version when any
 // offline asset changes. The previous worker keeps its tabs until closed.
 const prefix = 'cmcnosky-panda-preview-'
-const version = prefix + 'v1'
+const format = new URL(self.location.href).searchParams.get('clip') === 'webm' ? 'webm' : 'mp4'
+const version = prefix + 'v2-' + format
 const base = self.registration.scope
 const files = [
   './',
@@ -10,7 +11,7 @@ const files = [
   'qr.js',
   'media/coffee.webp',
   'media/train.webp',
-  'media/run.mp4',
+  'media/run.' + format,
   'media/store.svg',
   'media/store-badge.svg',
   'media/facts.txt',
@@ -43,7 +44,7 @@ async function respond(request, url) {
   const cached = await (await caches.open(version)).match(url)
   if (!cached) return fetch(request)
   const range = request.headers.get('range')
-  if (!range || !url.endsWith('/run.mp4')) return cached
+  if (!range || !url.endsWith('/run.' + format)) return cached
   const match = /^bytes=(\d*)-(\d*)$/.exec(range)
   if (!match || !(match[1] || match[2])) return fetch(request)
   const blob = await cached.blob(),
@@ -57,7 +58,7 @@ async function respond(request, url) {
     headers: {
       'Content-Range': 'bytes ' + start + '-' + end + '/' + size,
       'Accept-Ranges': 'bytes',
-      'Content-Type': 'video/mp4',
+      'Content-Type': 'video/' + format,
       'Content-Length': String(end - start + 1),
     },
   })

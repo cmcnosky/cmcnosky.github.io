@@ -451,10 +451,17 @@
         width="422"
         height="514"
         poster="media/view4.webp"
-        src="media/run.mp4"
         aria-label="Silent gameplay. After a three-second countdown, a panda jumps over bamboo as the distance increases."
-      ></video>
-      <a href="media/run.mp4" id="videoFallback" hidden>Open the silent clip directly</a>
+      >
+        <source src="media/run.mp4" type='video/mp4; codecs="avc1.640016"' />
+        <source src="media/run.webm" type='video/webm; codecs="vp9"' />
+      </video>
+      <a
+        href="https://pandapanda.a6ents.com/assets/bamboo-grove-countdown-run.gif"
+        id="videoFallback"
+        hidden
+        >Open the original clip online</a
+      >
       <p>Tap to leap over the bamboo. Each landing gives your wrist a little tap back.</p>
       <a class="pill" href="https://apps.apple.com/us/app/panda-panda-runner/id6814941338"
         >App Store · $1.99
@@ -533,8 +540,9 @@
       <a id="example" href="#train-375">Try a 375 m train challenge ↗</a>
       <h3>Small enough to take offline.</h3>
       <p>
-        The same gameplay fits in a 0.45 MB video, down from a 3.63 MB GIF. The offline copy covers this
-        preview and its clip. The App Store and external links still need a connection.
+        The original 3.63 MB GIF became two video options. Your browser saves just the one it can play,
+        <span id="format">under half a megabyte</span>. The App Store and external links still need a
+        connection.
       </p>
       <a href="https://github.com/cmcnosky/cmcnosky.github.io/tree/main/panda"
         >Read the source on GitHub ↗</a
