@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; media-src 'self' blob:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Panda Panda Runner • Play the wait</title>
+    <meta
+      name="description"
+      content="Can your panda make it 150 metres before the train arrives? Play Panda Panda Runner on Apple Watch. One tap to jump. Works offline, with no ads or in-app purchases."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Panda Panda Runner • Play the wait" />
+    <meta
+      property="og:description"
+      content="Can your panda hit 150 metres before the train arrives? A one-tap game for Apple Watch."
+    />
+    <meta property="og:url" content="https://cmcnosky.github.io/panda/" />
+    <meta property="og:image" content="https://cmcnosky.github.io/panda/media/train-share.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1254" />
+    <meta property="og:image:height" content="1254" />
+    <meta
+      property="og:image:alt"
+      content="A panda in a red scarf leaps over an express train in a mountain valley."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Panda Panda Runner • Play the wait" />
+    <meta
+      name="twitter:description"
+      content="Can your panda hit 150 metres before the train arrives? A one-tap game for Apple Watch."
+    />
+    <meta name="twitter:image" content="https://cmcnosky.github.io/panda/media/train-share.jpg" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="apple-touch-icon" href="media/touch.png" />
+    <link rel="preload" href="media/lilita-one.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#ffebc9" />
+    <link rel="icon" href="media/icon.png" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <div class="top" id="top">
+      <header>
+        <div class="hrow lock">
+          <a href="#top" class="brand" aria-label="Panda Panda Runner home"
+            ><svg class="mark" viewBox="0 0 66 64" aria-hidden="true" fill="currentColor">
+              <g transform="rotate(-8 33 32)">
+                <circle cx="13" cy="15" r="10.5" />
+                <circle cx="53" cy="15" r="10.5" />
+                <path
+                  d="M6 35C6 18 19 10 33 10s27 9 27 25c0 14-12 22-27 22S6 49 6 35Z"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  fill="#fff7e5"
+                />
+                <ellipse cx="20.8" cy="32" rx="7.7" ry="10.3" transform="rotate(34 21 32)" />
+                <ellipse cx="45" cy="32" rx="7.7" ry="10.3" transform="rotate(-34 45 32)" />
+                <circle fill="#fff" cx="24" cy="29" r="2.65" />
+                <circle fill="#fff" cx="44" cy="29" r="2.65" />
+                <path d="M28 38q0-4 6-4t5 4q-5 8-11 0Z" />
+                <path
+                  d="M29 44q5 5 11-1"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </g></svg
+            ><span class="word">Panda Panda <small>Runner</small></span></a
+          >
+          <nav aria-label="Main">
+            <a href="#game">The game</a><a href="#challenge">Challenge a friend</a
+            ><button data-open="press">Press kit</button>
+          </nav>
+          <a class="pill" href="https://apps.apple.com/us/app/panda-panda-runner/id6814941338"
+            >App Store · $1.99
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+        </div>
+      </header>
+      <section class="hero" aria-labelledby="title">
+        <img
+          class="scene"
+          width="1152"
+          height="1152"
+          id="scene"
+          src="media/train.webp"
+          alt="A panda in an orange scarf leaps above an express train at a mountain station"
+          fetchpriority="high"
+        />
+        <div class="intro">
+          <div class="mini">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m7 5 1-4h8l1 4m0 14-1 4H8l-1-4M20 9v2" />
+              <rect x="5" y="5" width="14" height="14" rx="4" />
+              <path d="M12 8.8V12l2 1.2" />
+            </svg>
+            Only on Apple Watch
+          </div>
+          <h1 id="title">
+            Play the<br /><span class="lower"
+              >wait<span class="dot">.</span
+              ><svg aria-hidden="true" class="under" viewBox="0 0 307 24">
+                <path fill="currentColor" d="M1 19Q113-9 303 7l-12 2 14 2-37 1q-102-5-255 10l9-4Z" />
+                <path fill="currentColor" d="M40 23Q170 9 281 15 137 14 40 23Z" /></svg
+            ></span>
+          </h1>
+          <p>
+            <span id="hook">Can your panda run 150 metres before the train arrives?</span><br />Tap to
+            jump. Feel every landing.
+          </p>
+          <div class="actions">
+            <a class="badge" href="https://apps.apple.com/us/app/panda-panda-runner/id6814941338"
+              ><img alt="Download Panda Panda Runner on the App Store" src="media/store-badge.svg" /></a
+            ><button class="see" data-open="film">
+              <i
+                ><svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 3Q4 1 6 2l12 7q1.6 1 0 2L6 18q-2 1-2-1z" /></svg></i
+              >See gameplay
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <main>
+      <div class="belt">
+        <div>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M6 11V7a2 2 0 0 1 4 0v6-3.5a2 2 0 0 1 4 0V13v-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v3q0 4-4 6H9l-7-7q-1-3 2-2l2 2zM2 7a6 6 0 0 1 11-3"
+            /></svg
+          >One-tap play
+        </div>
+        <b></b>
+        <div>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="13.8" r="8.4" />
+            <path d="M9.5 1.5h5M12 2v3M19.5 4l1.8 1.8M12 9v5l3 1.7" /></svg
+          >About a minute
+        </div>
+        <b></b>
+        <div>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="m2.5 2.5 19 19M7.3 6a18 18 0 0 1 15 3M1.5 9.2 3.7 8M5 13a12 12 0 0 1 3.3-1.7M12.6 10.6a12 12 0 0 1 6.4 2.5M8.4 16.6a6 6 0 0 1 6.8-.3"
+            />
+            <circle cx="12" cy="20.2" r=".7" /></svg
+          >Works offline
+        </div>
+        <b></b>
+        <div>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="4" />
+            <path d="M18.5 4 5.5 20M6 9h3M15 15h3" /></svg
+          >No ads. Pay once.
+        </div>
+      </div>
+      <section class="sub game" id="game" aria-label="Explore the game">
+        <figure class="display">
+          <span class="device"
+            ><span class="rim"
+              ><img
+                id="screen"
+                src="media/view4.webp"
+                alt="Panda leaping over a bamboo stalk at 153 metres in summer" /></span
+          ></span>
+          <figcaption id="caption">Bamboo Grove</figcaption>
+        </figure>
+        <article>
+          <div class="mini">Inside the game &nbsp; / &nbsp; <span id="numb">01 of 05</span></div>
+          <div class="details">
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="slidehead">Tap to jump.</h2>
+              <p id="bodytext">
+                Bamboo ahead? Tap the screen to clear it. You’ll feel a little bump on your wrist when
+                your panda lands. Make it 150 metres and the season changes.
+              </p>
+            </div>
+            <div class="control">
+              <button class="round" data-step="-1" aria-label="Previous screen">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 12H4m8-8-8 8 8 8" />
+                </svg>
+              </button>
+              <div class="slidepts">
+                <button aria-label="Show Bamboo Grove" data-i="0" aria-current="true"></button
+                ><button aria-label="Show Mist Terraces" data-i="1" aria-current="false"></button
+                ><button aria-label="Show Worlds" data-i="2" aria-current="false"></button
+                ><button aria-label="Show Pandas" data-i="3" aria-current="false"></button
+                ><button aria-label="Show Daily streak" data-i="4" aria-current="false"></button>
+              </div>
+              <button class="round" data-step="1" aria-label="Next screen">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-8-8 8 8-8 8" />
+                </svg>
+              </button>
+            </div>
+            <button class="see" data-open="film">
+              <i
+                ><svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 3Q4 1 6 2l12 7q1.6 1 0 2L6 18q-2 1-2-1z" /></svg></i
+              >See gameplay
+            </button>
+          </div>
+        </article>
+      </section>
+      <section class="challenge" id="challenge">
+        <div class="make sub">
+          <div class="target">
+            <div class="mini">Challenge a friend</div>
+            <h2>Set the distance<span class="dot">.</span></h2>
+            <p>
+              Pick a distance and a place. Send a friend the link or a card with a QR code. Both open
+              your challenge. Play on Apple Watch and compare distances.
+            </p>
+            <form id="makeCard" autocomplete="off">
+              <div class="wager">
+                <label
+                  >Target in metres<input
+                    id="metres"
+                    name="metres"
+                    type="number"
+                    min="1"
+                    max="9999"
+                    inputmode="numeric"
+                    required
+                    value="150" /></label
+                ><label
+                  >Where to play<select id="place">
+                    <option value="train">Train station</option>
+                    <option value="coffee">Coffee shop</option>
+                  </select></label
+                >
+              </div>
+              <div class="send">
+                <button class="pill light" type="button" id="share">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  >
+                    <path d="M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3" /></svg
+                  ><span id="shareLabel">Share link</span></button
+                ><button class="pill save" type="submit">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 2v13M7 10l5 5 5-5M3 16v5h18v-5" />
+                  </svg>
+                  Save card
+                </button>
+              </div>
+              <input id="manual" aria-label="Challenge URL" readonly hidden />
+              <div id="message" aria-live="polite">Your card is made on this device.</div>
+            </form>
+          </div>
+          <figure>
+            <canvas
+              width="1080"
+              height="1350"
+              id="previewCard"
+              role="img"
+              aria-label="Train challenge, 150 metres"
+            ></canvas>
+          </figure>
+        </div>
+      </section>
+      <section class="take">
+        <div class="mini">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m7 5 1-4h8l1 4m0 14-1 4H8l-1-4M20 9v2" />
+            <rect x="5" y="5" width="14" height="14" rx="4" />
+            <path d="M12 8.8V12l2 1.2" />
+          </svg>
+          Panda Panda Runner
+        </div>
+        <h2>Got a minute<span class="dot">?</span></h2>
+        <p>
+          Pay once. Unlock all five pandas and five worlds as you play. No ads, no in-app purchases and
+          no account to set up.
+        </p>
+        <a class="badge" href="https://apps.apple.com/us/app/panda-panda-runner/id6814941338"
+          ><img alt="Download Panda Panda Runner on the App Store" src="media/store-badge.svg"
+        /></a>
+        <button class="scanButton" data-open="scan">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM14 15h3v3m5-4v8h-7M5 5h1m12 0h1M5 18h1" />
+          </svg>
+          Scan with iPhone
+        </button>
+        <small>US $1.99 &nbsp; · &nbsp; Apple Watch with watchOS 11.4 or later</small>
+      </section>
+    </main>
+    <footer>
+      <a href="#top" class="brand" aria-label="Panda Panda Runner home"
+        ><svg class="mark" viewBox="0 0 66 64" aria-hidden="true" fill="currentColor">
+          <g transform="rotate(-8 33 32)">
+            <circle cx="13" cy="15" r="10.5" />
+            <circle cx="53" cy="15" r="10.5" />
+            <path
+              d="M6 35C6 18 19 10 33 10s27 9 27 25c0 14-12 22-27 22S6 49 6 35Z"
+              stroke="currentColor"
+              stroke-width="4"
+              fill="#fff7e5"
+            />
+            <ellipse cx="20.8" cy="32" rx="7.7" ry="10.3" transform="rotate(34 21 32)" />
+            <ellipse cx="45" cy="32" rx="7.7" ry="10.3" transform="rotate(-34 45 32)" />
+            <circle fill="#fff" cx="24" cy="29" r="2.65" />
+            <circle fill="#fff" cx="44" cy="29" r="2.65" />
+            <path d="M28 38q0-4 6-4t5 4q-5 8-11 0Z" />
+            <path
+              d="M29 44q5 5 11-1"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </g></svg
+        ><span class="word">Panda Panda <small>Runner</small></span></a
+      ><span
+        >Design preview · <a class="text" href="https://pandapanda.a6ents.com/">Original site</a></span
+      >
+      <div class="links">
+        <a href="#engineering" id="inspect">Under the hood</a><button data-open="press">Press kit</button
+        ><a href="https://pandapanda.a6ents.com/support">Support</a
+        ><a href="https://pandapanda.a6ents.com/privacy">Privacy</a
+        ><a href="https://pandapanda.a6ents.com/terms">Terms</a>
+      </div>
+      <p class="notice">
+        Game © 2026 A6 Enterprises LLC. Apple, the Apple logo and Apple Watch are trademarks of Apple
+        Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.
+      </p>
+    </footer>
+    <dialog id="scan" aria-labelledby="qrhead">
+      <div class="dhead">
+        <h2 id="qrhead">Open on iPhone</h2>
+        <button class="close" aria-label="Close" data-close>×</button>
+      </div>
+      <img src="media/store.svg" width="287" height="287" alt="QR code for the U.S. App Store listing" />
+      <p>
+        Point your iPhone camera at the code to open the U.S. listing. You’ll play the game on
+        Apple&nbsp;Watch.
+      </p>
+    </dialog>
+    <dialog id="film" aria-labelledby="fhead">
+      <div class="dhead">
+        <h2 id="fhead">Bamboo Grove</h2>
+        <button class="close" aria-label="Close" data-close>×</button>
+      </div>
+      <video
+        id="reel"
+        playsinline
+        muted
+        controls
+        preload="none"
+        width="422"
+        height="514"
+        poster="media/view4.webp"
+        src="media/run.mp4"
+        aria-label="Silent gameplay. After a three-second countdown, a panda jumps over bamboo as the distance increases."
+      ></video>
+      <a href="media/run.mp4" id="videoFallback" hidden>Open the silent clip directly</a>
+      <p>Tap to leap over the bamboo. Each landing gives your wrist a little tap back.</p>
+      <a class="pill" href="https://apps.apple.com/us/app/panda-panda-runner/id6814941338"
+        >App Store · $1.99
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 19 19 5M5 5h14v14" /></svg
+      ></a>
+    </dialog>
+    <dialog id="press" aria-labelledby="phead">
+      <div class="dhead">
+        <h2 id="phead">Press kit</h2>
+        <button class="close" aria-label="Close" data-close>×</button>
+      </div>
+      <div class="mini">Panda Panda Runner</div>
+      <p>
+        A6 Enterprises LLC’s one-tap runner turns a spare minute into a race through changing seasons.
+        Jump over bamboo, cross gaps and feel each landing on Apple Watch.
+      </p>
+      <p>
+        <b>US $1.99 · watchOS 11.4+</b><br />Five worlds, four seasons and five pandas. Play offline with
+        no ads or in-app purchases.
+      </p>
+      <div class="downloads">
+        <a href="media/icon.png" download="Panda Panda Runner - app icon.png"
+          >App icon <small>PNG ↓</small></a
+        >
+        <a href="media/view4.webp" download="Panda Panda Runner - Bamboo Grove.webp"
+          >Bamboo Grove screenshot <small>WebP ↓</small></a
+        >
+        <a href="media/view5.webp" download="Panda Panda Runner - Mist Terraces.webp"
+          >Mist Terraces screenshot <small>WebP ↓</small></a
+        >
+        <a href="media/train.webp" download="Panda Panda Runner - campaign illustration.webp"
+          >Campaign illustration <small>WebP ↓</small></a
+        >
+        <a id="facts" href="media/facts.txt" download="Panda Panda Runner - facts.txt"
+          >Game facts and links <small>TXT ↓</small></a
+        >
+      </div>
+      <p>Media inquiries &nbsp; <a class="text" href="mailto:hello@a6ents.com">hello@a6ents.com</a></p>
+    </dialog>
+    <dialog id="engineering" aria-labelledby="engine-title">
+      <div class="dhead">
+        <h2 id="engine-title">Under the hood</h2>
+        <button class="close" aria-label="Close" data-close>×</button>
+      </div>
+      <p class="mini">On this device</p>
+      <dl class="signals">
+        <div>
+          <dt>Offline copy</dt>
+          <dd id="cached">Checking…</dd>
+        </div>
+        <div>
+          <dt>Sharing</dt>
+          <dd id="sharing">Checking…</dd>
+        </div>
+        <div>
+          <dt>Page resources</dt>
+          <dd id="origins">Checking…</dd>
+        </div>
+      </dl>
+      <p id="cacheHint" aria-live="polite"></p>
+      <h3>One link, no account.</h3>
+      <p>
+        A distance and a scene fit after the # in a link. Your browser reads them and draws a matching
+        card and QR code locally. There’s no score database or tracking script. The sender chooses a
+        target. Scores stay in the game.
+      </p>
+      <a id="example" href="#train-375">Try a 375 m train challenge ↗</a>
+      <h3>Small enough to take offline.</h3>
+      <p>
+        The same gameplay fits in a 0.45 MB video, down from a 3.63 MB GIF. The offline copy covers this
+        preview and its clip. The App Store and external links still need a connection.
+      </p>
+      <a href="https://github.com/cmcnosky/cmcnosky.github.io/tree/main/panda"
+        >Read the source on GitHub ↗</a
+      >
+    </dialog>
+    <script src="qr.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>
