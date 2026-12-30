@@ -12,88 +12,109 @@
   <meta property="og:image" content="https://cmcnosky.github.io/work-shared-20261230.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Chris McNosky’s work samples. One Tokio feature. Three operating systems. Firelink combined two code paths into one.">
+  <meta property="og:image:alt" content="Chris McNosky’s work samples. Three systems. One routine. Firelink combined two code paths with my Tokio feature.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chris McNosky | Work Samples">
   <meta name="twitter:description" content="Firelink used Chris McNosky’s Tokio feature to combine two code paths into one for Linux, macOS, and Windows. See the code, tests, and releases.">
   <meta name="twitter:image" content="https://cmcnosky.github.io/work-shared-20261230.png">
-  <meta name="twitter:image:alt" content="Chris McNosky’s work samples. One Tokio feature. Three operating systems. Firelink combined two code paths into one.">
+  <meta name="twitter:image:alt" content="Chris McNosky’s work samples. Three systems. One routine. Firelink combined two code paths with my Tokio feature.">
   <meta name="theme-color" content="#0c1622">
   <link rel="canonical" href="https://cmcnosky.github.io/">
   <link rel="icon" href="/why-hire/assets/cm-dec23.svg">
-  <link rel="stylesheet" href="/why-hire/profile.css?v=1229-marks">
+  <link rel="stylesheet" href="/why-hire/profile.css?v=1230-portfolio-r1">
 </head>
 <body class="portfolio">
 <a class="skip" href="#main">Skip to content</a>
-<header id="top" class="masthead wrap">
-  <a class="signature" href="/"><span class="monogram" aria-hidden="true">CM</span> Chris McNosky</a>
-  <nav aria-label="Portfolio"><a href="#proof">Case studies</a><a href="#projects">Work samples</a><a href="/why-hire/">Why hire me</a></nav>
+<header id="top" class="masthead wrap" data-print-path="/">
+  <a class="signature" href="/" aria-label="Chris McNosky, portfolio home"><span class="monogram" aria-hidden="true">CM</span> Chris McNosky</a>
+  <nav aria-label="Portfolio"><a href="/" aria-current="page">Work samples</a><a href="/why-hire/">Why hire me</a><a href="/why-hire/resume/">Résumé</a></nav>
   <a class="contact-link" href="#contact">Contact <span aria-hidden="true">↘</span></a>
 </header>
   <main id="main" class="wrap" tabindex="-1">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="headline">
         <p class="label field">Product operations <b>/</b> Business analysis</p>
-        <h1 id="hero-heading">Firelink used my<br><em>Tokio feature.</em></h1>
+        <h1 id="hero-heading">Three systems.<br><em>One routine.</em></h1>
       </div>
       <div class="intro">
-        <p class="pitch"><strong>Firelink’s developers now maintain <a href="/why-hire/#firelink">one routine for Linux, macOS, and Windows</a>.</strong> I helped resolve a five-year-old request for Tokio, a Rust software library. The download manager first <a href="https://github.com/nimbold/Firelink/releases/tag/v1.6.3">shipped the change in version 1.6.3</a>.</p>
-        <div class="actions"><a class="button primary" href="/why-hire/">Why Hire Me <span aria-hidden="true">→</span></a><a class="button" href="/why-hire/Chris-McNosky-General-Resume.pdf">Résumé <span class="format">PDF</span> <span aria-hidden="true">↗</span></a></div>
+        <p class="pitch"><strong>Firelink’s developers now maintain one routine instead of two.</strong> They used my contribution to Tokio, a software library, to share that part of their download manager across Linux, macOS, and Windows.</p>
+        <div class="actions">
+          <a class="button primary" href="/why-hire/">Why hire me <span aria-hidden="true">→</span></a>
+          <a class="button" href="/why-hire/Chris-McNosky-General-Resume.pdf" download="Chris McNosky Resume.pdf" aria-label="Get résumé (one-page PDF)">Get résumé <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </section>
 
     <section class="guideSection" id="proof" aria-labelledby="work-h">
-      <h2 id="work-h"><span id="hero-evidence-heading">Accepted contributions</span></h2>
+      <h2 id="work-h"><span id="hero-evidence-heading">Software contributions</span></h2>
       <div class="proofPair" id="case-studies">
         <article class="feature" id="tokio">
           <div class="project-line"><img src="/why-hire/assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="project-context with-mark"><span class="language-name"><a href="/why-hire/assets/marks/credits.txt" title="Rust logo license and project notices"><img src="/why-hire/assets/marks/rust.svg" alt="Rust logo license and project notices" class="language-icon" width="44" height="44"></a>Rust</span><span class="pr-number">PR #8374</span></span></div>
-          <time class="mergeDate merged" datetime="2026-12-20">Released December 20, 2026</time>
-          <h3>One routine across three operating systems</h3>
-          <p>Firelink waits for a timer on all three systems. On Linux, it can also respond when a window reopens. My feature lets the developers keep that extra step inside the shared routine. Tokio kept the <a href="/why-hire/#tokio-releases">original implementation and tests</a>. Firelink has shipped the change in <a href="/why-hire/#firelink">four consecutive releases</a>.</p>
-          <p>Projects from <a href="https://github.com/google/ippusb/blob/1c70a2cffa5f827b4b98e26433e2ca9f1d88a11e/Cargo.lock#L282-L285">Google</a>, <a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/718e0ef1efcce6eeec84948c45bd72705d3bf3a0/Cargo.lock#L3956-L3959">NVIDIA</a>, <a href="https://github.com/meta/flow/blob/b9d5e64697d75c5882539973824b483f68c10335/Cargo.lock#L4953-L4956">Meta</a>, <a href="https://github.com/intel/confidential-computing.tee.dcap.k8s.qgs/blob/2842ad2d8856ea6888bf7241a3c40569e3050bab/Cargo.lock#L2549-L2552">Intel</a>, <a href="https://github.com/cloudflare/flagship/blob/cd9f2525ee389d029d0ca3d3a8656971a6ba0a83/sdks/rust/Cargo.lock#L1405-L1408">Cloudflare</a>, and <a href="https://github.com/WhatsApp/erlang-language-platform/blob/9905b6953c4a39dc2e2c2943fe203fba82e540f6/Cargo.lock#L2884-L2887">WhatsApp</a> list Tokio 1.55.0 in their dependency files.</p>
+          <time class="mergeDate merged" datetime="2026-10-21">Merged October 21, 2026</time>
+          <h3>A five-year request, resolved</h3>
+          <p>I measured how much code my change generated to answer a reviewer’s question. Tokio merged my original feature and tests. Firelink used the feature in four releases.</p>
           <div class="evidenceLinks caseActions">
-            <a class="button primary" href="/why-hire/#tokio-contribution">Tokio case study <span aria-hidden="true">→</span></a>
-            <a class="button review" href="https://github.com/tokio-rs/tokio/pull/8374" aria-label="Review on GitHub — Tokio">Review on <img src="/why-hire/assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="/why-hire/#tokio-contribution" aria-label="Tokio case study">Case study <span aria-hidden="true">→</span></a>
+            <a class="button review" href="https://github.com/tokio-rs/tokio/pull/8374" aria-label="GitHub review for Tokio"><img src="/why-hire/assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="feature" id="grafana">
           <div class="project-line"><img src="/why-hire/assets/marks/grafana-light.svg" alt="Grafana" class="grafana-word" width="153" height="36"><span class="project-context with-mark"><span class="language-name go">Go</span><span class="pr-number">PR #131070</span></span></div>
           <time class="mergeDate merged" datetime="2026-09-25">Merged September 25, 2026</time>
-          <h3>Keeping dashboard links in the right organization</h3>
-          <p>A shared dashboard link could open the wrong organization. I tested a case where the stored label said <code>org-999</code> but the correct ID was 5. Grafana merged my original fix and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five tests</a>. I verified both in <a href="/why-hire/#grafana-releases">seven releases</a>. Six <a href="/why-hire/#platform-one">U.S. Air Force Platform One</a> release records list versions with the fix.</p>
-          <p>Records for <a href="https://github.com/microsoft/junco/blob/7f83c5dbcf829d19a11454ce65046d92f31d14b6/docker-compose.yml#L49-L67">Microsoft Junco</a>, <a href="https://github.com/aws-solutions-library-samples/global-capacity-orchestrator-on-aws/blob/a78f72c84d2f67ded99eec17ce3be8775e17fbc1/docs/UPGRADING.md#L1813-L1818">an AWS sample guide</a>, <a href="https://github.com/linux-on-ibm-z/dockerfile-examples/blob/c6c948b174bdf69cd08182d53f22e406707dced2/Grafana/Dockerfile#L1-L20">a Linux on IBM Z example</a>, and <a href="https://github.com/apache/devlake/blob/v1.0.3/grafana/Dockerfile#L16-L18">Apache DevLake</a> also list versions containing the fix.</p>
+          <h3>Shared links that open in the right place</h3>
+          <p>A shared dashboard link could point to the wrong organization. I tested what happens when two IDs disagree. Grafana accepted the fix and five tests. I verified both in seven releases.</p>
           <div class="evidenceLinks caseActions">
-            <a class="button primary" href="/why-hire/#grafana-contribution">Grafana case study <span aria-hidden="true">→</span></a>
-            <a class="button review" href="https://github.com/grafana/grafana/pull/131070" aria-label="Review on GitHub — Grafana">Review on <img src="/why-hire/assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="/why-hire/#grafana-contribution" aria-label="Grafana case study">Case study <span aria-hidden="true">→</span></a>
+            <a class="button review" href="https://github.com/grafana/grafana/pull/131070" aria-label="GitHub review for Grafana"><img src="/why-hire/assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
-      <p class="record-link"><a href="/why-hire/#reach">Compare 20 project records with the released code</a>. These files identify versions. Firelink’s source shows direct use of my feature.</p>
+      <p class="record-link"><a href="/why-hire/#reach">Release records and sources <span aria-hidden="true">→</span></a></p>
     </section>
-
     <section class="guideSection" id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Work sample directory</h2>
+      <h2 id="projects-heading">Operations and analysis</h2>
       <div class="sampleList">
-        <article id="stinger"><h3>AI evaluation</h3><p>Stinger mislabeled an appropriate refusal. The correction explains the failure, the added regression tests, and why the aggregate rate stayed the same.</p><a href="/cleargrain/evidence/stinger-c04/">Read the correction record</a></article>
-        <article id="cleargrain-docs"><h3>Business workflows</h3><p>Cleargrain builds websites and business tools. Its sample shows an eight-step file handover with roles, exception handling, and a blank register. It is an independent sample, not a client result.</p><a href="https://cleargraindocs.com/work/shared-drive-handover-sop">Read the sample handover SOP</a></article>
-        <article id="read-shruti"><h3>Technical delivery</h3><p>Explore the Tokio 1.55.0 feature and Grafana fix above, or see Read Shruti, an author website I co-created and released with book pages and retailer links.</p><a href="https://readshruti.com">Visit the author site</a></article>
+        <article id="supplier-review">
+          <h3>Supplier analysis</h3>
+          <p>I reconciled three public spending files, standardized names across 82 supplier groups, and verified every monthly total. I kept all 7,787 rows.</p>
+          <a href="https://cleargraindocs.com/work/procurement">View the workbook ↗</a>
+        </article>
+        <article id="blue-star">
+          <h3>Bid intake</h3>
+          <p>I built and operate Blue Star Spray Foam’s website. Homeowners can request estimates, and contractors can send plans and deadlines for review.</p>
+          <a href="/why-hire/#website-projects">See the project →</a>
+        </article>
+        <article id="cleargrain-docs">
+          <h3>Process design</h3>
+          <p>I turned three National Archives guides into an eight-step sample procedure that explains when to pause a file transfer and who can authorize it.</p>
+          <a href="https://cleargraindocs.com/work/shared-drive-handover-sop">Read the procedure ↗</a>
+        </article>
+        <article id="stinger">
+          <h3>AI evaluation</h3>
+          <p>I caught a test that marked a valid refusal as a failure. I checked the correction against eight examples and explained why the overall score stayed the same.</p>
+          <a href="/cleargrain/evidence/stinger-c04/">Read the correction →</a>
+        </article>
+        <article id="read-shruti">
+          <h3>Website delivery</h3>
+          <p>I co-created and launched Read Shruti, an author website with individual book pages and links to retailers.</p>
+          <a href="https://readshruti.com/">Visit the author site ↗</a>
+        </article>
       </div>
-      <p><a href="/website-projects/"><strong>Browse Cleargrain website projects</strong></a> · Quote requests, live music listings, service inquiries, and secondhand shopping.</p>
+      <p><a href="/website-projects/"><strong>Browse Cleargrain website projects →</strong></a></p>
       <details id="wasp"><summary>Additional systems research</summary><p>WASP 2.0 documents order handling and reconciliation tests. It is research, not a live trading system.</p><p><a class="button review" aria-label="Review on GitHub — WASP 2.0 repository" href="https://github.com/cmcnosky/WASP-2.0">Review on <img src="/why-hire/assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a></p></details>
     </section>
-    <section class="guideSection" id="experience" aria-labelledby="bg-h">
-      <h2 id="bg-h">Hiring and résumé</h2>
-      <div id="resume-heading"><p><strong>Tools</strong> &nbsp; SAP S/4HANA (4 years), Excel, Power Query, Power Pivot, Git, and GitHub</p>
-        <p><strong>Operations &amp; Communications</strong> · At <a href="/why-hire/#blue-star">Blue Star Spray Foam</a>, I run the website, screen bid notices, and help homeowners and contractors submit project details.</p>
-        <p id="resume"><a href="/why-hire/Chris-McNosky-General-Resume.pdf">Open my one-page résumé (PDF)</a> or <a id="method-h" href="/why-hire/resume/">get the résumé with both case studies</a>.</p></div>
-    </section>
+    <div class="portfolio-links" id="experience">
+      <a href="/why-hire/#experience" id="bg-h">Experience and education →</a>
+      <a href="/why-hire/resume/" id="resume"><span id="resume-heading">Résumé and case studies →</span></a>
+      <a href="/why-hire/#proof" id="method-h">Testing and review →</a>
+    </div>
     <section class="guideSection" id="contact" aria-labelledby="contact-h">
       <h2 id="contact-h">Contact</h2>
       <p>Based in Dallas–Fort Worth. Open to relocation for the right role.</p>
       <a class="emailLink" href="mailto:cmcnosky@gmail.com">cmcnosky@gmail.com</a>
       <nav class="socialLinks" aria-label="Other ways to connect">
         <a class="profile-link" href="https://www.linkedin.com/in/chris-mcnosky/" aria-label="Chris McNosky on LinkedIn" title="Chris McNosky on LinkedIn"><img src="/why-hire/assets/marks/linkedin.png" alt="LinkedIn" class="social-icon" width="27" height="25"> <span aria-hidden="true">↗</span></a>
-        <a class="button review" aria-label="Review on GitHub — Chris McNosky’s profile" href="https://github.com/cmcnosky">Review on <img src="/why-hire/assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
+        <a class="github-profile" href="https://github.com/cmcnosky" aria-label="Chris McNosky on GitHub">GitHub <span aria-hidden="true">↗</span></a>
         <a href="tel:+18173600687">817-360-0687</a>
       </nav>
     </section>
