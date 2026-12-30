@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chris McNosky | Business Analysis and Project Delivery</title>
-  <meta name="description" content="Chris McNosky turns unfamiliar problems into tested results. Firelink used Chris’s Tokio feature to replace two versions of the same code with one. See the code, tests, and release records.">
+  <meta name="description" content="Chris McNosky turns unfamiliar problems into tested results. Firelink used Chris’s Tokio feature to combine two code paths into one for Linux, macOS, and Windows. See the code, tests, and releases.">
   <meta property="og:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta property="og:description" content="Chris McNosky turns unfamiliar problems into tested results. Firelink used Chris’s Tokio feature to replace two versions of the same code with one. See the code, tests, and release records.">
+  <meta property="og:description" content="Chris McNosky turns unfamiliar problems into tested results. Firelink used Chris’s Tokio feature to combine two code paths into one for Linux, macOS, and Windows. See the code, tests, and releases.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cmcnosky.github.io/why-hire/">
   <meta property="og:image" content="https://cmcnosky.github.io/why-hire/hire-results-20261229.png">
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="Chris McNosky, Why Hire Me. I turn unfamiliar problems into tested results. My work shipped in Tokio and Grafana.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta name="twitter:description" content="Chris McNosky turns unfamiliar problems into tested results. Firelink used Chris’s Tokio feature to replace two versions of the same code with one. See the code, tests, and release records.">
+  <meta name="twitter:description" content="Chris McNosky turns unfamiliar problems into tested results. Firelink used Chris’s Tokio feature to combine two code paths into one for Linux, macOS, and Windows. See the code, tests, and releases.">
   <meta name="twitter:image" content="https://cmcnosky.github.io/why-hire/hire-results-20261229.png">
   <meta name="twitter:image:alt" content="Chris McNosky, Why Hire Me. I turn unfamiliar problems into tested results. My work shipped in Tokio and Grafana.">
   <meta name="theme-color" content="#0c1622">
@@ -38,8 +38,8 @@
       <h1 id="hero-heading">I turn unfamiliar problems into<br><em>tested results.</em></h1>
     </div>
     <div class="intro">
-      <p class="pitch"><strong>Firelink, a download manager, used my <a href="#firelink">Tokio feature</a> to replace two versions of the same code with one.</strong> I turned a five-year-old request into test cases and took the change through review. Firelink has used it in <a href="#firelink">four consecutive releases</a>.</p>
-      <p class="seeking">I’m looking for product operations, business analysis, or project delivery work. I’m based in Dallas–Fort Worth and open to relocation.</p>
+      <p class="pitch"><strong>I turned a five-year-old request into a <a href="#tokio-contribution">Tokio feature</a> that another team shipped.</strong> Firelink, a download manager, used it to combine two code paths into one for Linux, macOS, and Windows. You can see the change in <a href="#firelink">four releases</a>.</p>
+      <p class="seeking">I’m looking for work in product operations, business analysis, or project delivery. Based in Dallas–Fort Worth and open to relocation.</p>
       <div class="actions">
         <a class="button primary" href="./Chris-McNosky-General-Resume.pdf" download="Chris McNosky Resume.pdf" aria-label="Download résumé (one-page PDF)">Download résumé <span class="format">PDF</span> <span aria-hidden="true">↓</span></a>
         <a class="button" href="#firelink">See the evidence <span aria-hidden="true">↓</span></a>
@@ -54,13 +54,13 @@
     <article id="tokio-contribution" class="lead" aria-labelledby="tokio-heading">
       <div class="story">
         <div class="project-line"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="project-context with-mark"><span class="language-name"><img src="./assets/marks/rust.svg" alt="Rust" aria-hidden="true" class="language-icon" width="44" height="44">Rust</span><span class="pr-number">PR #8374</span></span></div>
-        <h3 id="tokio-heading">One place to update shared code</h3>
-        <p>Firelink used to maintain two versions of the same routine because Linux needed an extra step when a window reopened. Now developers can change the timer logic once for Linux, macOS, and Windows.</p>
-        <p>A Tokio reviewer asked whether my change could make the generated code grow exponentially. I tested 10 and 64 branches on two versions of the Rust compiler. The <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">compiler measurements</a> showed a single selection block in every case. Tokio kept my <a href="#tokio-releases">original feature and tests</a> intact.</p>
+        <h3 id="tokio-heading">One routine for three operating systems</h3>
+        <p>Firelink waits for a timer on all three systems. On Linux, a window reopening can also wake it up. The developers used to handle those waits separately. Now they can update one block of code and keep the extra behavior on Linux.</p>
+        <p>A reviewer asked if ten conditions could generate more than a thousand copies of the code. I tested 10 and 64 conditions on two Rust compilers. The <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">compiler measurements</a> showed a single selection block in every case. Tokio kept my <a href="#tokio-releases">original feature and tests</a> intact.</p>
         <div class="sources"><a class="button review" aria-label="Review on GitHub — Tokio pull request" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
       </div>
       <div id="firelink" aria-labelledby="firelink-heading">
-        <div class="project-line"><span class="firelink-name"><img src="./assets/marks/firelink.png" alt="Firelink" aria-hidden="true" class="app-icon" width="44" height="44">Firelink</span><span class="project-context">Desktop app</span></div>
+        <div class="project-line"><span class="firelink-name"><img src="./assets/marks/firelink.png" alt="Firelink" aria-hidden="true" class="app-icon" width="44" height="44">Firelink</span><span class="project-context">Download manager</span></div>
         <h3 id="firelink-heading">How Firelink used the feature</h3>
         <ol class="milestones">
           <li><strong>Dec 20, 2026</strong><p><a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> shipped with the new feature.</p></li>
@@ -138,12 +138,12 @@
         </div>
         <div class="case-story">
           <h4>Opening dashboards in the right organization</h4>
-          <p>One way of sharing a dashboard could send a colleague to the wrong organization. I tested a conflicting label, <code>org-999</code>, against active organization 5. The link now uses 5. Grafana merged my <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original fix</a> and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five regression tests</a>. I verified both in <a href="#grafana-releases">seven releases</a>.</p>
+          <p>A shared dashboard link could send a colleague to the wrong organization. I tested what happens when the stored label says <code>org-999</code> but the active organization is 5. The link correctly uses 5. Grafana merged my <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original fix</a> and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five regression tests</a>. I verified both in <a href="#grafana-releases">seven releases</a>.</p>
         </div>
         <div class="release-record" id="platform-one">
-          <h4>Six U.S. Air Force Platform One releases</h4>
+          <h4>Six Platform One release records</h4>
           <p>The Air Force’s <a href="https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement">Platform One</a> lists Grafana versions containing the fix in six consecutive <a href="#grafana-releases">Big Bang releases</a>, from 4.0.0 through 4.4.0.</p>
-          <p>These package lists document version selection. They cannot tell us where the software ran or who used a shared link.</p>
+          <p>The lists identify software versions. They don’t establish where the software ran or who opened a link.</p>
         </div>
         <div class="case-actions">
           <a class="button review" aria-label="Review on GitHub — Grafana pull request" href="https://github.com/grafana/grafana/pull/131070">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
@@ -220,7 +220,7 @@
         <article id="fit">
           <p class="label">Evaluation testing · Stinger</p>
           <h3 id="employer-value-heading">A mistake the score didn’t show</h3>
-          <p>A test treated a valid refusal of an impossible request as a failed attempt. I kept the original example and checked six other phrasings and one non-refusal. The label changed while the overall score stayed the same.</p>
+          <p>A test incorrectly marked a valid refusal as a failure. I checked the correction against the original example, six other phrasings, and a response that answered the request. The label changed while the overall score stayed the same.</p>
           <a href="/cleargrain/evidence/stinger-c04/">Read the correction record <span aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -254,7 +254,7 @@
             <div class="job"><h3 class="org"><img src="./assets/marks/high-pie.svg" alt="High Pie" class="org-icon pie" width="36" height="36" aria-hidden="true">High Pie</h3><p>October 2022 – present</p></div>
             <p class="role">Founder and sole operator</p>
             <p>I manage sourcing, pricing, inventory, and fulfillment. I trace discrepancies across orders, invoices, and deliveries and resolve them with suppliers or customers.</p>
-            <p>In a vendor’s store proposal, I prioritized checkout and payments over final product photography.</p>
+            <p>I prepare wholesale invoices with quantities, prices, and delivery terms for independent retailers.</p>
           </article>
           <article id="unt-advising">
             <div class="job"><h3>University of North Texas</h3><p>2008 – 2009</p></div>
@@ -278,12 +278,12 @@
     <h2 id="reach-title">Where the releases appear</h2>
     <a href="#firelink">See how Firelink used the feature <span aria-hidden="true">↑</span></a>
   </div>
-  <p class="record-note"><a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">Firelink’s code</a> shows the feature in use. These 20 records show which releases other projects list. They don’t establish whether those projects ran the specific changes in production.</p>
+  <p class="record-note"><a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">Firelink’s code</a> shows the feature in use. The 20 projects below list releases that include my work. They don’t establish whether those projects ran the specific changes in production.</p>
   <div class="pair release-checks">
     <article id="tokio-releases">
       <h3>Tokio from review to use</h3>
       <p>Compare the <a href="https://github.com/tokio-rs/tokio/commit/47d147d75a588a7f840a13d4ec9c1f80d66562db">first submission</a> with the <a href="https://github.com/tokio-rs/tokio/commit/de7a96abd86bd85159ce1161823e7589edb8367c">merge</a>. All six files have the same added and removed lines. The tests were there from the start.</p>
-      <p>By December 30, 2026, crates.io recorded more than 10 million downloads across two releases. This includes automated builds and repeat downloads. The count cannot tell us how many people used this feature.</p>
+      <p>By December 30, 2026, crates.io had recorded more than 10 million downloads across two releases. This includes automated builds and repeat downloads. The count cannot tell us how many people used this feature.</p>
       <ul>
         <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.0">1.55.0</a></span><strong>8,740,317 downloads</strong></li>
         <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.1">1.55.1</a></span><strong>1,958,679 downloads</strong></li>
@@ -342,7 +342,7 @@
         <h2 id="resume-heading">Résumé</h2>
         <p>My one-page résumé covers purchasing at Lennar, operations at High Pie, the Blue Star Spray Foam website, and my contributions to Tokio and Grafana.</p>
         <div class="actions">
-          <a class="button" href="./resume/">Résumé details <span aria-hidden="true">→</span></a>
+          <a class="button" href="./resume/">Résumé and case studies <span aria-hidden="true">→</span></a>
         </div>
       </section>
 

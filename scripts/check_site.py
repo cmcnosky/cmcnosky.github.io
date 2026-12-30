@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import sys
 from html.parser import HTMLParser
@@ -19,11 +20,17 @@ PROJECT_HOMEPAGES = {
     "/tolberts-preview/",
     "/weinbergers-deli/",
 }
-PRIMARY_RESUME_NAME = "Chris-McNosky-Business-Analysis-Resume.pdf"
+PRIMARY_RESUME_NAME = "Chris-McNosky-General-Resume.pdf"
+PRIMARY_DOWNLOAD = "Chris McNosky Resume.pdf"
+PACKAGE = ROOT / "why-hire" / "Chris McNosky Resume.pdf"
+PACKAGE_DOWNLOAD = "Chris McNosky Resume Package.pdf"
+APPLICATION_ALIASES = (
+    ROOT / "why-hire" / "Chris-McNosky-Business-Analysis-Resume.pdf",
+    ROOT / "why-hire" / "Chris-McNosky-Business-Operations-Resume.pdf",
+)
 CASE_STUDIES = ROOT / "why-hire" / "Chris-McNosky-Tokio-Grafana-Case-Studies.pdf"
 PRIMARY_RESUME = ROOT / "why-hire" / PRIMARY_RESUME_NAME
 RESUME_ALIASES = (
-    ROOT / "why-hire" / "Chris McNosky Resume.pdf",
     ROOT / "why-hire" / "chris-mcnosky-resume.pdf",
 )
 CASE_ALIASES = (
@@ -102,33 +109,46 @@ def local_target(page: Path, href: str) -> Path | None:
 
 
 def main() -> int:
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--career", action="store_true",
+                     help="Check the three hiring pages and all résumé downloads")
+    opts = cli.parse_args()
     errors: list[str] = []
-    legacy_pdfs = (*RESUME_ALIASES, *CASE_ALIASES)
-    for pdf in (PRIMARY_RESUME, CASE_STUDIES, *legacy_pdfs):
+    legacy_pdfs = (PACKAGE, *RESUME_ALIASES, *CASE_ALIASES)
+    for pdf in (PRIMARY_RESUME, *APPLICATION_ALIASES, CASE_STUDIES, *legacy_pdfs):
         if not pdf.is_file():
             errors.append(f"missing career PDF: {pdf.relative_to(ROOT)}")
+    if PRIMARY_RESUME.is_file():
+        for alias in APPLICATION_ALIASES:
+            if alias.is_file() and alias.read_bytes() != PRIMARY_RESUME.read_bytes():
+                errors.append(f"application résumé differs: {alias.relative_to(ROOT)}")
     if all(pdf.is_file() for pdf in legacy_pdfs):
         combined_hash = hashlib.sha256(legacy_pdfs[0].read_bytes()).hexdigest()
         for legacy in legacy_pdfs[1:]:
             if hashlib.sha256(legacy.read_bytes()).hexdigest() != combined_hash:
                 errors.append(f"legacy combined PDF differs: {legacy.relative_to(ROOT)}")
 
-    for asset in CLEARGRAIN_ASSETS:
-        if not asset.is_file():
-            errors.append(f"missing Cleargrain brand asset: {asset.relative_to(ROOT)}")
+    if not opts.career:
+        for asset in CLEARGRAIN_ASSETS:
+            if not asset.is_file():
+                errors.append(f"missing Cleargrain brand asset: {asset.relative_to(ROOT)}")
 
-    cleargrain_pages = sorted(CLEARGRAIN_ROOT.rglob("index.html"))
-    if len(cleargrain_pages) != 9:
-        errors.append(f"expected 9 Cleargrain HTML routes, found {len(cleargrain_pages)}")
-    archive_notice = "republished this technical record on October 27, 2026"
-    for cleargrain_page in cleargrain_pages:
-        if archive_notice not in cleargrain_page.read_text(encoding="utf-8"):
-            errors.append(
-                f"missing Cleargrain archive provenance: {cleargrain_page.relative_to(ROOT)}"
-            )
+        cleargrain_pages = sorted(CLEARGRAIN_ROOT.rglob("index.html"))
+        if len(cleargrain_pages) != 9:
+            errors.append(f"expected 9 Cleargrain HTML routes, found {len(cleargrain_pages)}")
+        archive_notice = "republished this technical record on October 27, 2026"
+        for cleargrain_page in cleargrain_pages:
+            if archive_notice not in cleargrain_page.read_text(encoding="utf-8"):
+                errors.append(
+                    f"missing Cleargrain archive provenance: {cleargrain_page.relative_to(ROOT)}"
+                )
 
     primary_resume_links = 0
-    pages = sorted(ROOT.rglob("*.html"))
+    package_links = 0
+    careers = [ROOT / name for name in (
+        "index.html", "why-hire/index.html", "why-hire/resume/index.html"
+    )]
+    pages = careers if opts.career else sorted(ROOT.rglob("*.html"))
     for page in pages:
         parser = Document()
         parser.feed(page.read_text(encoding="utf-8"))
@@ -158,6 +178,11 @@ def main() -> int:
                         target_page /= "index.html"
                 else:
                     target_page = page
+                if target_page in careers and target_page != page and target_page.is_file():
+                    linked = Document()
+                    linked.feed(target_page.read_text(encoding="utf-8"))
+                    if parsed.fragment not in linked.ids:
+                        errors.append(f"{rel}: missing career anchor {href}")
                 if target_page == page and parsed.fragment not in seen_ids:
                     errors.append(f"{rel}: missing local anchor #{parsed.fragment}")
             target = local_target(page, href)
@@ -168,17 +193,23 @@ def main() -> int:
                 errors.append(f"{rel}: broken local link {href} -> {target.relative_to(ROOT)}")
         for href, has_download, download_name in parser.anchors:
             target = local_target(page, href)
-            if target in (*RESUME_ALIASES, *CASE_ALIASES):
+            if target in (*APPLICATION_ALIASES, *RESUME_ALIASES, *CASE_ALIASES):
                 errors.append(
-                    f"{rel}: active résumé link must use {PRIMARY_RESUME_NAME}: {href}"
+                    f"{rel}: active link targets a compatibility alias: {href}"
                 )
             if target == PRIMARY_RESUME:
                 primary_resume_links += 1
-                if has_download and download_name != PRIMARY_RESUME_NAME:
+                if has_download and download_name != PRIMARY_DOWNLOAD:
                     errors.append(
-                        f"{rel}: résumé download filename must be {PRIMARY_RESUME_NAME}"
+                        f"{rel}: résumé download filename must be {PRIMARY_DOWNLOAD}"
                     )
 
+            if target == PACKAGE:
+                package_links += 1
+                if has_download and download_name != PACKAGE_DOWNLOAD:
+                    errors.append(f"{rel}: wrong package filename {download_name}")
+    if package_links == 0:
+        errors.append("no active link to the complete résumé and case studies")
     if primary_resume_links == 0:
         errors.append(f"no active link to primary résumé: why-hire/{PRIMARY_RESUME_NAME}")
 

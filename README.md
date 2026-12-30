@@ -1,6 +1,6 @@
 # Chris McNosky · Project portfolio
 
-**Firelink used my [Tokio feature](https://github.com/tokio-rs/tokio/pull/8374) to replace two copies of its waiting logic with one.** Four consecutive releases, from [1.6.3](https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L398-L407) through [1.6.6](https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407), use the same routine across Linux, macOS, and Windows. [View my one-page résumé](https://cmcnosky.github.io/why-hire/Chris-McNosky-General-Resume.pdf).
+**Firelink used my [Tokio feature](https://github.com/tokio-rs/tokio/pull/8374) to combine two ways of waiting for events in one block.** Four consecutive releases, from [1.6.3](https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L398-L407) through [1.6.6](https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407), use the same routine across Linux, macOS, and Windows. [View my one-page résumé](https://cmcnosky.github.io/why-hire/Chris-McNosky-General-Resume.pdf).
 
 [Live portfolio](https://cmcnosky.github.io/) · [Career profile and résumé](https://cmcnosky.github.io/why-hire/) · [GitHub profile](https://github.com/cmcnosky)
 
@@ -19,7 +19,7 @@ The dependency files for [Google](https://github.com/google/ippusb/blob/1c70a2cf
 
 </details>
 
-- <img src="why-hire/assets/marks/grafana-github.png" alt="Grafana" height="36" align="absmiddle"> **Contribution** · [Grafana merged my correction to shared dashboard links](https://github.com/grafana/grafana/pull/131070). [Grafana 13.4.1](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235) contains the fix and [five regression tests](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113). The U.S. Air Force’s [Platform One](https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement) lists [Grafana 13.3.1](https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235) in its [Big Bang 4.2.0 release notes](https://repo1.dso.mil/big-bang/bigbang/-/releases/4.2.0). That version contains the [short-link fix](https://github.com/grafana/grafana/blob/v13.3.1/pkg/registry/apps/shorturl/conversions.go#L58-L62). Under **Packages** in the release notes, expand the version table and find **Grafana**.
+- <img src="why-hire/assets/marks/grafana-github.png" alt="Grafana" height="36" align="absmiddle"> **Contribution** · [Grafana merged my correction to shared dashboard links](https://github.com/grafana/grafana/pull/131070). [Grafana 13.4.1](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235) contains the fix and [five regression tests](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113). I verified both in [seven Grafana releases](https://cmcnosky.github.io/why-hire/#grafana-releases). The U.S. Air Force’s [Platform One](https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement) lists versions containing the fix in six consecutive Big Bang releases, from [4.0.0](https://repo1.dso.mil/big-bang/bigbang/-/releases/4.0.0) through [4.4.0](https://repo1.dso.mil/big-bang/bigbang/-/releases/4.4.0). Those tables identify package versions. They do not show where those versions were deployed.
 
 <details>
 <summary>Project records listing Grafana releases with the fix</summary>
@@ -42,9 +42,10 @@ No build step is required. From a clone of this repository:
 python3 -m http.server 8731
 ```
 
-Open <http://localhost:8731>. Before publishing, run the static integrity check:
+Open <http://localhost:8731>. Run the hiring pages check and the full repository check.
 
 ```sh
+python3 scripts/check_site.py --career
 python3 scripts/check_site.py
 ```
 
@@ -54,8 +55,7 @@ Review the rendered pages as well.
 
 ## GitHub links
 
-Any link offered as a way to open GitHub uses one button: an outlined button
-reading “Review on”, the GitHub mark and wordmark, and an up-right arrow.
+The main GitHub review links use a green button reading “Review on”, the GitHub mark and wordmark, and an up-right arrow.
 
 ```html
 <a class="button review" aria-label="Review on GitHub — Tokio pull request" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="/why-hire/assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
@@ -69,11 +69,12 @@ test run), stay text links.
 
 | Path | Purpose |
 |---|---|
-| `index.html`, `style.css` | Main portfolio and its styles |
-| `why-hire/` | Career profile, three one-page résumés, a two-page case study collection, a combined three-page PDF, and social-preview image |
+| `index.html`, `why-hire/profile.css` | Main portfolio and its styles |
+| `why-hire/` | Career profile, one general résumé, a two-page case study collection, a combined three-page PDF, and social-preview image |
 | `cleargrain/` | Cleargrain technical evidence briefs, methods, corrections, and supporting assets |
 | `scripts/check_site.py` | Static page-integrity checks |
 
+The general résumé and two former role-specific paths serve the same one-page PDF.
 The former lowercase résumé path and three legacy contribution-PDF paths remain
 byte-identical aliases of `why-hire/Chris McNosky Resume.pdf` so previously
 shared links continue to open the same current document.
