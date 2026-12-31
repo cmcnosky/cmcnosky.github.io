@@ -72,8 +72,8 @@
         </ol>
       </div>
       <section class="direct-use" id="tokio-use" aria-labelledby="adoption-heading">
-        <h3 id="adoption-heading">Four projects dropped duplicate Windows code</h3>
-        <p>The <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a> asked how to skip one signal on Windows. On December 29, Kristof Mattei used the same feature as <a href="#firelink">Firelink</a> to remove a separate Windows function in each project below. All four changes passed automated checks and were merged.</p>
+        <h3 id="adoption-heading">Five projects use the feature</h3>
+        <p><a href="#firelink">Firelink</a> combined two routines into one and shipped it in four releases. The four projects below solved the problem in the <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a>. Each can now skip one signal on Windows without maintaining a separate function. All four changes passed automated checks, and Kristof Mattei merged them on December 29, 2026.</p>
         <div class="sources"><a href="https://github.com/kristof-mattei/autoheal-rs/pull/3541">autoheal-rs</a><a href="https://github.com/kristof-mattei/docker-dns-rs/pull/2866">docker-dns-rs</a><a href="https://github.com/kristof-mattei/wsdd-rs/pull/3023">wsdd-rs</a><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/pull/4166">endless-ssh-rs-with-web</a></div>
         <p>A separate code checker, <a href="https://github.com/shaogme/cargo-cop/commit/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978">cargo-cop</a>, added a rule and an <a href="https://github.com/shaogme/cargo-cop/blob/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978/crates/cargo-cop/tests/acceptance.rs#L13050-L13092">acceptance test</a> to recognize the new syntax. Both shipped in <a href="https://crates.io/api/v1/crates/cargo-cop/versions">eight versions</a>, from 0.3.29 through 0.3.36.</p>
       </section>
