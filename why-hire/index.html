@@ -38,11 +38,11 @@
       <h1 id="hero-heading">I turn unfamiliar problems into<br><em>tested results.</em></h1>
     </div>
     <div class="intro">
-      <p class="pitch"><strong>I took a <a href="https://github.com/tokio-rs/tokio/issues/3974">five-year-old Tokio request</a> through testing, review, and release.</strong> Firelink used my change to simplify its download manager across three operating systems. A second developer used it in <a href="#tokio-use">four more projects</a>.</p>
+      <p class="pitch"><strong>I took a <a href="https://github.com/tokio-rs/tokio/issues/3974">five-year-old Tokio request</a> through testing, review, and release.</strong> Firelink used my change to maintain one routine across three operating systems. Another maintainer removed duplicate Windows code in <a href="#tokio-use">four more projects</a>.</p>
       <p class="seeking">I’m looking for work in product operations, business analysis, or project delivery. Based in Dallas–Fort Worth and open to relocation.</p>
       <div class="actions">
         <a class="button primary" href="./Chris-McNosky-General-Resume.pdf" download="Chris McNosky Resume.pdf" aria-label="Download résumé (one-page PDF)">Download résumé <span class="format">PDF</span> <span aria-hidden="true">↓</span></a>
-        <a class="button" href="#proof">See the tests <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#proof">See the evidence <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -54,15 +54,16 @@
     <article id="tokio-contribution" class="lead" aria-labelledby="tokio-heading">
       <div class="story">
         <div class="project-line"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="project-context with-mark"><span class="language-name"><a href="./assets/marks/credits.txt" title="Rust logo license and project notices"><img src="./assets/marks/rust.svg" alt="Rust logo license and project notices" class="language-icon" width="44" height="44"></a>Rust</span><span class="pr-number">PR #8374</span></span></div>
-        <h3 id="tokio-heading">Testing the reviewer’s concern</h3>
-        <p>A maintainer asked whether ten conditions might produce over a thousand copies of the same code. I tested 10 and 64 conditions on two Rust compilers. <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">Each test produced one final selection block.</a></p>
-        <p>I checked the measurement with a separate example designed to double at every step. It produced the expected 1,024 branches. Tokio merged my <a href="#tokio-releases">original feature and tests</a>.</p>
+        <h3 id="tokio-heading">Leaving out one event without duplicating the code</h3>
+        <p>Tokio lets a program wait for several events at once. My change lets developers leave one out of a build without changing how Tokio chooses among the others.</p>
+        <p>A reviewer asked if ten conditions could generate 1,024 copies of the code. I tested 10 and 64 conditions on two Rust compilers. <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">Each test produced one final selection block.</a></p>
+        <p>A separate test designed to double at each step produced the expected 1,024 branches. Tokio merged my <a href="#tokio-releases">original feature and tests</a>.</p>
         <div class="sources"><a class="button review" aria-label="Review on GitHub — Tokio pull request" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
       </div>
       <div id="firelink" aria-labelledby="firelink-heading">
         <div class="project-line"><span class="firelink-name"><img src="./assets/marks/firelink.png" alt="Firelink" aria-hidden="true" class="app-icon" width="44" height="44">Firelink</span><span class="project-context">Download manager</span></div>
         <h3 id="firelink-heading">How Firelink used the feature</h3>
-        <p>Firelink now maintains one routine across Linux, macOS, and Windows. All three use a timer. On Linux, reopening a window can also wake the app early.</p>
+        <p>Firelink replaced two versions of the same routine with one. It uses a timer on Linux, macOS, and Windows. On Linux, restoring a window can also end the wait early.</p>
         <ol class="milestones">
           <li><strong>Dec 20, 2026</strong><p><a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> shipped with the new feature.</p></li>
           <li><strong>Dec 21, 2026</strong><p>Firelink replaced <a href="https://github.com/nimbold/Firelink/blob/v1.6.2/src-tauri/src/renderer.rs#L315-L327">two code paths</a> with <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">one shared block</a> and added a <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
@@ -71,8 +72,8 @@
         </ol>
       </div>
       <section class="direct-use" id="tokio-use" aria-labelledby="adoption-heading">
-        <h3 id="adoption-heading">The 2021 request, put to work in five projects</h3>
-        <p>Alongside <a href="#firelink">Firelink’s four releases</a>, one maintainer used my feature in four other projects. The <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a> asked how to skip one signal on Windows. On December 29, Kristof Mattei merged that exact change in each project, removing a separate Windows function. All four passed automated checks.</p>
+        <h3 id="adoption-heading">Four projects dropped duplicate Windows code</h3>
+        <p>The <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a> asked how to skip one signal on Windows. On December 29, Kristof Mattei used the same feature as <a href="#firelink">Firelink</a> to remove a separate Windows function in each project below. All four changes passed automated checks and were merged.</p>
         <div class="sources"><a href="https://github.com/kristof-mattei/autoheal-rs/pull/3541">autoheal-rs</a><a href="https://github.com/kristof-mattei/docker-dns-rs/pull/2866">docker-dns-rs</a><a href="https://github.com/kristof-mattei/wsdd-rs/pull/3023">wsdd-rs</a><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/pull/4166">endless-ssh-rs-with-web</a></div>
         <p>A separate code checker, <a href="https://github.com/shaogme/cargo-cop/commit/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978">cargo-cop</a>, added a rule and an <a href="https://github.com/shaogme/cargo-cop/blob/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978/crates/cargo-cop/tests/acceptance.rs#L13050-L13092">acceptance test</a> to recognize the new syntax. Both shipped in <a href="https://crates.io/api/v1/crates/cargo-cop/versions">eight versions</a>, from 0.3.29 through 0.3.36.</p>
       </section>
@@ -115,12 +116,12 @@
         </div>
         <div class="case-story">
           <h4>Keeping shared links in the right organization</h4>
-          <p>When an integration requested a short link, Grafana could return a storage label instead of the team’s numeric ID. The recipient could land in the wrong organization. I tested a conflicting label and made sure the active organization took precedence.</p>
+          <p>A short link in an alert could open the wrong organization. I tested a case where the stored label said <code>org-999</code> but the active organization was 5. The repaired link uses 5.</p>
         </div>
         <div class="release-record">
           <h4>Verified in seven releases</h4>
           <p>Grafana accepted my <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original fix</a> and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five tests</a>. Both appear in <a href="#grafana-releases">seven releases</a>.</p>
-          <p id="grafana-callers"><a href="https://github.com/oracle-quickstart/oci-hpc/blob/5cbe385e9f30044cc0c0a2a1ebe9b387a0bb76d5/playbooks/roles/grafana/templates/ons_webhook.py.j2#L193-L238">Oracle’s cloud example</a> calls this interface to include chart links in alerts. <a href="https://github.com/grafana/mcp-grafana/blob/v2.10.0/tools/navigation.go#L252-L287">Grafana’s MCP server</a> calls it to shorten links. The examples show how the interface is used. The server version determines whether it has the fix.</p>
+          <p id="grafana-callers"><a href="https://github.com/oracle-quickstart/oci-hpc/blob/5cbe385e9f30044cc0c0a2a1ebe9b387a0bb76d5/playbooks/roles/grafana/templates/ons_webhook.py.j2#L161-L238">Oracle’s cloud example</a> calls this interface to include chart links in alerts. <a href="https://github.com/grafana/mcp-grafana/blob/v2.10.0/tools/navigation.go#L252-L287">Grafana’s MCP server</a> calls it to shorten links. The server version determines whether the fix applies.</p>
         </div>
         <div class="case-actions">
           <a class="button review" aria-label="Review on GitHub — Grafana pull request" href="https://github.com/grafana/grafana/pull/131070">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
