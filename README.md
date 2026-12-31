@@ -2,6 +2,8 @@
 
 **Firelink used my [Tokio feature](https://github.com/tokio-rs/tokio/pull/8374) to combine two ways of waiting for events in one block.** Four consecutive releases, from [1.6.3](https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L398-L407) through [1.6.6](https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407), use the same routine across Linux, macOS, and Windows. [View my one-page résumé](https://cmcnosky.github.io/why-hire/Chris-McNosky-General-Resume.pdf).
 
+One maintainer used the same feature to [remove separate Windows functions across four projects](https://cmcnosky.github.io/why-hire/#tokio-use). [Release history and supporting sources (PDF)](https://cmcnosky.github.io/why-hire/tokio-grafana-evidence-2026-12-30.pdf)
+
 [Live portfolio](https://cmcnosky.github.io/) · [Career profile and résumé](https://cmcnosky.github.io/why-hire/) · [GitHub profile](https://github.com/cmcnosky)
 
 I work in product operations, business analysis, and project delivery. At [Blue Star Spray Foam](https://cmcnosky.github.io/why-hire/#blue-star), my Operations & Communications work includes running the website, screening bid notices, and helping customers request estimates.
@@ -12,6 +14,14 @@ I work in product operations, business analysis, and project delivery. At [Blue 
 
 - <img src="why-hire/assets/marks/tokio-github.png" alt="Tokio" height="36" align="absmiddle"> <img src="why-hire/assets/marks/rust.svg" alt="Rust" height="26" align="absmiddle"> **Contribution** · [Tokio 1.55.0](https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0) shipped on December 20, 2026 with support for conditional `select!` branches. The Rust library now omits disabled branches before it generates storage and polling code. [PR #8374](https://github.com/tokio-rs/tokio/pull/8374), submitted August 20 and merged October 21, 2026, resolved [a request from July 20, 2021](https://github.com/tokio-rs/tokio/issues/3974). The review includes regression tests and compiler measurements. The feature remains in [Tokio 1.55.1](https://github.com/tokio-rs/tokio/blob/tokio-1.55.1/tokio/src/macros/select.rs#L33-L40). [Firelink used the feature and added a regression test](https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb). Its developers [shipped the change](https://github.com/nimbold/Firelink/releases/tag/v1.6.3) in version 1.6.3. [Timeline, comparison, and evidence](https://cmcnosky.github.io/why-hire/#firelink).
 
+The [original 2021 request](https://github.com/tokio-rs/tokio/issues/3974) gave a specific example. How could a program leave one signal out on Windows without keeping a second copy of the surrounding code?
+
+On December 29, one maintainer used the feature to remove a separate Windows function in four projects. Each change passed automated checks and was merged.
+
+[autoheal-rs](https://github.com/kristof-mattei/autoheal-rs/pull/3541) · [docker-dns-rs](https://github.com/kristof-mattei/docker-dns-rs/pull/2866) · [wsdd-rs](https://github.com/kristof-mattei/wsdd-rs/pull/3023) · [endless-ssh-rs-with-web](https://github.com/kristof-mattei/endless-ssh-rs-with-web/pull/4166)
+
+A different project, [cargo-cop](https://github.com/shaogme/cargo-cop/commit/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978), taught its parser to recognize the new syntax and added an [acceptance test](https://github.com/shaogme/cargo-cop/blob/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978/crates/cargo-cop/tests/acceptance.rs#L13050-L13092). I verified both in [eight published versions](https://crates.io/api/v1/crates/cargo-cop/versions), 0.3.29 through 0.3.36.
+
 <details>
 <summary>Ten projects that list Tokio 1.55.0</summary>
 
@@ -20,6 +30,8 @@ The dependency files for [Google](https://github.com/google/ippusb/blob/1c70a2cf
 </details>
 
 - <img src="why-hire/assets/marks/grafana-github.png" alt="Grafana" height="36" align="absmiddle"> **Contribution** · [Grafana merged my correction to shared dashboard links](https://github.com/grafana/grafana/pull/131070). [Grafana 13.4.1](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235) contains the fix and [five regression tests](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113). I verified both in [seven Grafana releases](https://cmcnosky.github.io/why-hire/#grafana-releases). The U.S. Air Force’s [Platform One](https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement) lists versions containing the fix in six consecutive Big Bang releases, from [4.0.0](https://repo1.dso.mil/big-bang/bigbang/-/releases/4.0.0) through [4.4.0](https://repo1.dso.mil/big-bang/bigbang/-/releases/4.4.0). Those tables identify package versions. They do not show where those versions were deployed.
+
+[Oracle’s cloud alerting example](https://github.com/oracle-quickstart/oci-hpc/blob/5cbe385e9f30044cc0c0a2a1ebe9b387a0bb76d5/playbooks/roles/grafana/templates/ons_webhook.py.j2#L193-L238) asks Grafana for short links to charts and alert controls. [Grafana’s MCP server](https://github.com/grafana/mcp-grafana/blob/v2.10.0/tools/navigation.go#L252-L287) calls the same interface when asked to shorten a link. Both illustrate where the fix matters. The receiving server’s version determines whether it has the repair. The [dashboard](https://github.com/grafana/grafana/blob/v13.4.1/public/app/core/utils/shortLinks.ts#L30-L62) uses a separate route.
 
 <details>
 <summary>Project records listing Grafana releases with the fix</summary>

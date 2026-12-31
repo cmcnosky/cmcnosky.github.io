@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chris McNosky | Business Analysis and Project Delivery</title>
-  <meta name="description" content="Chris McNosky turns unfamiliar problems into tested results. Firelink used Chris’s Tokio feature to combine two code paths into one for Linux, macOS, and Windows. See the code, tests, and releases.">
+  <meta name="description" content="Chris McNosky took a five-year-old Tokio request through review and release. See how five projects use the feature and how a Grafana fix keeps shared links in the right organization.">
   <meta property="og:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta property="og:description" content="Chris McNosky turns unfamiliar problems into tested results. Firelink used Chris’s Tokio feature to combine two code paths into one for Linux, macOS, and Windows. See the code, tests, and releases.">
+  <meta property="og:description" content="Chris McNosky took a five-year-old Tokio request through review and release. See how five projects use the feature and how a Grafana fix keeps shared links in the right organization.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cmcnosky.github.io/why-hire/">
   <meta property="og:image" content="https://cmcnosky.github.io/why-hire/hire-results-20261229.png">
@@ -16,13 +16,13 @@
   <meta property="og:image:alt" content="Chris McNosky, Why Hire Me. I turn unfamiliar problems into tested results. My work shipped in Tokio and Grafana.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta name="twitter:description" content="Chris McNosky turns unfamiliar problems into tested results. Firelink used Chris’s Tokio feature to combine two code paths into one for Linux, macOS, and Windows. See the code, tests, and releases.">
+  <meta name="twitter:description" content="Chris McNosky took a five-year-old Tokio request through review and release. See how five projects use the feature and how a Grafana fix keeps shared links in the right organization.">
   <meta name="twitter:image" content="https://cmcnosky.github.io/why-hire/hire-results-20261229.png">
   <meta name="twitter:image:alt" content="Chris McNosky, Why Hire Me. I turn unfamiliar problems into tested results. My work shipped in Tokio and Grafana.">
   <meta name="theme-color" content="#0c1622">
   <link rel="canonical" href="https://cmcnosky.github.io/why-hire/">
   <link rel="icon" href="/why-hire/assets/cm-dec23.svg">
-  <link rel="stylesheet" href="/why-hire/profile.css?v=1230-portfolio-r1">
+  <link rel="stylesheet" href="/why-hire/profile.css?v=1230-direct-v2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
       <h1 id="hero-heading">I turn unfamiliar problems into<br><em>tested results.</em></h1>
     </div>
     <div class="intro">
-      <p class="pitch"><strong>I took a <a href="https://github.com/tokio-rs/tokio/issues/3974">five-year-old Tokio request</a> through testing, review, and release.</strong> Firelink, a download manager, used my change to replace two code paths with one across Linux, macOS, and Windows.</p>
+      <p class="pitch"><strong>I took a <a href="https://github.com/tokio-rs/tokio/issues/3974">five-year-old Tokio request</a> through testing, review, and release.</strong> Firelink used my change to simplify its download manager across three operating systems. A second developer used it in <a href="#tokio-use">four more projects</a>.</p>
       <p class="seeking">I’m looking for work in product operations, business analysis, or project delivery. Based in Dallas–Fort Worth and open to relocation.</p>
       <div class="actions">
         <a class="button primary" href="./Chris-McNosky-General-Resume.pdf" download="Chris McNosky Resume.pdf" aria-label="Download résumé (one-page PDF)">Download résumé <span class="format">PDF</span> <span aria-hidden="true">↓</span></a>
@@ -62,7 +62,7 @@
       <div id="firelink" aria-labelledby="firelink-heading">
         <div class="project-line"><span class="firelink-name"><img src="./assets/marks/firelink.png" alt="Firelink" aria-hidden="true" class="app-icon" width="44" height="44">Firelink</span><span class="project-context">Download manager</span></div>
         <h3 id="firelink-heading">How Firelink used the feature</h3>
-        <p>Firelink can now update one routine for all three systems. On Linux, the app can also respond when a window reopens.</p>
+        <p>Firelink now maintains one routine across Linux, macOS, and Windows. All three use a timer. On Linux, reopening a window can also wake the app early.</p>
         <ol class="milestones">
           <li><strong>Dec 20, 2026</strong><p><a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> shipped with the new feature.</p></li>
           <li><strong>Dec 21, 2026</strong><p>Firelink replaced <a href="https://github.com/nimbold/Firelink/blob/v1.6.2/src-tauri/src/renderer.rs#L315-L327">two code paths</a> with <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">one shared block</a> and added a <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
@@ -70,6 +70,12 @@
           <li><strong>Dec 23–29, 2026</strong><p>The same routine remains in <a href="https://github.com/nimbold/Firelink/blob/v1.6.4/src-tauri/src/renderer.rs#L398-L407">1.6.4</a>, <a href="https://github.com/nimbold/Firelink/blob/v1.6.5/src-tauri/src/renderer.rs#L398-L407">1.6.5</a>, and <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">1.6.6</a>, alongside its <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
         </ol>
       </div>
+      <section class="direct-use" id="tokio-use" aria-labelledby="adoption-heading">
+        <h3 id="adoption-heading">The 2021 request, put to work in five projects</h3>
+        <p>Alongside <a href="#firelink">Firelink’s four releases</a>, one maintainer used my feature in four other projects. The <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a> asked how to skip one signal on Windows. On December 29, Kristof Mattei merged that exact change in each project, removing a separate Windows function. All four passed automated checks.</p>
+        <div class="sources"><a href="https://github.com/kristof-mattei/autoheal-rs/pull/3541">autoheal-rs</a><a href="https://github.com/kristof-mattei/docker-dns-rs/pull/2866">docker-dns-rs</a><a href="https://github.com/kristof-mattei/wsdd-rs/pull/3023">wsdd-rs</a><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/pull/4166">endless-ssh-rs-with-web</a></div>
+        <p>A separate code checker, <a href="https://github.com/shaogme/cargo-cop/commit/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978">cargo-cop</a>, added a rule and an <a href="https://github.com/shaogme/cargo-cop/blob/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978/crates/cargo-cop/tests/acceptance.rs#L13050-L13092">acceptance test</a> to recognize the new syntax. Both shipped in <a href="https://crates.io/api/v1/crates/cargo-cop/versions">eight versions</a>, from 0.3.29 through 0.3.36.</p>
+      </section>
       <div class="detailrow">
         <details>
           <summary>Technical evidence <span class="sr-only">for Tokio</span></summary>
@@ -109,11 +115,12 @@
         </div>
         <div class="case-story">
           <h4>Keeping shared links in the right organization</h4>
-          <p>A shared dashboard link could point to the wrong organization. I tested a case where the stored label disagreed with the active organization. The fix now uses the active organization on self-hosted systems and leaves that setting out on Grafana Cloud.</p>
+          <p>When an integration requested a short link, Grafana could return a storage label instead of the team’s numeric ID. The recipient could land in the wrong organization. I tested a conflicting label and made sure the active organization took precedence.</p>
         </div>
         <div class="release-record">
           <h4>Verified in seven releases</h4>
-          <p>Grafana accepted my <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original fix</a> and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five tests</a>. I verified both in <a href="#grafana-releases">seven releases</a>.</p>
+          <p>Grafana accepted my <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original fix</a> and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five tests</a>. Both appear in <a href="#grafana-releases">seven releases</a>.</p>
+          <p id="grafana-callers"><a href="https://github.com/oracle-quickstart/oci-hpc/blob/5cbe385e9f30044cc0c0a2a1ebe9b387a0bb76d5/playbooks/roles/grafana/templates/ons_webhook.py.j2#L193-L238">Oracle’s cloud example</a> calls this interface to include chart links in alerts. <a href="https://github.com/grafana/mcp-grafana/blob/v2.10.0/tools/navigation.go#L252-L287">Grafana’s MCP server</a> calls it to shorten links. The examples show how the interface is used. The server version determines whether it has the fix.</p>
         </div>
         <div class="case-actions">
           <a class="button review" aria-label="Review on GitHub — Grafana pull request" href="https://github.com/grafana/grafana/pull/131070">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a>
@@ -138,6 +145,7 @@
           </div>
           <div class="technical">
             <h4>From submission to release</h4>
+            <p>The fix covers <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L43-L65">the older short-link interface</a>. The <a href="https://github.com/grafana/grafana/blob/v13.4.1/public/app/core/utils/shortLinks.ts#L30-L62">current dashboard</a> creates its links separately. Oracle’s example <a href="https://github.com/oracle-quickstart/oci-hpc/blob/5cbe385e9f30044cc0c0a2a1ebe9b387a0bb76d5/playbooks/roles/grafana/templates/ons_webhook.py.j2#L161-L189">requests the link</a> without <a href="https://github.com/oracle-quickstart/oci-hpc/blob/5cbe385e9f30044cc0c0a2a1ebe9b387a0bb76d5/playbooks/versions.yaml#L310-L319">specifying a Grafana version</a>.</p>
             <p>The <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original submission</a> and the <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">September 25 merge</a> contain the same edits across three files. The <a href="#grafana-releases">release records</a> link to the code in each version. In each Big Bang release, look for Grafana under Packages.</p>
           </div>
           <div class="sources">
@@ -269,16 +277,17 @@
 <section class="section" id="reach" aria-labelledby="reach-title">
   <h2 id="reach-title">Sources and release records</h2>
   <details id="record-list">
-    <summary>Explore 20 project records and release checks</summary>
-  <p class="record-note"><a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">Firelink’s code</a> shows the feature in use. The other 20 records identify software versions. They do not establish use of a particular feature, deployment, or endorsement.</p>
+    <summary>Explore the code, release history, and project records</summary>
+  <p class="record-note">See <a href="#tokio-use">five examples of direct use</a> above. The project lists below show which versions are recorded. A version alone cannot establish feature use, deployment, or endorsement.</p>
+  <p class="record-note"><a href="./tokio-grafana-evidence-2026-12-30.pdf">Read the full evidence report (7-page PDF)</a> · December 30, 2026</p>
   <div class="pair release-checks">
     <article id="tokio-releases">
       <h3>Tokio from review to use</h3>
       <p>Compare the <a href="https://github.com/tokio-rs/tokio/commit/47d147d75a588a7f840a13d4ec9c1f80d66562db">first submission</a> with the <a href="https://github.com/tokio-rs/tokio/commit/de7a96abd86bd85159ce1161823e7589edb8367c">merge</a>. All six files have the same added and removed lines. The tests were there from the start.</p>
-      <p>By December 30, 2026, crates.io had recorded over 10 million downloads of these two Tokio releases. The count includes automated and repeat downloads. It does not measure use of the feature.</p>
+      <p>Through December 30, 2026 (UTC), the daily records on crates.io totaled 11,588,009 downloads across two releases. Builds and repeat downloads count. The figures cannot tell us how many people used the feature.</p>
       <ul>
-        <li><span>Tokio <a href="https://crates.io/crates/tokio/1.55.0">1.55.0</a></span><strong>8,740,317 downloads</strong></li>
-        <li><span>Tokio <a href="https://crates.io/crates/tokio/1.55.1">1.55.1</a></span><strong>1,958,679 downloads</strong></li>
+        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.0/downloads">1.55.0</a></span><strong>9,150,894 downloads</strong></li>
+        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.1/downloads">1.55.1</a></span><strong>2,437,115 downloads</strong></li>
         <li><span>Firelink 1.6.6</span><span><a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">Source</a> · <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L806-L835">Regression test</a></span></li>
       </ul>
     </article>
@@ -294,17 +303,21 @@
       </ul>
     </article>
   </div>
-  <div class="pair">
+  <div class="pair" id="version-records">
     <div class="records">
-      <h3>Tokio 1.55.0</h3>
-      <p>Each project’s dependency file lists the release that <a href="https://github.com/tokio-rs/tokio/blob/tokio-1.55.0/tokio/CHANGELOG.md#L11">introduced my feature</a>.</p>
+      <h3>Tokio dependency records</h3>
+      <p>These files record <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> or <a href="https://github.com/tokio-rs/tokio/blob/tokio-1.55.1/tokio/src/macros/select.rs#L33-L44">1.55.1</a>. Both contain the feature.</p>
       <ul>
+          <li><strong>AWS</strong><a href="https://github.com/aws-samples/aurora-dsql-samples/blob/71de886dfe23e7fb352d4b319461ec7f404f5ffb/rust/sqlx/Cargo.lock#L2497-L2500">Aurora DSQL example</a></li>
+          <li><strong>AWS Labs</strong><a href="https://github.com/awslabs/llrt/blob/c9c44d9335c085660c6665f1847596f98315bf44/Cargo.lock#L3827-L3830">LLRT</a></li>
+          <li><strong>Datadog</strong><a href="https://github.com/DataDog/dd-test-rs/blob/7b0c1124c25d5590f7c35d4ee09a182d17fa23ef/Cargo.lock#L1960-L1963">dd-test-rs</a></li>
+          <li><strong>Apache</strong><a href="https://github.com/apache/datafusion-ballista/blob/dae068a06615ccc109d9a37af7bbe505a4ee1b6b/Cargo.lock#L7524-L7527">Ballista</a></li>
           <li><strong>Google</strong><a href="https://github.com/google/ippusb/blob/1c70a2cffa5f827b4b98e26433e2ca9f1d88a11e/Cargo.lock#L282-L285">IPP-USB</a></li>
           <li><strong>NVIDIA NeMo</strong><a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/718e0ef1efcce6eeec84948c45bd72705d3bf3a0/Cargo.lock#L3956-L3959">Switchyard</a></li>
-          <li><strong>Meta</strong><a href="https://github.com/meta/flow/blob/b9d5e64697d75c5882539973824b483f68c10335/Cargo.lock#L4953-L4956">Flow</a></li>
-          <li><strong>Intel</strong><a href="https://github.com/intel/confidential-computing.tee.dcap.k8s.qgs/blob/2842ad2d8856ea6888bf7241a3c40569e3050bab/Cargo.lock#L2549-L2552">TDX QGS tools</a></li>
+          <li><strong>Meta</strong><a href="https://github.com/meta/flow/blob/46dac7e222a3af1e3ff275e371af795350912aa0/Cargo.lock#L5556-L5559">Flow</a></li>
+          <li><strong>Intel</strong><a href="https://github.com/intel/confidential-computing.tee.dcap.k8s.qgs/blob/34d40527d1fd2f5631259e5e62bd9ee4c0832d47/Cargo.lock#L2549-L2552">TDX QGS tools</a></li>
           <li><strong>Cloudflare</strong><a href="https://github.com/cloudflare/flagship/blob/cd9f2525ee389d029d0ca3d3a8656971a6ba0a83/sdks/rust/Cargo.lock#L1405-L1408">Flagship Rust SDK</a></li>
-          <li><strong>WhatsApp</strong><a href="https://github.com/WhatsApp/erlang-language-platform/blob/9905b6953c4a39dc2e2c2943fe203fba82e540f6/Cargo.lock#L2884-L2887">Erlang Language Platform</a></li>
+          <li><strong>WhatsApp</strong><a href="https://github.com/WhatsApp/erlang-language-platform/blob/97b612298201f1da8a78f2e339a0c98f4494938b/Cargo.lock#L2895-L2898">Erlang Language Platform</a></li>
           <li><strong>Rust</strong><a href="https://github.com/rust-lang/docs.rs/blob/0fad20372dd718555a6753057fa9a5d25aad240c/Cargo.lock#L8270-L8273">docs.rs</a></li>
           <li><strong>ClickHouse</strong><a href="https://github.com/ClickHouse/clickhousectl/blob/542728d291fb43cbaf17750776e7983c69c5450f/Cargo.lock#L3584-L3587">clickhousectl</a></li>
           <li><strong>New Relic</strong><a href="https://github.com/newrelic/newrelic-agent-control/blob/ec59bc5b0712db0f1452e2d60707de430f6a9e4f/Cargo.lock#L5058-L5061">Agent Control</a></li>
@@ -315,10 +328,14 @@
       <h3>Grafana releases with the fix</h3>
       <p>Open a project record to see its version. Select the version number to inspect the fix.</p>
       <ul>
+          <li><a href="https://github.com/aws-samples/aws-parallelcluster-monitoring/blob/61e0968727f031b83212560fcab9734c8159f25b/compose/head.yml#L232">AWS ParallelCluster</a><a href="https://github.com/grafana/grafana/blob/v13.3.4/pkg/api/short_url.go#L230-L235">13.3.4</a></li>
+          <li><a href="https://github.com/prometheus/client_java/blob/7764064a0138e760a13288280a3da5a0d8d011b1/examples/example-custom-buckets/docker-compose.yaml#L21">Prometheus Java example</a><a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a></li>
+          <li><a href="https://github.com/microsoft/winget-pkgs/blob/ed8d98c6de54b2079e36fa0dd85d40dc93ce0553/manifests/g/GrafanaLabs/Grafana/OSS/13.4.1/GrafanaLabs.Grafana.OSS.installer.yaml#L24">Microsoft WinGet OSS</a><a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a></li>
+          <li><a href="https://github.com/microsoft/winget-pkgs/blob/b1ff4b884226ee22cb0abcd61f7c2ac7f52a7899/manifests/g/GrafanaLabs/Grafana/Enterprise/13.4.1/GrafanaLabs.Grafana.Enterprise.installer.yaml#L24">WinGet Enterprise</a><a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a></li>
           <li><a href="https://github.com/microsoft/junco/blob/7f83c5dbcf829d19a11454ce65046d92f31d14b6/docker-compose.yml#L49-L67">Microsoft Junco settings</a><a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.0 short-link code">13.3.0</a></li>
           <li><a href="https://github.com/aws-solutions-library-samples/global-capacity-orchestrator-on-aws/blob/a78f72c84d2f67ded99eec17ce3be8775e17fbc1/docs/UPGRADING.md#L1813-L1818">AWS sample upgrade guide</a><a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.2 short-link code">13.3.2</a></li>
           <li><a href="https://repo1.dso.mil/big-bang/bigbang/-/releases/4.4.0">Air Force Platform One release notes</a><a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.0 short-link code">13.4.0</a></li>
-          <li><a href="https://github.com/linux-on-ibm-z/dockerfile-examples/blob/c6c948b174bdf69cd08182d53f22e406707dced2/Grafana/Dockerfile#L1-L20">Linux on IBM Z example</a><a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.0 short-link code">13.4.0</a></li>
+          <li><a href="https://github.com/linux-on-ibm-z/dockerfile-examples/blob/dec01de134e35b4b818133fc25e97df8c8e26b20/Grafana/Dockerfile#L20">Linux on IBM Z example</a><a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a></li>
           <li><a href="https://github.com/apache/devlake/blob/v1.0.3/grafana/Dockerfile#L16-L18">Apache DevLake build</a><a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.1 short-link code">13.3.1</a></li>
           <li><a href="https://github.com/VictoriaMetrics/helm-charts/blob/7af661dc17109d457504bac6d028f593dd5f9592/charts/victoria-metrics-k8s-stack/CHANGELOG.md#L48-L55">VictoriaMetrics changelog</a><a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.3.2 short-link code">13.3.2</a></li>
           <li><a href="https://github.com/Homebrew/homebrew-core/blob/f5df2618bf0d1ee5867fe9ac1785ee9ada2a32a6/Formula/g/grafana.rb#L1-L20">Homebrew formula</a><a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/registry/apps/shorturl/conversions.go#L58-L62" aria-label="Grafana 13.4.1 short-link code">13.4.1</a></li>

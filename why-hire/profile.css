@@ -414,3 +414,11 @@ a.profile-link:hover{border-color:var(--link);background:#253b4d}
  .documents .actions a.button{display:inline;font-size:10pt;width:auto;padding:0;min-height:0;background:none;border:0;color:var(--link);text-decoration:underline}
  .documents .actions span{display:none}
 }
+
+.direct-use{grid-column:1/-1;padding:var(--pad);border-top:1px solid var(--edge);min-width:0}
+.lead .direct-use h3{margin-top:0;color:var(--mint)}
+.direct-use .sources{margin:.8rem 0;gap:.4rem 1.45rem}
+.direct-use p{max-width:91ch}
+.direct-use .sources a,.records a{overflow-wrap:anywhere}
+#tokio-use,#grafana-callers,#version-records{scroll-margin-top:1.4rem}
+@media print{.direct-use{padding:8pt}.direct-use .sources{display:none}}
