@@ -422,3 +422,32 @@ a.profile-link:hover{border-color:var(--link);background:#253b4d}
 .direct-use .sources a,.records a{overflow-wrap:anywhere}
 #tokio-use,#grafana-callers,#version-records{scroll-margin-top:1.4rem}
 @media print{.direct-use{padding:8pt}.direct-use .sources{display:none}}
+
+/* Keep a project beside its review, exact source, and development build. */
+#tokio-builds{scroll-margin-top:1.4rem;margin:1.3rem 0}
+#tokio-builds h4{font-size:1.09rem;line-height:1.35;margin:0 0 .35rem;color:var(--orange)}
+.build-list{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.build-list li,.build-list li div{display:flex;align-items:center;justify-content:space-between;gap:.9rem}
+.build-list li{border-top:1px solid var(--edge);flex-wrap:wrap;row-gap:0;padding:.5rem 0}
+.build-list li strong{overflow-wrap:anywhere;font-size:1rem}
+.build-list a{font-size:1rem;display:inline-flex;align-items:center;min-height:2.75rem}
+.tool-record{padding-top:1rem;border-top:1px solid var(--edge)}
+@media(max-width:68rem){.build-list{grid-template-columns:1fr}}
+@media(max-width:30rem){.build-list li{display:block;padding:.85rem 0 .25rem}.build-list li div{justify-content:flex-start;gap:1.65rem}}
+@media print{#tokio-builds{margin:5pt 0}.build-list{display:none}.tool-record{padding-top:4pt}}
+@media print{
+ #tokio-use #tokio-builds,#tokio-use .tool-record,#tokio-use p,#firelink .milestones{display:none}
+ #tokio-use{display:block;padding:5pt 8pt;border-top:1pt solid #b4c0c8}
+ #tokio-use h3{font-size:10.5pt;margin:0}
+ #tokio-use h3::after{content:" — Firelink and four projects that removed duplicate Windows code.";font:10pt/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+ #proof .story p,#proof #firelink p{line-height:1.25;margin-top:3pt}
+}
+@media print{
+ #proof .story p:nth-of-type(3){display:none}
+ #proof .story,#proof #firelink,#results .case,#results .project{padding:6pt}
+ #proof .story h3,#proof #firelink h3,#results h3{font-size:11.5pt;line-height:1.1}
+ #proof,#results,.hero{padding-block:5pt}
+ #results .case,#results .project,#proof .lead{line-height:1.19}
+ #results p,#proof .story p,#proof #firelink p{font-size:10pt;line-height:1.2}
+ #proof .heading{margin:0 0 4pt}
+}

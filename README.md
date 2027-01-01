@@ -12,13 +12,15 @@ I took a [five-year-old request](https://github.com/tokio-rs/tokio/issues/3974) 
 
 [Firelink](https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407) replaced two paths with one routine for Linux, macOS, and Windows. Four releases contain the change. Another maintainer used the feature to [eliminate duplicate Windows code in four projects](https://cmcnosky.github.io/why-hire/#tokio-use).
 
+By December 31, each of the four projects had a [development package linked to the changed source](https://cmcnosky.github.io/why-hire/#tokio-builds).
+
 [Tokio #8374](https://github.com/tokio-rs/tokio/pull/8374) · [Firelink release timeline](https://cmcnosky.github.io/why-hire/#firelink) · [Technical case study](https://cmcnosky.github.io/why-hire/#tokio-contribution)
 
 ### <img src="why-hire/assets/marks/grafana-github.png" alt="Grafana" height="38" align="absmiddle"> Shared links that open in the right organization
 
 A short link could send someone to the wrong organization. I tested the case where the stored label conflicts with the active organization. [Seven releases](https://cmcnosky.github.io/why-hire/#grafana-releases) include the repair and [all five test cases](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113).
 
-[Grafana #131070](https://github.com/grafana/grafana/pull/131070) · [How alert systems use the interface](https://cmcnosky.github.io/why-hire/#grafana-callers) · [Release history and sources (PDF)](https://cmcnosky.github.io/why-hire/tokio-grafana-evidence-2026-12-30.pdf)
+[Grafana #131070](https://github.com/grafana/grafana/pull/131070) · [How alert systems use the interface](https://cmcnosky.github.io/why-hire/#grafana-callers) · [Release history and sources (PDF)](https://cmcnosky.github.io/why-hire/tokio-grafana-evidence-2026-12-31.pdf)
 
 ## Operations and analysis
 

@@ -22,7 +22,7 @@
   <meta name="theme-color" content="#0c1622">
   <link rel="canonical" href="https://cmcnosky.github.io/why-hire/">
   <link rel="icon" href="/why-hire/assets/cm-dec23.svg">
-  <link rel="stylesheet" href="/why-hire/profile.css?v=1230-direct-v2">
+  <link rel="stylesheet" href="/why-hire/profile.css?v=1231-evidence">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,13 +69,22 @@
           <li><strong>Dec 21, 2026</strong><p>Firelink replaced <a href="https://github.com/nimbold/Firelink/blob/v1.6.2/src-tauri/src/renderer.rs#L315-L327">two code paths</a> with <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">one shared block</a> and added a <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
           <li><strong>Dec 22, 2026</strong><p>Firelink shipped <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L398-L407">the change</a> in <a href="https://github.com/nimbold/Firelink/releases/tag/v1.6.3">version 1.6.3</a> for Linux, macOS, and Windows.</p></li>
           <li><strong>Dec 23–29, 2026</strong><p>The same routine remains in <a href="https://github.com/nimbold/Firelink/blob/v1.6.4/src-tauri/src/renderer.rs#L398-L407">1.6.4</a>, <a href="https://github.com/nimbold/Firelink/blob/v1.6.5/src-tauri/src/renderer.rs#L398-L407">1.6.5</a>, and <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">1.6.6</a>, alongside its <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
+          <li><strong>Dec 31, 2026</strong><p>A <a href="https://github.com/nimbold/Firelink/blob/7ac7669c1a57a47f8de5c3e34421d159b2614741/src-tauri/src/renderer.rs#L399-L407">later edit</a> kept the routine and its <a href="https://github.com/nimbold/Firelink/blob/7ac7669c1a57a47f8de5c3e34421d159b2614741/src-tauri/src/renderer.rs#L807-L836">test</a>. <a href="https://github.com/nimbold/Firelink/actions/runs/52944936133">Checks passed</a> on all three systems.</p></li>
         </ol>
       </div>
       <section class="direct-use" id="tokio-use" aria-labelledby="adoption-heading">
         <h3 id="adoption-heading">Five projects use the feature</h3>
-        <p><a href="#firelink">Firelink</a> combined two routines into one and shipped it in four releases. The four projects below solved the problem in the <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a>. Each can now skip one signal on Windows without maintaining a separate function. All four changes passed automated checks, and Kristof Mattei merged them on December 29, 2026.</p>
-        <div class="sources"><a href="https://github.com/kristof-mattei/autoheal-rs/pull/3541">autoheal-rs</a><a href="https://github.com/kristof-mattei/docker-dns-rs/pull/2866">docker-dns-rs</a><a href="https://github.com/kristof-mattei/wsdd-rs/pull/3023">wsdd-rs</a><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/pull/4166">endless-ssh-rs-with-web</a></div>
-        <p>A separate code checker, <a href="https://github.com/shaogme/cargo-cop/commit/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978">cargo-cop</a>, added a rule and an <a href="https://github.com/shaogme/cargo-cop/blob/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978/crates/cargo-cop/tests/acceptance.rs#L13050-L13092">acceptance test</a> to recognize the new syntax. Both shipped in <a href="https://crates.io/api/v1/crates/cargo-cop/versions">eight versions</a>, from 0.3.29 through 0.3.36.</p>
+        <p><a href="#firelink">Firelink</a> shipped the feature in four releases. In four other projects, Kristof Mattei used it to remove a separate Windows function. Each project can now ignore a signal that Windows lacks, just as the <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a> proposed.</p>
+        <div id="tokio-builds">
+          <h4>Four projects, four fewer Windows functions</h4>
+          <p>All four changes passed automated checks and merged on December 29. Each December 31 development build points to source containing the change. The numbered releases still predated it.</p>
+          <ul class="build-list"><li><strong>autoheal-rs</strong><div><a href="https://github.com/kristof-mattei/autoheal-rs/pull/3541" aria-label="autoheal-rs review">Review</a><a href="https://github.com/kristof-mattei/autoheal-rs/blob/7045cd4b7367d60bca6bc6a3b8a1a30168a73745/crates/autoheal-rs/src/signal_handlers.rs#L101-L110" aria-label="autoheal-rs code">Code</a><a href="https://github.com/kristof-mattei/autoheal-rs/pkgs/container/autoheal-rs/1881879850?tag=edge" aria-label="autoheal-rs build">Build</a></div></li>
+<li><strong>docker-dns-rs</strong><div><a href="https://github.com/kristof-mattei/docker-dns-rs/pull/2866" aria-label="docker-dns-rs review">Review</a><a href="https://github.com/kristof-mattei/docker-dns-rs/blob/47717559d7c60623358232e2c53c0fafd3fd5d6d/crates/docker-dns-rs/src/signal_handlers.rs#L101-L110" aria-label="docker-dns-rs code">Code</a><a href="https://github.com/kristof-mattei/docker-dns-rs/pkgs/container/docker-dns-rs/1881883249?tag=edge" aria-label="docker-dns-rs build">Build</a></div></li>
+<li><strong>wsdd-rs</strong><div><a href="https://github.com/kristof-mattei/wsdd-rs/pull/3023" aria-label="wsdd-rs review">Review</a><a href="https://github.com/kristof-mattei/wsdd-rs/blob/7074c20db1aeca20e31dd6451942c169437ef652/crates/wsdd-rs/src/signal_handlers.rs#L101-L110" aria-label="wsdd-rs code">Code</a><a href="https://github.com/kristof-mattei/wsdd-rs/pkgs/container/wsdd-rs-deb/1881948253?tag=edge" aria-label="wsdd-rs build">Build</a></div></li>
+<li><strong>endless-ssh-rs-with-web</strong><div><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/pull/4166" aria-label="endless-ssh-rs-with-web review">Review</a><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/blob/e3af54ec850cfae0f501b1c03c5f29675dad123a/crates/endless-ssh-rs-with-web/src/signal_handlers.rs#L101-L110" aria-label="endless-ssh-rs-with-web code">Code</a><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/pkgs/container/endless-ssh-rs-with-web/1881950062?tag=edge" aria-label="endless-ssh-rs-with-web build">Build</a></div></li>
+          </ul>
+        </div>
+        <p class="tool-record"><strong>Developer tools.</strong> The code checker <a href="https://github.com/shaogme/cargo-cop/commit/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978">cargo-cop</a> added an <a href="https://github.com/shaogme/cargo-cop/blob/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978/crates/cargo-cop/tests/acceptance.rs#L13050-L13092">acceptance test</a> for the syntax. Support shipped in <a href="https://crates.io/api/v1/crates/cargo-cop/versions">eight versions</a>, 0.3.29 through 0.3.36. The <a href="https://github.com/gosuda/verificable/blob/c011cfca0fbda792647f572368a96d856e0bbf0b/src/testing/sim/select.rs#L75-L88">Verificable testing guide</a> explains why developers should test these branches directly in Tokio.</p>
       </section>
       <div class="detailrow">
         <details>
@@ -280,21 +289,22 @@
   <details id="record-list">
     <summary>Explore the code, release history, and project records</summary>
   <p class="record-note">See <a href="#tokio-use">five examples of direct use</a> above. The project lists below show which versions are recorded. A version alone cannot establish feature use, deployment, or endorsement.</p>
-  <p class="record-note"><a href="./tokio-grafana-evidence-2026-12-30.pdf">Read the full evidence report (7-page PDF)</a> · December 30, 2026</p>
+  <p class="record-note"><a href="./tokio-grafana-evidence-2026-12-31.pdf">Read the full evidence report (6-page PDF)</a> · December 31, 2026</p>
   <div class="pair release-checks">
     <article id="tokio-releases">
       <h3>Tokio from review to use</h3>
       <p>Compare the <a href="https://github.com/tokio-rs/tokio/commit/47d147d75a588a7f840a13d4ec9c1f80d66562db">first submission</a> with the <a href="https://github.com/tokio-rs/tokio/commit/de7a96abd86bd85159ce1161823e7589edb8367c">merge</a>. All six files have the same added and removed lines. The tests were there from the start.</p>
-      <p>Through December 30, 2026 (UTC), the daily records on crates.io totaled 11,588,009 downloads across two releases. Builds and repeat downloads count. The figures cannot tell us how many people used the feature.</p>
+      <p>At 23:29 UTC on December 31, the registry’s daily data showed 13,143,535 downloads for these two releases. The <a href="https://crates.io/api/v1/crates/tokio/versions">separate version counters</a> showed 12,756,687. Both include repeat and automated downloads. Neither measures use of this feature.</p>
       <ul>
-        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.0/downloads">1.55.0</a></span><strong>9,150,894 downloads</strong></li>
-        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.1/downloads">1.55.1</a></span><strong>2,437,115 downloads</strong></li>
+        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.0/downloads">1.55.0</a></span><strong>9,795,130 downloads</strong></li>
+        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.1/downloads">1.55.1</a></span><strong>3,348,405 downloads</strong></li>
+        <li><span><a href="https://api.github.com/repos/nimbold/Firelink/releases">Firelink 1.6.3–1.6.6</a></span><strong>577 file downloads</strong></li>
         <li><span>Firelink 1.6.6</span><span><a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">Source</a> · <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L806-L835">Regression test</a></span></li>
       </ul>
     </article>
     <article id="grafana-releases">
       <h3>Grafana and Platform One</h3>
-      <p>Compare the <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">first submission</a> and the <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">merge</a>. All three files retain the same edits. I verified the repair and its five tests in these seven releases.</p>
+      <p>Compare the <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">first submission</a> and the <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">merge</a>. All three files retain the same edits. I verified the repair and its five tests in seven releases. The <a href="./tokio-grafana-evidence-2026-12-31.pdf#page=5">December 31 report</a> counts 18,536 downloads of 84 Linux packages on GitHub, including possible automated and repeat downloads.</p>
       <p class="versions"><a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/api/short_url.go#L230-L235">13.3.0</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">13.3.1</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/api/short_url.go#L230-L235">13.3.2</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.3/pkg/api/short_url.go#L230-L235">13.3.3</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.4/pkg/api/short_url.go#L230-L235">13.3.4</a> · <a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/api/short_url.go#L230-L235">13.4.0</a> · <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a></p>
       <p id="platform-one">Six <a href="https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement">U.S. Air Force Platform One</a> release records for Big Bang list three of those versions. Each row links to the official release notes.</p>
       <ul>
@@ -313,10 +323,13 @@
           <li><strong>AWS Labs</strong><a href="https://github.com/awslabs/llrt/blob/c9c44d9335c085660c6665f1847596f98315bf44/Cargo.lock#L3827-L3830">LLRT</a></li>
           <li><strong>Datadog</strong><a href="https://github.com/DataDog/dd-test-rs/blob/7b0c1124c25d5590f7c35d4ee09a182d17fa23ef/Cargo.lock#L1960-L1963">dd-test-rs</a></li>
           <li><strong>Apache</strong><a href="https://github.com/apache/datafusion-ballista/blob/dae068a06615ccc109d9a37af7bbe505a4ee1b6b/Cargo.lock#L7524-L7527">Ballista</a></li>
+          <li><strong>Google Cloud</strong><a href="https://github.com/googleapis/google-cloud-rust/blob/217acc4a321886e918ba2716284dc134a9bfde69/Cargo.lock#L9902-L9905">Rust libraries</a></li>
           <li><strong>Google</strong><a href="https://github.com/google/ippusb/blob/1c70a2cffa5f827b4b98e26433e2ca9f1d88a11e/Cargo.lock#L282-L285">IPP-USB</a></li>
           <li><strong>NVIDIA NeMo</strong><a href="https://github.com/NVIDIA-NeMo/Switchyard/blob/718e0ef1efcce6eeec84948c45bd72705d3bf3a0/Cargo.lock#L3956-L3959">Switchyard</a></li>
           <li><strong>Meta</strong><a href="https://github.com/meta/flow/blob/46dac7e222a3af1e3ff275e371af795350912aa0/Cargo.lock#L5556-L5559">Flow</a></li>
+          <li><strong>Intel</strong><a href="https://github.com/intel/MigTD/blob/bbda396f90a2dcef4e0b02478de4b73fe290ee72/deps/td-shim-AzCVMEmu/azcvm-extract-report/Cargo.lock#L1389-L1392">MigTD reporting tool</a></li>
           <li><strong>Intel</strong><a href="https://github.com/intel/confidential-computing.tee.dcap.k8s.qgs/blob/34d40527d1fd2f5631259e5e62bd9ee4c0832d47/Cargo.lock#L2549-L2552">TDX QGS tools</a></li>
+          <li><strong>Canonical</strong><a href="https://github.com/canonical/thermite/blob/c29b014475ee9441a73c1cd1ffa9ee80c2a1fbd8/Cargo.lock#L3547-L3550">Thermite</a></li>
           <li><strong>Cloudflare</strong><a href="https://github.com/cloudflare/flagship/blob/cd9f2525ee389d029d0ca3d3a8656971a6ba0a83/sdks/rust/Cargo.lock#L1405-L1408">Flagship Rust SDK</a></li>
           <li><strong>WhatsApp</strong><a href="https://github.com/WhatsApp/erlang-language-platform/blob/97b612298201f1da8a78f2e339a0c98f4494938b/Cargo.lock#L2895-L2898">Erlang Language Platform</a></li>
           <li><strong>Rust</strong><a href="https://github.com/rust-lang/docs.rs/blob/0fad20372dd718555a6753057fa9a5d25aad240c/Cargo.lock#L8270-L8273">docs.rs</a></li>
