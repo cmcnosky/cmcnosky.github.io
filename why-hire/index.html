@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chris McNosky | Business Analysis and Project Delivery</title>
-  <meta name="description" content="Chris McNosky took a five-year-old Tokio request through review and release. See how five projects use the feature and how a Grafana fix keeps shared links in the right organization.">
+  <meta name="description" content="Chris McNosky takes difficult work from an open question to a result others can verify. Follow his contributions through review, release, and use in other projects.">
   <meta property="og:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta property="og:description" content="Chris McNosky took a five-year-old Tokio request through review and release. See how five projects use the feature and how a Grafana fix keeps shared links in the right organization.">
+  <meta property="og:description" content="Chris McNosky takes difficult work from an open question to a result others can verify. Follow his contributions through review, release, and use in other projects.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cmcnosky.github.io/why-hire/">
   <meta property="og:image" content="https://cmcnosky.github.io/why-hire/hire-results-20261229.png">
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="Chris McNosky, Why Hire Me. I turn unfamiliar problems into tested results. My work shipped in Tokio and Grafana.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chris McNosky | Business Analysis and Project Delivery">
-  <meta name="twitter:description" content="Chris McNosky took a five-year-old Tokio request through review and release. See how five projects use the feature and how a Grafana fix keeps shared links in the right organization.">
+  <meta name="twitter:description" content="Chris McNosky takes difficult work from an open question to a result others can verify. Follow his contributions through review, release, and use in other projects.">
   <meta name="twitter:image" content="https://cmcnosky.github.io/why-hire/hire-results-20261229.png">
   <meta name="twitter:image:alt" content="Chris McNosky, Why Hire Me. I turn unfamiliar problems into tested results. My work shipped in Tokio and Grafana.">
   <meta name="theme-color" content="#0c1622">
@@ -38,7 +38,7 @@
       <h1 id="hero-heading">I turn unfamiliar problems into<br><em>tested results.</em></h1>
     </div>
     <div class="intro">
-      <p class="pitch"><strong>I took a <a href="https://github.com/tokio-rs/tokio/issues/3974">five-year-old Tokio request</a> through testing, review, and release.</strong> Firelink used my change to maintain one routine across three operating systems. Another maintainer removed duplicate Windows code in <a href="#tokio-use">four more projects</a>.</p>
+      <p class="pitch"><strong>Give me a difficult problem. I’ll work out what it takes to solve it.</strong> I identify the expertise we need, agree on what to test, and follow the work through review and release. <a href="#tokio-use">Five projects</a> now use my contribution to Tokio.</p>
       <p class="seeking">I’m looking for work in product operations, business analysis, or project delivery. Based in Dallas–Fort Worth and open to relocation.</p>
       <div class="actions">
         <a class="button primary" href="./Chris-McNosky-General-Resume.pdf" download="Chris McNosky Resume.pdf" aria-label="Download résumé (one-page PDF)">Download résumé <span class="format">PDF</span> <span aria-hidden="true">↓</span></a>
@@ -48,22 +48,23 @@
   </section>
   <section id="proof" aria-labelledby="proof-heading">
     <div class="heading" id="case-studies">
-      <h2 id="proof-heading"><span id="hero-evidence-heading">From review to real use</span></h2>
+      <h2 id="proof-heading"><span id="hero-evidence-heading">How I decide when work is ready</span></h2>
       <div class="sources"><a href="#projects">Business examples ↓</a><a href="#experience">Experience ↓</a></div>
     </div>
     <article id="tokio-contribution" class="lead" aria-labelledby="tokio-heading">
       <div class="story">
         <div class="project-line"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="project-context with-mark"><span class="language-name"><a href="./assets/marks/credits.txt" title="Rust logo license and project notices"><img src="./assets/marks/rust.svg" alt="Rust logo license and project notices" class="language-icon" width="44" height="44"></a>Rust</span><span class="pr-number">PR #8374</span></span></div>
-        <h3 id="tokio-heading">Leaving out one event without duplicating the code</h3>
-        <p>Tokio lets a program wait for several events at once. My change lets developers leave one out of a build without changing how Tokio chooses among the others.</p>
-        <p>A reviewer asked if ten conditions could generate 1,024 copies of the code. I tested 10 and 64 conditions on two Rust compilers. <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">Each test produced one final selection block.</a></p>
-        <p>A separate test designed to double at each step produced the expected 1,024 branches. Tokio merged my <a href="#tokio-releases">original feature and tests</a>.</p>
+        <h3 id="tokio-heading">Why I asked for a second review</h3>
+        <p>A <a href="https://github.com/tokio-rs/tokio/issues/3974">five-year-old Tokio request</a> had a catch. Developers needed to skip one event on Windows without changing how the program chose among the others.</p>
+        <p>The first review recommended submitting. I requested a second check. It exposed a failing test configuration and missing coverage, so I held the submission until both were fixed.</p>
+        <p>A maintainer asked whether each condition could double the generated code. I <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">tested that risk on two compilers</a>.</p>
+        <p>A control designed to double each time produced the expected 1,024 paths in ten steps. My change produced one final selection block in both the 10- and 64-branch tests. Tokio merged my <a href="#tokio-releases">original feature and tests</a>.</p>
         <div class="sources"><a class="button review" aria-label="Review on GitHub — Tokio pull request" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
       </div>
       <div id="firelink" aria-labelledby="firelink-heading">
         <div class="project-line"><span class="firelink-name"><img src="./assets/marks/firelink.png" alt="Firelink" aria-hidden="true" class="app-icon" width="44" height="44">Firelink</span><span class="project-context">Download manager</span></div>
-        <h3 id="firelink-heading">How Firelink used the feature</h3>
-        <p>Firelink replaced two versions of the same routine with one. It uses a timer on Linux, macOS, and Windows. On Linux, restoring a window can also end the wait early.</p>
+        <h3 id="firelink-heading">What changed for Firelink</h3>
+        <p>Firelink used the feature to replace two routines with one. A developer changing the timer now has one place to maintain it across Linux, macOS, and Windows. On Linux, restoring a window can still end the wait early.</p>
         <ol class="milestones">
           <li><strong>Dec 20, 2026</strong><p><a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> shipped with the new feature.</p></li>
           <li><strong>Dec 21, 2026</strong><p>Firelink replaced <a href="https://github.com/nimbold/Firelink/blob/v1.6.2/src-tauri/src/renderer.rs#L315-L327">two code paths</a> with <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">one shared block</a> and added a <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
@@ -103,7 +104,7 @@
               <h4>Review and testing</h4>
               <p>I submitted the change in August 2026. The <a href="https://github.com/tokio-rs/tokio/commit/47d147d75a588a7f840a13d4ec9c1f80d66562db">first submission</a> and <a href="https://github.com/tokio-rs/tokio/commit/de7a96abd86bd85159ce1161823e7589edb8367c">October 21 merge</a> contain the same additions and deletions across six files. The feature shipped in <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> and remains in <a href="https://github.com/tokio-rs/tokio/blob/tokio-1.55.1/tokio/src/macros/select.rs#L33-L40">1.55.1</a>.</p>
               <p>Tests covered selection fairness, existing syntax, caller-defined features, preconditions, all-disabled cases, and the 64-branch limit.</p>
-              <p>On Rust 1.88.0 and 1.98.1, both probes produced one final <code>select!</code> body. This checks for duplication in the expanded code. It does not measure total compilation cost.</p>
+              <p>I first checked the measurement against a control that doubled at each step. It produced the expected 1,024 paths in ten steps. On Rust 1.88.0 and 1.98.1, both the 10- and 64-branch cases produced one final <code>select!</code> body. This checks for duplication in the expanded code. It does not measure total compilation cost.</p>
             </div>
           </div>
           <div class="sources">
@@ -125,7 +126,7 @@
         </div>
         <div class="case-story">
           <h4>Keeping shared links in the right organization</h4>
-          <p>A short link in an alert could open the wrong organization. I tested a case where the stored label said <code>org-999</code> but the active organization was 5. The repaired link uses 5.</p>
+          <p>A dashboard link could take a teammate to the wrong organization. I chose a test case that would expose a tempting shortcut. If the stored label is <code>org-999</code>, dropping the prefix gives 999. The active organization was 5. The repaired link uses 5.</p>
         </div>
         <div class="release-record">
           <h4>Verified in seven releases</h4>
@@ -190,19 +191,19 @@
 </section>
 <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="heading" id="selected-evidence">
-        <h2 id="projects-heading"><span id="selected-evidence-heading">Work samples</span></h2>
+        <h2 id="projects-heading"><span id="selected-evidence-heading">How I help a team avoid rework</span></h2>
       </div>
       <div class="samples" id="work">
         <article id="supplier-review">
           <p class="label">Data reconciliation</p>
           <h3>Three files, one supplier report</h3>
-          <p>For this exercise, I reconciled three public spending files. Across 82 supplier groups, names differed only in spacing or capitalization. I matched the variants, kept all 7,787 rows, and checked every monthly total against the original.</p>
+          <p>Small differences in supplier names can split one vendor’s spending across several entries. In a sample report, I reconciled 82 groups of names across three public files. I retained all 7,787 rows and checked every monthly total against the source.</p>
           <a href="https://cleargraindocs.com/work/procurement">Inspect the workbook and checks <span aria-hidden="true">↗︎</span></a>
         </article>
         <article>
           <p class="label">Process design</p>
           <h3>When to pause a file handover</h3>
-          <p>Two files may look identical and still need to be kept. I turned three National Archives guides into an eight-step procedure with assigned responsibilities, approval checks, and a tracking register.</p>
+          <p>Two files may look identical and still need to be kept. I turned three National Archives guides into an eight-step procedure so staff know when to stop, who can approve a transfer, and where to record that decision.</p>
           <a href="https://cleargraindocs.com/work/shared-drive-handover-sop">Read the sample procedure <span aria-hidden="true">↗︎</span></a>
         </article>
         <article id="fit">
@@ -273,7 +274,7 @@
 
       <section class="contact" id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Get in touch</h2>
-        <p>What problem would you like me to help solve?</p>
+        <p>What problem is taking time away from your team? Tell me what needs to work and where you’re getting stuck.</p>
         <address>
           <a class="email" href="mailto:cmcnosky@gmail.com?subject=Role%20discussion">cmcnosky@gmail.com</a>
           <div class="sources">
