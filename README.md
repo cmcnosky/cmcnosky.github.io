@@ -10,7 +10,7 @@ I take ownership of difficult assignments in product operations, business analys
 
 I took a [five-year-old request](https://github.com/tokio-rs/tokio/issues/3974) through review. I delayed submission when a second check found missing test coverage. I answered a maintainer’s later concern with [compiler measurements](https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192). [Tokio 1.55.0](https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0) shipped the feature on December 20, 2026.
 
-[Firelink](https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407) replaced two paths with one routine for Linux, macOS, and Windows. Four releases contain the change. Another maintainer used the feature to [eliminate duplicate Windows code in four projects](https://cmcnosky.github.io/why-hire/#tokio-use).
+[Firelink](https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407) replaced two paths with one routine for Linux, macOS, and Windows. Four releases contain the change. One other maintainer used the feature to [eliminate duplicate Windows code in four projects](https://cmcnosky.github.io/why-hire/#tokio-use).
 
 By December 31, each of the four projects had a [development package linked to the changed source](https://cmcnosky.github.io/why-hire/#tokio-builds).
 
@@ -18,7 +18,7 @@ By December 31, each of the four projects had a [development package linked to t
 
 ### <img src="why-hire/assets/marks/grafana-github.png" alt="Grafana" height="38" align="absmiddle"> Shared links that open in the right organization
 
-A short link could send someone to the wrong organization. I chose a case where the label said `org-999` but the correct organization was 5. That test rules out a shortcut that would have returned 999. [Seven releases](https://cmcnosky.github.io/why-hire/#grafana-releases) include the repair and [all five test cases](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113).
+A link from Grafana’s older short-link API could open in the wrong organization. My submission included a test where the label said `org-999` but the correct organization was 5. That test rules out a shortcut that would have returned 999. [Seven releases](https://cmcnosky.github.io/why-hire/#grafana-releases) include the repair and [all five test cases](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113).
 
 [Grafana #131070](https://github.com/grafana/grafana/pull/131070) · [How alert systems use the interface](https://cmcnosky.github.io/why-hire/#grafana-callers) · [Release history and sources (PDF)](https://cmcnosky.github.io/why-hire/tokio-grafana-evidence-2027-01-01.pdf)
 

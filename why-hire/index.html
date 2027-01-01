@@ -38,7 +38,7 @@
       <h1 id="hero-heading">I turn unfamiliar problems into<br><em>tested results.</em></h1>
     </div>
     <div class="intro">
-      <p class="pitch"><strong>Give me a difficult problem. I’ll work out what it takes to solve it.</strong> I identify the expertise we need, agree on what to test, and follow the work through review and release. <a href="#tokio-use">Five projects</a> now use my contribution to Tokio.</p>
+      <p class="pitch"><strong>I work out what needs to change and what must keep working.</strong> I find the right expertise and agree on a test before signing off. Tokio and Grafana released my contributions after review. <a href="#tokio-use">Five projects</a> use the Tokio feature.</p>
       <p class="seeking">I’m looking for work in product operations, business analysis, or project delivery. Based in Dallas–Fort Worth and open to relocation.</p>
       <div class="actions">
         <a class="button primary" href="./Chris-McNosky-General-Resume.pdf" download="Chris McNosky Resume.pdf" aria-label="Download résumé (one-page PDF)">Download résumé <span class="format">PDF</span> <span aria-hidden="true">↓</span></a>
@@ -54,11 +54,11 @@
     <article id="tokio-contribution" class="lead" aria-labelledby="tokio-heading">
       <div class="story">
         <div class="project-line"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="project-context with-mark"><span class="language-name"><a href="./assets/marks/credits.txt" title="Rust logo license and project notices"><img src="./assets/marks/rust.svg" alt="Rust logo license and project notices" class="language-icon" width="44" height="44"></a>Rust</span><span class="pr-number">PR #8374</span></span></div>
-        <h3 id="tokio-heading">Why I asked for a second review</h3>
+        <h3 id="tokio-heading">Why I held back the first draft</h3>
         <p>A <a href="https://github.com/tokio-rs/tokio/issues/3974">five-year-old Tokio request</a> had a catch. Developers needed to skip one event on Windows without changing how the program chose among the others.</p>
-        <p>The first review recommended submitting. I requested a second check. It exposed a failing test configuration and missing coverage, so I held the submission until both were fixed.</p>
-        <p>A maintainer asked whether each condition could double the generated code. I <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">tested that risk on two compilers</a>.</p>
-        <p>A control designed to double each time produced the expected 1,024 paths in ten steps. My change produced one final selection block in both the 10- and 64-branch tests. Tokio merged my <a href="#tokio-releases">original feature and tests</a>.</p>
+        <p>An internal check said the change was ready. I brought in a second review. A test failed in one configuration, and six of eight ways to write the new branches lacked coverage. I waited for both corrections before submitting.</p>
+        <p>During public review, a maintainer asked whether each condition could double the generated code. I <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">provided measurements from two Rust versions</a>.</p>
+        <p>The 10- and 64-branch examples each produced one final selection block. Tokio merged my <a href="#tokio-releases">original feature and tests</a>.</p>
         <div class="sources"><a class="button review" aria-label="Review on GitHub — Tokio pull request" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
       </div>
       <div id="firelink" aria-labelledby="firelink-heading">
@@ -78,7 +78,7 @@
         <p><a href="#firelink">Firelink</a> shipped the feature in four releases. In four other projects, Kristof Mattei used it to remove a separate Windows function. Each project can now ignore a signal that Windows lacks, just as the <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a> proposed.</p>
         <div id="tokio-builds">
           <h4>Four projects, four fewer Windows functions</h4>
-          <p>All four changes passed automated checks and merged on December 29. Each December 31 development build points to source containing the change. The numbered releases still predated it.</p>
+          <p>All four changes passed automated checks and merged on December 29. Each December 31 development build points to source containing the change. As of December 31, the numbered releases still predated those changes.</p>
           <ul class="build-list"><li><strong>autoheal-rs</strong><div><a href="https://github.com/kristof-mattei/autoheal-rs/pull/3541" aria-label="autoheal-rs review">Review</a><a href="https://github.com/kristof-mattei/autoheal-rs/blob/7045cd4b7367d60bca6bc6a3b8a1a30168a73745/crates/autoheal-rs/src/signal_handlers.rs#L101-L110" aria-label="autoheal-rs code">Code</a><a href="https://github.com/kristof-mattei/autoheal-rs/pkgs/container/autoheal-rs/1881879850?tag=edge" aria-label="autoheal-rs build">Build</a></div></li>
 <li><strong>docker-dns-rs</strong><div><a href="https://github.com/kristof-mattei/docker-dns-rs/pull/2866" aria-label="docker-dns-rs review">Review</a><a href="https://github.com/kristof-mattei/docker-dns-rs/blob/47717559d7c60623358232e2c53c0fafd3fd5d6d/crates/docker-dns-rs/src/signal_handlers.rs#L101-L110" aria-label="docker-dns-rs code">Code</a><a href="https://github.com/kristof-mattei/docker-dns-rs/pkgs/container/docker-dns-rs/1881883249?tag=edge" aria-label="docker-dns-rs build">Build</a></div></li>
 <li><strong>wsdd-rs</strong><div><a href="https://github.com/kristof-mattei/wsdd-rs/pull/3023" aria-label="wsdd-rs review">Review</a><a href="https://github.com/kristof-mattei/wsdd-rs/blob/7074c20db1aeca20e31dd6451942c169437ef652/crates/wsdd-rs/src/signal_handlers.rs#L101-L110" aria-label="wsdd-rs code">Code</a><a href="https://github.com/kristof-mattei/wsdd-rs/pkgs/container/wsdd-rs-deb/1881948253?tag=edge" aria-label="wsdd-rs build">Build</a></div></li>
@@ -104,7 +104,7 @@
               <h4>Review and testing</h4>
               <p>I submitted the change in August 2026. The <a href="https://github.com/tokio-rs/tokio/commit/47d147d75a588a7f840a13d4ec9c1f80d66562db">first submission</a> and <a href="https://github.com/tokio-rs/tokio/commit/de7a96abd86bd85159ce1161823e7589edb8367c">October 21 merge</a> contain the same additions and deletions across six files. The feature shipped in <a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> and remains in <a href="https://github.com/tokio-rs/tokio/blob/tokio-1.55.1/tokio/src/macros/select.rs#L33-L40">1.55.1</a>.</p>
               <p>Tests covered selection fairness, existing syntax, caller-defined features, preconditions, all-disabled cases, and the 64-branch limit.</p>
-              <p>I first checked the measurement against a control that doubled at each step. It produced the expected 1,024 paths in ten steps. On Rust 1.88.0 and 1.98.1, both the 10- and 64-branch cases produced one final <code>select!</code> body. This checks for duplication in the expanded code. It does not measure total compilation cost.</p>
+              <p>A separate control checked whether the measurement would detect repeated doubling. It produced the expected 1,024 paths in ten steps. On Rust 1.88.0 and 1.98.1, both the 10- and 64-branch cases produced one final <code>select!</code> body. This checks for duplication in the expanded code. It does not measure total compilation cost.</p>
             </div>
           </div>
           <div class="sources">
@@ -126,11 +126,11 @@
         </div>
         <div class="case-story">
           <h4>Keeping shared links in the right organization</h4>
-          <p>A dashboard link could take a teammate to the wrong organization. I chose a test case that would expose a tempting shortcut. If the stored label is <code>org-999</code>, dropping the prefix gives 999. The active organization was 5. The repaired link uses 5.</p>
+          <p>Grafana’s older short-link interface could send a teammate to the wrong organization. My submission included a test where the stored label was <code>org-999</code> but the active organization was 5. Stripping the prefix would give 999. The repaired link uses 5.</p>
         </div>
         <div class="release-record">
           <h4>Verified in seven releases</h4>
-          <p>Grafana accepted my <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original fix</a> and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five tests</a>. Both appear in <a href="#grafana-releases">seven releases</a>.</p>
+          <p>Grafana accepted my <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original fix</a> and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five regression cases</a>. I verified both in the source for <a href="#grafana-releases">seven releases</a>.</p>
           <p id="grafana-callers"><a href="https://github.com/oracle-quickstart/oci-hpc/blob/5cbe385e9f30044cc0c0a2a1ebe9b387a0bb76d5/playbooks/roles/grafana/templates/ons_webhook.py.j2#L161-L238">Oracle’s cloud example</a> calls this interface to include chart links in alerts. <a href="https://github.com/grafana/mcp-grafana/blob/v2.10.0/tools/navigation.go#L252-L287">Grafana’s MCP server</a> calls it to shorten links. The server version determines whether the fix applies.</p>
         </div>
         <div class="case-actions">
@@ -151,7 +151,7 @@
             </div>
             <div>
               <h4>What I checked</h4>
-              <p>In the conflict test, the namespace is <code>org-999</code> and the active organization is <code>5</code>. The link must use <code>5</code>. The Go tests cover the default namespace, a matching organization, conflicting identifiers, and Cloud requests with and without an organization ID. They also check that a configured subpath survives when the short link is built.</p>
+              <p>In the conflict test, the namespace is <code>org-999</code> and the active organization is <code>5</code>. The link must use <code>5</code>. The five cases cover the default namespace, a matching organization, conflicting identifiers, and Cloud requests with and without an organization ID. They also check that a configured subpath survives when the short link is built.</p>
             </div>
           </div>
           <div class="technical">
@@ -305,7 +305,7 @@
     </article>
     <article id="grafana-releases">
       <h3>Grafana and Platform One</h3>
-      <p>Compare the <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">first submission</a> and the <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">merge</a>. All three files retain the same edits. I verified the repair and its five tests in seven releases. The <a href="./tokio-grafana-evidence-2027-01-01.pdf#page=5">January 1 report</a> counts 18,805 downloads of 84 Linux packages on GitHub, including possible automated and repeat downloads.</p>
+      <p>Compare the <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">first submission</a> and the <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">merge</a>. All three files retain the same edits. The links below show the repair in seven releases. The report links to the five cases in each version. The <a href="./tokio-grafana-evidence-2027-01-01.pdf#page=5">January 1 report</a> counts 18,805 downloads of 84 Linux packages on GitHub, including possible automated and repeat downloads.</p>
       <p class="versions"><a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/api/short_url.go#L230-L235">13.3.0</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">13.3.1</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/api/short_url.go#L230-L235">13.3.2</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.3/pkg/api/short_url.go#L230-L235">13.3.3</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.4/pkg/api/short_url.go#L230-L235">13.3.4</a> · <a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/api/short_url.go#L230-L235">13.4.0</a> · <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a></p>
       <p id="platform-one">Six <a href="https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement">U.S. Air Force Platform One</a> release records for Big Bang list three of those versions. Each row links to the official release notes.</p>
       <ul>
