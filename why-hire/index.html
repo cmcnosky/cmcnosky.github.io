@@ -84,7 +84,7 @@
 <li><strong>endless-ssh-rs-with-web</strong><div><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/pull/4166" aria-label="endless-ssh-rs-with-web review">Review</a><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/blob/e3af54ec850cfae0f501b1c03c5f29675dad123a/crates/endless-ssh-rs-with-web/src/signal_handlers.rs#L101-L110" aria-label="endless-ssh-rs-with-web code">Code</a><a href="https://github.com/kristof-mattei/endless-ssh-rs-with-web/pkgs/container/endless-ssh-rs-with-web/1881950062?tag=edge" aria-label="endless-ssh-rs-with-web build">Build</a></div></li>
           </ul>
         </div>
-        <p class="tool-record"><strong>Developer tools.</strong> The code checker <a href="https://github.com/shaogme/cargo-cop/commit/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978">cargo-cop</a> added an <a href="https://github.com/shaogme/cargo-cop/blob/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978/crates/cargo-cop/tests/acceptance.rs#L13050-L13092">acceptance test</a> for the syntax. Support shipped in <a href="https://crates.io/api/v1/crates/cargo-cop/versions">eight versions</a>, 0.3.29 through 0.3.36. The <a href="https://github.com/gosuda/verificable/blob/c011cfca0fbda792647f572368a96d856e0bbf0b/src/testing/sim/select.rs#L75-L88">Verificable testing guide</a> explains why developers should test these branches directly in Tokio.</p>
+        <p class="tool-record"><strong>Developer tools.</strong> The code checker <a href="https://github.com/shaogme/cargo-cop/commit/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978">cargo-cop</a> added an <a href="https://github.com/shaogme/cargo-cop/blob/fdb3f8d99e4c4c8f89bc6e9c83e644816f400978/crates/cargo-cop/tests/acceptance.rs#L13050-L13092">acceptance test</a> for the syntax. Support shipped in <a href="https://crates.io/api/v1/crates/cargo-cop/versions">11 versions</a>, 0.3.29 through 0.3.39. The <a href="https://github.com/gosuda/verificable/blob/c011cfca0fbda792647f572368a96d856e0bbf0b/src/testing/sim/select.rs#L75-L88">Verificable testing guide</a> explains why developers should test these branches directly in Tokio.</p>
       </section>
       <div class="detailrow">
         <details>
@@ -289,22 +289,22 @@
   <details id="record-list">
     <summary>Explore the code, release history, and project records</summary>
   <p class="record-note">See <a href="#tokio-use">five examples of direct use</a> above. The project lists below show which versions are recorded. A version alone cannot establish feature use, deployment, or endorsement.</p>
-  <p class="record-note"><a href="./tokio-grafana-evidence-2026-12-31.pdf">Read the full evidence report (6-page PDF)</a> · December 31, 2026</p>
+  <p class="record-note"><a href="./tokio-grafana-evidence-2027-01-01.pdf">Read the full evidence report (6-page PDF)</a> · January 1, 2027</p>
   <div class="pair release-checks">
     <article id="tokio-releases">
       <h3>Tokio from review to use</h3>
       <p>Compare the <a href="https://github.com/tokio-rs/tokio/commit/47d147d75a588a7f840a13d4ec9c1f80d66562db">first submission</a> with the <a href="https://github.com/tokio-rs/tokio/commit/de7a96abd86bd85159ce1161823e7589edb8367c">merge</a>. All six files have the same added and removed lines. The tests were there from the start.</p>
-      <p>At 23:29 UTC on December 31, the registry’s daily data showed 13,143,535 downloads for these two releases. The <a href="https://crates.io/api/v1/crates/tokio/versions">separate version counters</a> showed 12,756,687. Both include repeat and automated downloads. Neither measures use of this feature.</p>
+      <p>At 16:02 UTC on January 1, 2027, the <a href="https://crates.io/api/v1/crates/tokio/downloads">combined daily feed</a> showed 14,212,557 downloads for these two releases. The <a href="https://crates.io/api/v1/crates/tokio/versions">separate version counters</a> showed 13,928,127. The totals overlap and include automated and repeat requests. Neither measures use of this feature.</p>
       <ul>
-        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.0/downloads">1.55.0</a></span><strong>9,795,130 downloads</strong></li>
-        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.1/downloads">1.55.1</a></span><strong>3,348,405 downloads</strong></li>
-        <li><span><a href="https://api.github.com/repos/nimbold/Firelink/releases">Firelink 1.6.3–1.6.6</a></span><strong>577 file downloads</strong></li>
+        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.0/downloads">1.55.0</a></span><strong>10,187,225 downloads</strong></li>
+        <li><span>Tokio <a href="https://crates.io/api/v1/crates/tokio/1.55.1/downloads">1.55.1</a></span><strong>4,025,332 downloads</strong></li>
+        <li><span><a href="https://api.github.com/repos/nimbold/Firelink/releases">Firelink 1.6.3–1.6.6</a></span><strong>612 file downloads</strong></li>
         <li><span>Firelink 1.6.6</span><span><a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407">Source</a> · <a href="https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L806-L835">Regression test</a></span></li>
       </ul>
     </article>
     <article id="grafana-releases">
       <h3>Grafana and Platform One</h3>
-      <p>Compare the <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">first submission</a> and the <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">merge</a>. All three files retain the same edits. I verified the repair and its five tests in seven releases. The <a href="./tokio-grafana-evidence-2026-12-31.pdf#page=5">December 31 report</a> counts 18,536 downloads of 84 Linux packages on GitHub, including possible automated and repeat downloads.</p>
+      <p>Compare the <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">first submission</a> and the <a href="https://github.com/grafana/grafana/commit/6a038175eb0b75a8f25338748af3742c60dbc6d8">merge</a>. All three files retain the same edits. I verified the repair and its five tests in seven releases. The <a href="./tokio-grafana-evidence-2027-01-01.pdf#page=5">January 1 report</a> counts 18,805 downloads of 84 Linux packages on GitHub, including possible automated and repeat downloads.</p>
       <p class="versions"><a href="https://github.com/grafana/grafana/blob/v13.3.0/pkg/api/short_url.go#L230-L235">13.3.0</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.1/pkg/api/short_url.go#L230-L235">13.3.1</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.2/pkg/api/short_url.go#L230-L235">13.3.2</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.3/pkg/api/short_url.go#L230-L235">13.3.3</a> · <a href="https://github.com/grafana/grafana/blob/v13.3.4/pkg/api/short_url.go#L230-L235">13.3.4</a> · <a href="https://github.com/grafana/grafana/blob/v13.4.0/pkg/api/short_url.go#L230-L235">13.4.0</a> · <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url.go#L230-L235">13.4.1</a></p>
       <p id="platform-one">Six <a href="https://www.dvidshub.net/news/409382/dod-software-giants-sign-joint-collaboration-statement">U.S. Air Force Platform One</a> release records for Big Bang list three of those versions. Each row links to the official release notes.</p>
       <ul>

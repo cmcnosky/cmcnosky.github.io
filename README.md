@@ -20,7 +20,7 @@ By December 31, each of the four projects had a [development package linked to t
 
 A short link could send someone to the wrong organization. I tested the case where the stored label conflicts with the active organization. [Seven releases](https://cmcnosky.github.io/why-hire/#grafana-releases) include the repair and [all five test cases](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113).
 
-[Grafana #131070](https://github.com/grafana/grafana/pull/131070) · [How alert systems use the interface](https://cmcnosky.github.io/why-hire/#grafana-callers) · [Release history and sources (PDF)](https://cmcnosky.github.io/why-hire/tokio-grafana-evidence-2026-12-31.pdf)
+[Grafana #131070](https://github.com/grafana/grafana/pull/131070) · [How alert systems use the interface](https://cmcnosky.github.io/why-hire/#grafana-callers) · [Release history and sources (PDF)](https://cmcnosky.github.io/why-hire/tokio-grafana-evidence-2027-01-01.pdf)
 
 ## Operations and analysis
 
