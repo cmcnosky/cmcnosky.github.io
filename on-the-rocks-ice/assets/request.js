@@ -165,7 +165,22 @@
     }
   };
 
+  const direct = document.querySelector("#send-direct"),
+    consent = document.querySelector("#direct-consent"),
+    receipt = document.querySelector("#receipt"),
+    directPanel = document.querySelector("#direct-panel"),
+    mailChoices = document.querySelector("#email-options"),
+    recipient = () => window.icePublished?.business.email || "info@ontherocksicellc.com";
+  let sending=false, lastReceipt=null, frozen=null;
   const resetReview = () => {
+    if (sending) return;
+    frozen=null;
+    direct.disabled=consent.checked=false;
+    directPanel.hidden=false;
+    mailChoices.hidden=false;
+    receipt.textContent="";
+    receipt.hidden=true;
+    document.querySelector("#draft-title").textContent="Your request is ready.";
     document.querySelector(".request-steps").removeAttribute("data-reviewed");
     review = null;
     draft.hidden = true;
@@ -364,7 +379,7 @@
       artImage.src = localArtwork;
       artPreview.hidden = false;
       artworkNote.textContent =
-        "Preview ready on this device. The saved email file can include it.";
+        "Preview ready. Send it with your request or save it in the email file.";
     } catch (error) {
       artInput.value = "";
       artworkNote.textContent = error.message;
@@ -680,22 +695,29 @@
       artInput.focus();
       return;
     }
+    if (sending) return;
+    resetReview();
     const built = buildRequest();
     document
       .querySelector(".request-steps")
       .setAttribute("data-reviewed", "true");
     review = {
-      id: globalThis.crypto?.randomUUID?.() || String(Date.now()),
+      id: lastReceipt && lastReceipt.body===built.body && lastReceipt.art===(mode==="event"?localArtwork:null)
+        ? lastReceipt.id : globalThis.crypto?.randomUUID?.() || String(Date.now()),
       ...built,
     };
     built.body = built.body.replace(
       "Hi On The Rocks Ice,",
       "Hi On The Rocks Ice,\n\nRequest ID: " + review.id,
     );
+    review.original=review.body;
     review.body = built.body;
+    frozen = {...exportPayload(), consent:true, website:""};
+    document.querySelector("#include-art").textContent=frozen.artwork?" and the attached artwork preview":"";
+    document.querySelector("#send-direct").textContent="Send to order desk";
     draftText.value = built.body;
     const subjectOnly =
-      "mailto:info@ontherocksicellc.com?subject=" +
+      "mailto:"+recipient()+"?subject=" +
       encodeURIComponent(built.subject);
     const fullMail = subjectOnly + "&body=" + encodeURIComponent(built.body);
     const isLong = fullMail.length > 1800;
@@ -705,19 +727,59 @@
       ? "For a long request, save the full email file or copy the text into a blank email."
       : "";
     draftState.textContent =
-      "Send this request from your email app to info@ontherocksicellc.com. Nothing has been sent yet.";
-    if (mode === "event" && localArtwork)
-      draftState.textContent +=
-        " “Save email with artwork” includes the preview. For other options, attach it yourself.";
+      "Check your request, then send it directly or use email. Nothing has been sent yet.";
+    if (localArtwork && mode==="event")
+      draftState.textContent+=" The direct request includes your artwork preview. For email, save the file with artwork or attach it manually.";
     document.querySelector("#save-email").textContent =
       mode === "event" && localArtwork
         ? "Save email with artwork"
         : "Save email file";
     draft.hidden = false;
+    if (lastReceipt?.id===review.id) showReceipt(lastReceipt.reference);
 
     const title = document.querySelector("#draft-title");
     title.focus({ preventScroll: true });
     title.scrollIntoView({ block: "start" });
+  });
+  function showReceipt(reference){
+    document.querySelector("#draft-title").textContent="Request received.";
+    draftState.textContent="On The Rocks Ice will review pricing, availability and timing. This is not an order confirmation. No payment has been taken.";
+    directPanel.hidden=true;
+    mailChoices.hidden=true;
+    receipt.hidden=false;
+    receipt.className="received";
+    receipt.textContent="Your reference is "+reference+". Keep it for follow-up. You don’t need to email this request.";
+    receipt.focus();
+  }
+  direct.addEventListener("click", async () => {
+    if (sending || !review || !frozen) return;
+    if (!consent.reportValidity()) return;
+    const submission = {...frozen,website:document.querySelector("#company-url").value};
+    const submitted=review;
+    sending=true; direct.disabled=true; consent.disabled=true; form.inert=true; mailChoices.inert=true;
+    direct.textContent="Sending…";
+    receipt.className="";receipt.hidden=false;receipt.textContent="Waiting for the order desk…";
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),25000);
+    try {
+      const response=await fetch("https://on-the-rocks-ice-portal.cmcnosky.chatgpt.site/api/requests",{
+        method:"POST", credentials:"omit", redirect:"error", referrerPolicy:"no-referrer",
+        headers:{"Content-Type":"application/json"},body:JSON.stringify(submission),
+        signal:controller.signal
+      });
+      const data=await response.json();
+      if (!response.ok || data.status!=="received" || !/^ICE-[0-9A-F]{16}$/.test(data.reference)){
+        throw new Error(response.status===429?"limited":"unconfirmed");
+      }
+      lastReceipt={id:submitted.id,body:submitted.original,art:submission.artwork,reference:data.reference};
+      showReceipt(data.reference);
+    }catch(e){
+      receipt.className="retry";
+      receipt.textContent=e.message==="limited" ? "Please wait ten minutes or use the email option below." :
+        "Receipt couldn’t be confirmed. Retry here using the same reference or send the reviewed details by email.";
+      receipt.focus();direct.textContent="Retry request";
+    }finally{
+      clearTimeout(timer);sending=false;direct.disabled=false;consent.disabled=false;form.inert=false;mailChoices.inert=false;
+    }
   });
   document.querySelector("#edit-request").addEventListener("click", () => {
     resetReview();
@@ -755,7 +817,7 @@
       : review.body;
     const rows = [
       "X-Unsent: 1",
-      "To: info@ontherocksicellc.com",
+      "To: "+recipient(),
       "Subject: " + review.subject,
       "MIME-Version: 1.0",
       'Content-Type: multipart/mixed; boundary="' + separator + '"',

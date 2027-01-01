@@ -135,8 +135,8 @@
         counts[products.findIndex((p) => p.key === btn.dataset.add)] >
         9999 - Number(btn.dataset.qty || 6);
     let text = [
-      "ON THE ROCKS ICE • SOUTHLAKE PICKUP",
-      "Standard pack estimate • " + iceCatalog.checked,
+      (window.icePublished?.business.name || "On The Rocks Ice").toUpperCase()+" • PICKUP",
+      window.icePublished ? "Standard pack estimate • Website prices" : "Standard pack estimate • " + iceCatalog.checked,
       "",
     ];
     $$("[data-total]").forEach((el) => {
@@ -168,7 +168,7 @@
       $$("button", row)[1].disabled = n > 9993;
       if (n)
         text.push(
-          p.name + " — " + n + " needed, " + packs + " · " + money(price),
+          (p.displayName || p.name) + " — " + n + " needed, " + packs + " · " + money(price),
           "https://www.ontherocksicellc.com/shop/p/" + p.slug,
         );
       totals[0] += units * 6;
@@ -208,10 +208,10 @@
           (total - need) +
           " extra",
         "Estimated pickup subtotal " + money(cost) + " before tax.",
-        "Confirm prices, stock, and pickup time with On The Rocks Ice.",
-        "2211 E Continental Blvd, Suite 110, Southlake, TX 76092",
-        "214-930-7691",
-        "Pickup by appointment only.",
+        "Confirm prices, stock, and pickup time with "+(window.icePublished?.business.name || "On The Rocks Ice")+".",
+        window.icePublished ? window.icePublished.business.address+", "+window.icePublished.business.city : "2211 E Continental Blvd, Suite 110, Southlake, TX 76092",
+        window.icePublished?.business.phone || "214-930-7691",
+        window.icePublished?.business.hours || "Pickup by appointment only.",
       ])
       .join("\n");
     $("#bag-options").hidden = $(".bulk", bag).hidden = !valid || !need;
@@ -352,6 +352,18 @@
   function local(s) {
     return location.protocol === "file:" && !s.startsWith("#") ? home + s : s;
   }
+  window.addEventListener("ice:published", ({detail:{edition,src,price}}) => {
+    edition.products.forEach((item,i) => {
+      const shot=shots[i],catalog=photos[i+4];
+      shot.name=item.name;shot.label=item.name+" · From "+price(item.six);
+      catalog.source=src(item.image);catalog.example=item.name+" · Catalog photo";
+      catalog.name=item.name+" · Catalog";
+    });
+    shots[0].source=src(edition.hero);
+    if(hero){$("#pour-caption").textContent=shots[selected].label;}
+    if(gallery.open)step(active);
+    render(false);
+  });
   function select(i) {
     selected = (i + 4) % 4;
     const p = shots[selected];
@@ -359,7 +371,7 @@
       btn.setAttribute("aria-pressed", String(j === selected)),
     );
     const image = $("#pour-shot");
-    image.src = "assets/" + p.img + ".webp";
+    image.src = p.source || "assets/" + p.img + ".webp";
     image.alt = p.example;
     hero.dataset.pourKey = p.key;
     $("#pour-caption").textContent = p.label;
@@ -379,7 +391,7 @@
     const image = $("img", gallery);
     if (gallery.open && location.hash.startsWith("#photo="))
       history.replaceState(null, "", "#photo=" + item.key);
-    image.src = "assets/" + item.img + ".webp";
+    image.src = item.source || "assets/" + item.img + ".webp";
     image.alt = item.example;
     $(".gal-info p").textContent =
       active +

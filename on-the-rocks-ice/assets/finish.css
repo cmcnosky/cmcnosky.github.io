@@ -2376,3 +2376,31 @@
   .foot .foot-extras .share-state { order: 1; width: 100%; }
   .foot .foot-extras :is(button,a) { font-size: .82rem; }
 }
+
+.published-ice :is(header.mast,footer.foot,.hero,.hero-inner){background-color:var(--brand-header)!important}
+.published-ice .hero .hot{color:var(--brand-action)!important;background:none!important;-webkit-text-fill-color:var(--brand-action)!important}
+.published-ice :is(.button.orange,.nav-cta){background:var(--brand-action)!important;color:#07162e!important}
+.published-ice :is(main h1,main h2,.hero-intro){overflow-wrap:anywhere}
+.custom-spacing main .block{padding-block:var(--brand-space)!important}
+.no-story .about-band,.no-faq .home-faq{display:none!important}
+.custom-type :is(main h1,main h2){font-family:var(--brand-title)!important;letter-spacing:-.045em!important}
+.custom-type .hero .hero-copy h1{font-size:max(2.75rem,6vw)!important}
+#service-note{padding:9px 18px;text-align:center;color:white;background:#1938d8;font-weight:700;overflow-wrap:anywhere}
+.mast .head .nav.long-labels{flex-wrap:wrap;gap:8px 16px;padding-block:8px;justify-content:flex-end}
+.mast .head .nav.long-labels>a{white-space:normal;overflow-wrap:anywhere}
+.foot-grid address,.foot-grid a,.cut-card h3,.pack-option h3{overflow-wrap:anywhere}
+.direct-panel{display:grid;gap:12px;margin-top:14px;padding:17px;background:#edf4ff;border-radius:10px}
+#direct-panel label{display:flex;align-items:flex-start;gap:11px;margin:0;font-size:1rem;line-height:1.5;font-weight:500;color:#0d2346}
+#direct-panel input[type=checkbox]{appearance:auto;flex:none;width:21px;height:21px;min-height:0;margin:2px 0 0;padding:0;accent-color:#153dc8}
+#direct-panel[hidden],#email-options[hidden],#receipt[hidden]{display:none!important}
+#send-direct{min-height:48px;background:#163fc0;color:white;justify-self:start}
+#send-direct:hover{background:#0c287d}
+#send-direct:disabled{opacity:.65}
+#receipt{padding:14px 16px;overflow-wrap:anywhere;font-weight:700;margin:12px 0;background:#ebf3fd;border-radius:8px}
+#receipt.received{color:#074333;background:#d6f4e7}
+#receipt.retry{color:#762008;background:#ffead9}
+.page-request #draft #open-mail{background:white;color:#123993;border-color:#526b9b}
+.page-request #draft #open-mail:hover{background:#ebf2ff;color:#0c2660}
+#email-options .minor{margin-top:12px}
+#email-options .actions{margin-top:15px}
+@media(max-width:650px){#send-direct{width:100%}.direct-panel{padding:14px}#draft textarea{height:14rem}}
