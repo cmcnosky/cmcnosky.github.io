@@ -10,9 +10,9 @@ I take ownership of difficult assignments in product operations, business analys
 
 I took a [five-year-old request](https://github.com/tokio-rs/tokio/issues/3974) through review. I delayed submission when a second check found missing test coverage. I answered a maintainer’s later concern with [compiler measurements](https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192). [Tokio 1.55.0](https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0) shipped the feature on December 20, 2026.
 
-[Firelink](https://github.com/nimbold/Firelink/blob/v1.6.6/src-tauri/src/renderer.rs#L398-L407) replaced two paths with one routine for Linux, macOS, and Windows. Four releases contain the change. One other maintainer used the feature to [eliminate duplicate Windows code in four projects](https://cmcnosky.github.io/why-hire/#tokio-use).
+[Firelink](https://github.com/nimbold/Firelink/blob/v1.6.7/src-tauri/src/renderer.rs#L398-L407) replaced two paths with one routine for Linux, macOS, and Windows. Five releases contain the change, from 1.6.3 through 1.6.7. One other maintainer used the feature to [eliminate duplicate Windows code in four projects](https://cmcnosky.github.io/why-hire/#tokio-use).
 
-By December 31, each of the four projects had a [development package linked to the changed source](https://cmcnosky.github.io/why-hire/#tokio-builds).
+On January 1, 2027, those four projects shipped [numbered releases](https://cmcnosky.github.io/why-hire/#tokio-builds) with the change. The release notes explain exactly which code each project removed.
 
 [Tokio #8374](https://github.com/tokio-rs/tokio/pull/8374) · [Firelink release timeline](https://cmcnosky.github.io/why-hire/#firelink) · [Technical case study](https://cmcnosky.github.io/why-hire/#tokio-contribution)
 
@@ -20,7 +20,7 @@ By December 31, each of the four projects had a [development package linked to t
 
 A link from Grafana’s older short-link API could open in the wrong organization. My submission included a test where the label said `org-999` but the correct organization was 5. That test rules out a shortcut that would have returned 999. [Seven releases](https://cmcnosky.github.io/why-hire/#grafana-releases) include the repair and [all five test cases](https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113).
 
-[Grafana #131070](https://github.com/grafana/grafana/pull/131070) · [How alert systems use the interface](https://cmcnosky.github.io/why-hire/#grafana-callers) · [Release history and sources (PDF)](https://cmcnosky.github.io/why-hire/tokio-grafana-evidence-2027-01-01.pdf)
+[Grafana #131070](https://github.com/grafana/grafana/pull/131070) · [How alert systems use the interface](https://cmcnosky.github.io/why-hire/#grafana-callers) · [Release history and sources (PDF)](https://cmcnosky.github.io/why-hire/tokio-grafana-evidence-2027-01-02.pdf)
 
 ## Operations and analysis
 
