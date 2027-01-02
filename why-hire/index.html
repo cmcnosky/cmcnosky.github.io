@@ -38,7 +38,7 @@
       <h1 id="hero-heading">I turn unfamiliar problems into<br><em>tested results.</em></h1>
     </div>
     <div class="intro">
-      <p class="pitch"><strong>I work out what needs to change and what must keep working.</strong> I find the right expertise and agree on a test before signing off. Tokio and Grafana released my contributions after review. <a href="#tokio-use">Five projects</a> use the Tokio feature.</p>
+      <p class="pitch"><strong>I work out what needs to change and what must keep working.</strong> I bring in the right expertise and test the result before delivery. Tokio and Grafana reviewed and released my contributions. I verified use of the Tokio feature in <a href="#tokio-use">nine releases across five projects</a>.</p>
       <p class="seeking">I’m looking for work in product operations, business analysis, or project delivery. Based in Dallas–Fort Worth and open to relocation.</p>
       <div class="actions">
         <a class="button primary" href="./Chris-McNosky-General-Resume.pdf" download="Chris McNosky Resume.pdf" aria-label="Download résumé (one-page PDF)">Download résumé <span class="format">PDF</span> <span aria-hidden="true">↓</span></a>
@@ -54,17 +54,17 @@
     <article id="tokio-contribution" class="lead" aria-labelledby="tokio-heading">
       <div class="story">
         <div class="project-line"><img src="./assets/marks/tokio.svg" alt="Tokio" class="tokio-word" width="134" height="56"><span class="project-context with-mark"><span class="language-name"><a href="./assets/marks/credits.txt" title="Rust logo license and project notices"><img src="./assets/marks/rust.svg" alt="Rust logo license and project notices" class="language-icon" width="44" height="44"></a>Rust</span><span class="pr-number">PR #8374</span></span></div>
-        <h3 id="tokio-heading">Why I held back the first draft</h3>
+        <h3 id="tokio-heading">Why I asked for another review</h3>
         <p>A <a href="https://github.com/tokio-rs/tokio/issues/3974">five-year-old Tokio request</a> had a catch. Developers needed to skip one event on Windows without changing how the program chose among the others.</p>
-        <p>An internal check said the change was ready. I brought in a second review. A test failed in one configuration, and six of eight ways to write the new branches lacked coverage. I waited for both corrections before submitting.</p>
+        <p>The first check said the change was ready. I asked for a second review before submitting. It exposed a test failure in one configuration and gaps in coverage. I held the submission until both were fixed.</p>
         <p>During public review, a maintainer asked whether each condition could double the generated code. I <a href="https://github.com/tokio-rs/tokio/pull/8374#discussion_r3984177192">provided measurements from two Rust versions</a>.</p>
-        <p>The 10- and 64-branch examples each produced one final selection block. Tokio merged my <a href="#tokio-releases">original feature and tests</a>.</p>
+        <p>A test designed to double at each step produced 1,024 paths. My examples with 10 and 64 branches each produced just one final selection block. Tokio merged my <a href="#tokio-releases">original feature and tests</a>.</p>
         <div class="sources"><a class="button review" aria-label="Review on GitHub — Tokio pull request" href="https://github.com/tokio-rs/tokio/pull/8374">Review on <img src="./assets/marks/github-full.svg" alt="GitHub" class="gh-word" width="87" height="20"> <span aria-hidden="true">↗</span></a><a href="https://github.com/tokio-rs/tokio/pull/8374#pullrequestreview-5598690059">Maintainer approval ↗</a></div>
       </div>
       <div id="firelink" aria-labelledby="firelink-heading">
         <div class="project-line"><span class="firelink-name"><img src="./assets/marks/firelink.png" alt="Firelink" aria-hidden="true" class="app-icon" width="44" height="44">Firelink</span><span class="project-context">Download manager</span></div>
         <h3 id="firelink-heading">What changed for Firelink</h3>
-        <p>Firelink used the feature to replace two routines with one. A developer changing the timer now has one place to maintain it across Linux, macOS, and Windows. On Linux, restoring a window can still end the wait early.</p>
+        <p>Firelink waits for a timer on Linux, macOS, and Windows. On Linux, restoring a window can also end the wait early. The new Tokio feature lets developers keep both behaviors in one block of code.</p>
         <ol class="milestones">
           <li><strong>Dec 20, 2026</strong><p><a href="https://github.com/tokio-rs/tokio/releases/tag/tokio-1.55.0">Tokio 1.55.0</a> shipped with the new feature.</p></li>
           <li><strong>Dec 21, 2026</strong><p>Firelink replaced <a href="https://github.com/nimbold/Firelink/blob/v1.6.2/src-tauri/src/renderer.rs#L315-L327">two code paths</a> with <a href="https://github.com/nimbold/Firelink/commit/fb2d069df6c9a8e545c6fabfc25e43f3344d4ffb">one shared block</a> and added a <a href="https://github.com/nimbold/Firelink/blob/v1.6.3/src-tauri/src/renderer.rs#L806-L835">regression test</a>.</p></li>
@@ -75,11 +75,11 @@
         </ol>
       </div>
       <section class="direct-use" id="tokio-use" aria-labelledby="adoption-heading">
-        <h3 id="adoption-heading">Nine releases across five projects</h3>
-        <p><a href="#firelink">Firelink</a> shipped the feature in five releases. In four other projects, Kristof Mattei used it to remove a separate Windows function. Each project can now ignore a signal that Windows lacks, just as the <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a> proposed.</p>
+        <h3 id="adoption-heading">Five projects used the feature in nine releases</h3>
+        <p><a href="#firelink">Firelink</a> used the feature in five releases. One maintainer, Kristof Mattei, removed a separate Windows function in each of four more projects. Each project can now ignore a signal that Windows lacks, just as the <a href="https://github.com/tokio-rs/tokio/issues/3974">original request</a> proposed.</p>
         <div id="tokio-builds">
-          <h4>Four projects, four fewer Windows functions</h4>
-          <p>All four changes merged on December 29. On January 1, 2027, each project published a numbered release. Each set of release notes names the change, and the code shows how one routine now handles Windows and other systems.</p>
+          <h4>Four projects removed the Windows workaround</h4>
+          <p>All four changes merged on December 29, 2026. All four projects documented the change in their January 1, 2027 releases. Compare the code with the review and release notes below.</p>
           <ul class="build-list">
             <li><strong>autoheal-rs</strong><div><a href="https://github.com/kristof-mattei/autoheal-rs/pull/3541" aria-label="autoheal-rs Review">Review</a><a href="https://github.com/kristof-mattei/autoheal-rs/blob/v5.1.10/crates/autoheal-rs/src/signal_handlers.rs#L102-L109" aria-label="autoheal-rs Code">Code</a><a href="https://github.com/kristof-mattei/autoheal-rs/releases/tag/v5.1.10" aria-label="autoheal-rs v5.1.10">v5.1.10</a></div></li>
             <li><strong>docker-dns-rs</strong><div><a href="https://github.com/kristof-mattei/docker-dns-rs/pull/2866" aria-label="docker-dns-rs Review">Review</a><a href="https://github.com/kristof-mattei/docker-dns-rs/blob/v5.1.10/crates/docker-dns-rs/src/signal_handlers.rs#L102-L109" aria-label="docker-dns-rs Code">Code</a><a href="https://github.com/kristof-mattei/docker-dns-rs/releases/tag/v5.1.10" aria-label="docker-dns-rs v5.1.10">v5.1.10</a></div></li>
@@ -128,10 +128,10 @@
         </div>
         <div class="case-story">
           <h4>Keeping shared links in the right organization</h4>
-          <p>Grafana’s older short-link interface could send a teammate to the wrong organization. My submission included a test where the stored label was <code>org-999</code> but the active organization was 5. Stripping the prefix would give 999. The repaired link uses 5.</p>
+          <p>Grafana’s older short-link interface could send a teammate to the wrong organization. My submission included a test where the stored label was <code>org-999</code> but the active organization was 5. Stripping the prefix would give 999. The repaired self-hosted link uses 5. Grafana Cloud leaves that number out.</p>
         </div>
         <div class="release-record">
-          <h4>Verified in seven releases</h4>
+          <h4>What shipped</h4>
           <p>Grafana accepted my <a href="https://github.com/grafana/grafana/commit/c27706bfb371a10be06532c57161c425ffae1fd9">original fix</a> and <a href="https://github.com/grafana/grafana/blob/v13.4.1/pkg/api/short_url_k8s_test.go#L20-L113">five regression cases</a>. I verified both in the source for <a href="#grafana-releases">seven releases</a>.</p>
           <p id="grafana-callers"><a href="https://github.com/oracle-quickstart/oci-hpc/blob/5cbe385e9f30044cc0c0a2a1ebe9b387a0bb76d5/playbooks/roles/grafana/templates/ons_webhook.py.j2#L161-L238">Oracle’s cloud example</a> calls this interface to include chart links in alerts. <a href="https://github.com/grafana/mcp-grafana/blob/v2.10.0/tools/navigation.go#L252-L287">Grafana’s MCP server</a> calls it to shorten links. The server version determines whether the fix applies.</p>
         </div>
